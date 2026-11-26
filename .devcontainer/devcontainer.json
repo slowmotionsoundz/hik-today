@@ -1,0 +1,23 @@
+{
+  "name": "HIK Today (.NET 10)",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:1-10.0",
+  "forwardPorts": [5000, 5001],
+  "portsAttributes": {
+    "5000": {
+      "label": "HIK Today Preview (HTTP)",
+      "onAutoForward": "openBrowser"
+    },
+    "5001": {
+      "label": "HIK Today Preview (HTTPS)",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "dotnet restore",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit"
+      ]
+    }
+  }
+}
