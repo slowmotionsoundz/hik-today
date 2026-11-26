@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Assign Role";
+    var users = ViewBag.Users as List<Microsoft.AspNetCore.Identity.IdentityUser> ?? new List<Microsoft.AspNetCore.Identity.IdentityUser>();
+    var roles = ViewBag.Roles as List<Microsoft.AspNetCore.Identity.IdentityRole> ?? new List<Microsoft.AspNetCore.Identity.IdentityRole>();
+}
+
+<div class="hik-hero d-flex align-items-center gap-3">
+    <a asp-action="Index" class="btn btn-sm btn-outline-light rounded-pill px-3">Back</a>
+    <div>
+        <h1 class="h4 fw-bold mb-0">Assign Role</h1>
+        <div class="hik-hero-subtitle">Give a user Coach or Admin access</div>
+    </div>
+</div>
+
+<div class="hik-card">
+    <form asp-action="AssignRole" method="post">
+        <div class="mb-3">
+            <label for="userId" class="form-label fw-semibold">User</label>
+            <select id="userId" name="userId" class="form-select rounded-3">
+                @foreach (var user in users)
+                {
+                    <option value="@user.Id">@user.Email</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-4">
+            <label for="roleName" class="form-label fw-semibold">Role</label>
+            <select id="roleName" name="roleName" class="form-select rounded-3">
+                @foreach (var role in roles)
+                {
+                    <option value="@role.Name">@role.Name</option>
+                }
+            </select>
+        </div>
+
+        <button type="submit" class="btn hik-btn-navy w-100 py-2">Assign role</button>
+    </form>
+</div>

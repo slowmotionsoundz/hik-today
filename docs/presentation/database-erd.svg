@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="980" height="560" fill="#F4F6F9" rx="16" />
+
+  <!-- Title Banner -->
+  <rect x="28" y="22" width="924" height="54" rx="12" fill="#0F2A4A" />
+  <text x="48" y="55" fill="#FFFFFF" font-size="20" font-weight="700">HIK Today: Normalized Database Schema (ERD)</text>
+  <text x="932" y="55" fill="#9EC0E6" font-size="13" font-weight="600" text-anchor="end">ASP.NET Core MVC + EF Core</text>
+
+  <!-- Connectors -->
+  <!-- Team (1) -> ClubEvent (many) -->
+  <path d="M 270 185 L 350 185 L 350 225 L 372 225" fill="none" stroke="#0F2A4A" stroke-width="2.5" />
+  <text x="282" y="177" fill="#0F2A4A" font-size="12" font-weight="700">1</text>
+  <text x="355" y="218" fill="#0F2A4A" font-size="12" font-weight="700">*</text>
+  <text x="310" y="210" fill="#4A5D73" font-size="11" font-weight="600">schedules</text>
+
+  <!-- Pitch (1) -> ClubEvent (many) -->
+  <path d="M 270 390 L 350 390 L 350 260 L 372 260" fill="none" stroke="#0F2A4A" stroke-width="2.5" />
+  <text x="282" y="382" fill="#0F2A4A" font-size="12" font-weight="700">1</text>
+  <text x="355" y="253" fill="#0F2A4A" font-size="12" font-weight="700">*</text>
+  <text x="315" y="340" fill="#4A5D73" font-size="11" font-weight="600">hosts</text>
+
+  <!-- ClubEvent (1) -> Attendance (many) -->
+  <path d="M 632 210 L 708 210" fill="none" stroke="#0F2A4A" stroke-width="2.5" />
+  <text x="642" y="202" fill="#0F2A4A" font-size="12" font-weight="700">1</text>
+  <text x="694" y="202" fill="#0F2A4A" font-size="12" font-weight="700">*</text>
+  <text x="670" y="226" fill="#4A5D73" font-size="11" font-weight="600" text-anchor="middle">tracks</text>
+
+  <!-- AspNetUsers (1) -> Attendance (many) -->
+  <path d="M 830 395 L 830 330" fill="none" stroke="#0F2A4A" stroke-width="2.5" />
+  <text x="840" y="387" fill="#0F2A4A" font-size="12" font-weight="700">1</text>
+  <text x="840" y="345" fill="#0F2A4A" font-size="12" font-weight="700">*</text>
+  <text x="842" y="366" fill="#4A5D73" font-size="11" font-weight="600">responds</text>
+
+  <!-- Table: Team -->
+  <g transform="translate(36, 106)">
+    <rect width="234" height="162" rx="12" fill="#FFFFFF" stroke="#D3DCE8" stroke-width="1.5" />
+    <path d="M 0 12 Q 0 0 12 0 L 222 0 Q 234 0 234 12 L 234 38 L 0 38 Z" fill="#0F2A4A" />
+    <text x="16" y="24" fill="#FFFFFF" font-size="15" font-weight="700">Team</text>
+    <text x="16" y="62" fill="#D9820F" font-size="12" font-weight="700">PK</text>
+    <text x="46" y="62" fill="#10243E" font-size="13" font-weight="600">Id</text>
+    <text x="218" y="62" fill="#64748B" font-size="12" text-anchor="end">int</text>
+    <text x="46" y="88" fill="#10243E" font-size="13">Name</text>
+    <text x="218" y="88" fill="#64748B" font-size="12" text-anchor="end">string</text>
+    <text x="46" y="114" fill="#10243E" font-size="13">AgeGroup</text>
+    <text x="218" y="114" fill="#64748B" font-size="12" text-anchor="end">string</text>
+    <text x="46" y="140" fill="#10243E" font-size="13">XpsSourceName</text>
+    <text x="218" y="140" fill="#64748B" font-size="12" text-anchor="end">string</text>
+  </g>
+
+  <!-- Table: Pitch -->
+  <g transform="translate(36, 304)">
+    <rect width="234" height="186" rx="12" fill="#FFFFFF" stroke="#D3DCE8" stroke-width="1.5" />
+    <path d="M 0 12 Q 0 0 12 0 L 222 0 Q 234 0 234 12 L 234 38 L 0 38 Z" fill="#0F2A4A" />
+    <text x="16" y="24" fill="#FFFFFF" font-size="15" font-weight="700">Pitch</text>
+    <text x="16" y="62" fill="#D9820F" font-size="12" font-weight="700">PK</text>
+    <text x="46" y="62" fill="#10243E" font-size="13" font-weight="600">Id</text>
+    <text x="218" y="62" fill="#64748B" font-size="12" text-anchor="end">int</text>
+    <text x="46" y="88" fill="#10243E" font-size="13">Name</text>
+    <text x="218" y="88" fill="#64748B" font-size="12" text-anchor="end">string</text>
+    <text x="46" y="114" fill="#10243E" font-size="13">Address</text>
+    <text x="218" y="114" fill="#64748B" font-size="12" text-anchor="end">string</text>
+    <text x="46" y="140" fill="#10243E" font-size="13">SurfaceType</text>
+    <text x="218" y="140" fill="#64748B" font-size="12" text-anchor="end">string</text>
+    <text x="46" y="166" fill="#10243E" font-size="13">IsOutdoor</text>
+    <text x="218" y="166" fill="#64748B" font-size="12" text-anchor="end">bool</text>
+  </g>
+
+  <!-- Table: ClubEvent -->
+  <g transform="translate(372, 106)">
+    <rect width="260" height="316" rx="12" fill="#FFFFFF" stroke="#0F2A4A" stroke-width="2" />
+    <path d="M 0 12 Q 0 0 12 0 L 248 0 Q 260 0 260 12 L 260 38 L 0 38 Z" fill="#0F2A4A" />
+    <text x="16" y="24" fill="#FFFFFF" font-size="15" font-weight="700">ClubEvent</text>
+    <text x="16" y="62" fill="#D9820F" font-size="12" font-weight="700">PK</text>
+    <text x="46" y="62" fill="#10243E" font-size="13" font-weight="600">Id</text>
+    <text x="244" y="62" fill="#64748B" font-size="12" text-anchor="end">int</text>
+    <text x="16" y="88" fill="#0D8F68" font-size="12" font-weight="700">FK</text>
+    <text x="46" y="88" fill="#10243E" font-size="13">TeamId</text>
+    <text x="244" y="88" fill="#64748B" font-size="12" text-anchor="end">int</text>
+    <text x="16" y="114" fill="#0D8F68" font-size="12" font-weight="700">FK</text>
+    <text x="46" y="114" fill="#10243E" font-size="13">PitchId</text>
+    <text x="244" y="114" fill="#64748B" font-size="12" text-anchor="end">int</text>
+    <text x="46" y="140" fill="#10243E" font-size="13">Title</text>
+    <text x="244" y="140" fill="#64748B" font-size="12" text-anchor="end">string</text>
+    <text x="46" y="166" fill="#10243E" font-size="13">EventType</text>
+    <text x="244" y="166" fill="#64748B" font-size="12" text-anchor="end">string</text>
+    <text x="46" y="192" fill="#10243E" font-size="13">StartTime</text>
+    <text x="244" y="192" fill="#64748B" font-size="12" text-anchor="end">DateTime</text>
+    <text x="46" y="218" fill="#10243E" font-size="13">EndTime</text>
+    <text x="244" y="218" fill="#64748B" font-size="12" text-anchor="end">DateTime</text>
+    <text x="46" y="244" fill="#10243E" font-size="13">Status</text>
+    <text x="244" y="244" fill="#64748B" font-size="12" text-anchor="end">string</text>
+    <text x="46" y="270" fill="#10243E" font-size="13">XpsOriginalNote</text>
+    <text x="244" y="270" fill="#64748B" font-size="12" text-anchor="end">string?</text>
+    <text x="46" y="296" fill="#10243E" font-size="13">CoachNote</text>
+    <text x="244" y="296" fill="#64748B" font-size="12" text-anchor="end">string?</text>
+  </g>
+
+  <!-- Table: Attendance -->
+  <g transform="translate(708, 106)">
+    <rect width="244" height="224" rx="12" fill="#FFFFFF" stroke="#D3DCE8" stroke-width="1.5" />
+    <path d="M 0 12 Q 0 0 12 0 L 232 0 Q 244 0 244 12 L 244 38 L 0 38 Z" fill="#0F2A4A" />
+    <text x="16" y="24" fill="#FFFFFF" font-size="15" font-weight="700">Attendance</text>
+    <text x="16" y="62" fill="#D9820F" font-size="12" font-weight="700">PK</text>
+    <text x="46" y="62" fill="#10243E" font-size="13" font-weight="600">Id</text>
+    <text x="228" y="62" fill="#64748B" font-size="12" text-anchor="end">int</text>
+    <text x="16" y="88" fill="#0D8F68" font-size="12" font-weight="700">FK</text>
+    <text x="46" y="88" fill="#10243E" font-size="13">ClubEventId</text>
+    <text x="228" y="88" fill="#64748B" font-size="12" text-anchor="end">int</text>
+    <text x="16" y="114" fill="#0D8F68" font-size="12" font-weight="700">FK</text>
+    <text x="46" y="114" fill="#10243E" font-size="13">UserId</text>
+    <text x="228" y="114" fill="#64748B" font-size="12" text-anchor="end">string?</text>
+    <text x="46" y="140" fill="#10243E" font-size="13">PlayerName</text>
+    <text x="228" y="140" fill="#64748B" font-size="12" text-anchor="end">string</text>
+    <text x="46" y="166" fill="#10243E" font-size="13">Response</text>
+    <text x="228" y="166" fill="#64748B" font-size="12" text-anchor="end">string</text>
+    <text x="46" y="192" fill="#10243E" font-size="13">UpdatedAt</text>
+    <text x="228" y="192" fill="#64748B" font-size="12" text-anchor="end">DateTime</text>
+  </g>
+
+  <!-- Table: AspNetUsers -->
+  <g transform="translate(708, 395)">
+    <rect width="244" height="120" rx="12" fill="#FFFFFF" stroke="#D3DCE8" stroke-width="1.5" />
+    <path d="M 0 12 Q 0 0 12 0 L 232 0 Q 244 0 244 12 L 244 38 L 0 38 Z" fill="#2B4B72" />
+    <text x="16" y="24" fill="#FFFFFF" font-size="15" font-weight="700">AspNetUsers (Identity)</text>
+    <text x="16" y="62" fill="#D9820F" font-size="12" font-weight="700">PK</text>
+    <text x="46" y="62" fill="#10243E" font-size="13" font-weight="600">Id</text>
+    <text x="228" y="62" fill="#64748B" font-size="12" text-anchor="end">string</text>
+    <text x="46" y="88" fill="#10243E" font-size="13">Email</text>
+    <text x="228" y="88" fill="#64748B" font-size="12" text-anchor="end">string</text>
+  </g>
+</svg>

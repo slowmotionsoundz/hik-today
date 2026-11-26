@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "New Role";
+}
+
+<div class="hik-hero d-flex align-items-center gap-3">
+    <a asp-action="Index" class="btn btn-sm btn-outline-light rounded-pill px-3">Back</a>
+    <div>
+        <h1 class="h4 fw-bold mb-0">Add New Role</h1>
+        <div class="hik-hero-subtitle">Create a role for HIK Today</div>
+    </div>
+</div>
+
+<div class="hik-card">
+    <form asp-action="AddNewRole" method="post">
+        <div class="mb-3">
+            <label for="roleName" class="form-label fw-semibold">Role name</label>
+            <input type="text" id="roleName" name="roleName" class="form-control rounded-3" placeholder="Coach" required />
+        </div>
+        <button type="submit" class="btn hik-btn-navy w-100 py-2">Create role</button>
+    </form>
+</div>
