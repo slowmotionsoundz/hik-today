@@ -70,7 +70,14 @@ else
             {
                 <div class="mb-3">
                     <span class="hik-weather-pill">
-                        <span aria-hidden="true">@(ev.Weather.IconType == "rain" ? "&#127783;&#65039;" : "&#127788;&#65039;")</span>
+                        @if (ev.Weather.IconType == "rain")
+                        {
+                            <span aria-hidden="true">&#127783;&#65039;</span>
+                        }
+                        else
+                        {
+                            <span aria-hidden="true">&#127788;&#65039;</span>
+                        }
                         <span>@ev.Weather.Summary</span>
                     </span>
                 </div>
