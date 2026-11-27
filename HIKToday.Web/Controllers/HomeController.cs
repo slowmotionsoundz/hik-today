@@ -33,6 +33,14 @@ public class HomeController : Controller
         var currentVisitorId = GetCurrentResponderId(createCookieIfMissing: false);
         var selectedStatus = NormalizeStatusFilter(status);
 
+        if (!teamId.HasValue &&
+            Request?.Query.ContainsKey("teamId") != true &&
+            Request?.Cookies.TryGetValue(TeamsController.MyTeamCookieName, out var rawMyTeam) == true &&
+            int.TryParse(rawMyTeam, out var myTeamId))
+        {
+            teamId = myTeamId;
+        }
+
         var teams = await _context.Teams
             .OrderBy(t => t.Name)
             .ToListAsync(cancellationToken);

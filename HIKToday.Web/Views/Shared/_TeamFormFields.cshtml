@@ -1,0 +1,21 @@
+@model HIKToday.Web.Models.Team
+
+<div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label fw-semibold"></label>
+    <input asp-for="Name" class="form-control rounded-3" placeholder="HIK U14 T1" />
+    <span asp-validation-for="Name" class="text-danger small"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="AgeGroup" class="form-label fw-semibold">Age group</label>
+    <input asp-for="AgeGroup" class="form-control rounded-3" placeholder="U14" />
+    <span asp-validation-for="AgeGroup" class="text-danger small"></span>
+</div>
+
+<div class="mb-4">
+    <label asp-for="XpsSourceName" class="form-label fw-semibold">XPS squad name</label>
+    <input asp-for="XpsSourceName" class="form-control rounded-3" placeholder="HIK U14 Drenge T1" />
+    <span asp-validation-for="XpsSourceName" class="text-danger small"></span>
+</div>

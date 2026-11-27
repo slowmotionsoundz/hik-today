@@ -163,9 +163,65 @@ body.hik-body {
 .hik-badge {
   display: inline-block;
   border-radius: 999px;
-  padding: 5px 12px;
+  padding: 5px 14px;
   font-size: 0.82rem;
   font-weight: 600;
+}
+
+.hik-card-my-team {
+  border: 2px solid #0d8f68;
+  box-shadow: 0 0 0 4px rgba(13, 143, 104, 0.14);
+}
+
+.hik-badge-my-team {
+  background-color: #d8f3e3;
+  color: #0a684b;
+  border: 1px solid #0d8f68;
+}
+
+.hik-event-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hik-event-title-link:hover {
+  text-decoration: underline;
+}
+
+.hik-roster-count {
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.hik-roster-going {
+  background-color: #d8f3e3;
+  color: #12613a;
+}
+
+.hik-roster-decline {
+  background-color: #eef2f7;
+  color: #364b63;
+}
+
+.hik-roster-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f8fafc;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.hik-badge-going {
+  background-color: #0d8f68;
+  color: #ffffff;
+}
+
+.hik-badge-decline {
+  background-color: #e2e8f0;
+  color: #364b63;
 }
 
 .hik-badge-changed {

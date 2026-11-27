@@ -2,19 +2,20 @@
 
 ## Decisions Made
 - Created standalone project in `/Users/eqeu/Desktop/HIKToday` (`slowmotionsoundz/hik-today`, private GitHub repo) so `MVC1` stays clean and separate.
-- Kept `main` unused; `feat/project-setup` is the base branch.
-- Merged PR #1 (`feat/today-weather-api` into `feat/project-setup`, commit `677b350`) and PR #11 (`feat/search-filter` into `feat/project-setup`, commit `78b1007`).
+- Set up clean Git structure: `main` (production, untouched), `dev` (development integration), and feature branches (`feat/*`).
+- Merged PR #1 (`feat/today-weather-api`) and PR #11 (`feat/search-filter`) and PR #12 (`feat/xps-import`).
 - Created GitHub labels, 3 milestones (`Week 1`, `Week 2`, `Week 3`), and Issues #2 to #10 (`https://github.com/slowmotionsoundz/hik-today/issues`).
-- Selected plain-language button label `Sync from XPS` and subtitle `Bring in sessions from XPS` for Phase 2 schedule import (Issue #6).
+- Switched seeded squads to **HIK U14 T1** (`HIK U14 Drenge T1`) and **HIK U14 T2** (`HIK U14 Drenge T2`).
 
 ## Current Status
-- Working on branch `feat/xps-import` (Issue #6):
-  - Added `IXpsScheduleSyncService` and `XpsScheduleSyncService` supporting `.ics` calendar uploads and pasted XPS schedule text.
-  - Added `EventsController.Import` (GET/POST, protected by `[Authorize(Roles = "Coach,Admin")]`), `ImportScheduleViewModel`, `Views/Events/Import.cshtml`, and `Sync XPS` nav link.
-  - Sync preserves existing `Changed` and `Cancelled` coach edits (`Keep change`), skips duplicates, and creates missing pitches automatically.
-  - Added `XpsImportTests.cs` alongside `HellerupWeatherServiceTests.cs` and `ScheduleAndEventsTests.cs`.
+- Working on branch `feat/teams-and-roster` (Issue #7):
+  - Added `TeamsController` (full CRUD for coaches/admins + `SetMyTeam` cookie highlight with green border glow and `My team` badge for parents).
+  - Updated `HomeController.Index` to default to the selected `My team` when set.
+  - Added `EventsController.Details(int id)` and `Views/Events/Details.cshtml` with Session Details, live weather, and Attendance Roster (`Going` / `Can't make it` lists + coach remove button).
+  - Linked event card headings to `Events/Details` and added `Teams` to `_Layout.cshtml`.
+  - Added `TeamsAndRosterTests.cs` covering Teams CRUD, My Team cookie highlight, Session Details roster, and role authorization.
 
 ## Open Questions & Next Steps
-- Review the PR for `feat/xps-import` and test `Events/Import` in your browser or GitHub Codespaces.
+- Review PR #13 (`feat/teams-and-roster` into `dev`) and test `Teams` and `Events/Details` at `http://localhost:5050` or in GitHub Codespaces.
 - Submit the Dec 1 Pre-Project Planning Template with your name, email, and GitHub Issues link.
-- Next feature branch: `TeamsController` CRUD and Event Details roster view (Issue #7).
+- Next branch: Week 3 polish (Issue #9: `Attendance.UserId` FK migration, role removal in `UsersController`, and updated `Privacy.cshtml`).
