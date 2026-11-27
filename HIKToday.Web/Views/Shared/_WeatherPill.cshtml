@@ -1,0 +1,13 @@
+@model HIKToday.Web.Models.ViewModels.WeatherPillViewModel
+
+<span class="hik-weather-pill">
+    @if (Model.IconType == "rain")
+    {
+        <span aria-hidden="true">&#127783;&#65039;</span>
+    }
+    else
+    {
+        <span aria-hidden="true">&#127788;&#65039;</span>
+    }
+    <span>@Model.Summary</span>
+</span>

@@ -1,14 +1,133 @@
 using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
+using HIKToday.Web.Data;
 using HIKToday.Web.Models;
+using HIKToday.Web.Models.ViewModels;
+using HIKToday.Web.Services;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace HIKToday.Web.Controllers;
 
 public class HomeController : Controller
 {
-    public IActionResult Index()
+    private const string VisitorCookieName = "hik_visitor_id";
+
+    private readonly ApplicationDbContext _context;
+    private readonly IWeatherService _weatherService;
+
+    public HomeController(ApplicationDbContext context, IWeatherService weatherService)
     {
-        return View();
+        _context = context;
+        _weatherService = weatherService;
+    }
+
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
+    {
+        var today = DateTime.Today;
+        var currentVisitorId = GetCurrentResponderId(createCookieIfMissing: false);
+
+        var events = await _context.Events
+            .Include(e => e.Team)
+            .Include(e => e.Pitch)
+            .Include(e => e.Attendances)
+            .Where(e => e.StartTime >= today)
+            .OrderBy(e => e.StartTime)
+            .ToListAsync(cancellationToken);
+
+        var cards = new List<EventCardViewModel>(events.Count);
+        var weatherAvailable = false;
+
+        foreach (var ev in events)
+        {
+            WeatherPillViewModel? weather = null;
+            if (ev.Pitch is { IsOutdoor: true })
+            {
+                weather = await _weatherService.GetHellerupForecastAsync(ev.StartTime, cancellationToken);
+                if (weather is not null)
+                {
+                    weatherAvailable = true;
+                }
+            }
+
+            var userRsvp = currentVisitorId is null
+                ? null
+                : ev.Attendances.FirstOrDefault(a => a.UserId == currentVisitorId)?.Response;
+
+            cards.Add(new EventCardViewModel
+            {
+                Id = ev.Id,
+                Title = ev.Title,
+                EventType = ev.EventType,
+                TeamName = ev.Team?.Name ?? "HIK U12 Boys",
+                PitchName = ev.Pitch?.Name ?? "Pitch TBD",
+                DayLabel = FormatDayLabel(ev.StartTime, today),
+                TimeRangeLabel = $"{ev.StartTime:HH:mm} - {ev.EndTime:HH:mm}",
+                Status = ev.Status,
+                StatusBadgeText = FormatStatusBadge(ev.Status, ev.XpsOriginalNote),
+                CoachNote = ev.CoachNote,
+                Weather = weather,
+                GoingCount = ev.Attendances.Count(a => a.Response == "Going"),
+                CurrentUserResponse = userRsvp
+            });
+        }
+
+        var vm = new TodayScreenViewModel
+        {
+            TeamName = cards.FirstOrDefault()?.TeamName ?? "HIK U12 Boys",
+            Events = cards,
+            WeatherAvailable = weatherAvailable
+        };
+
+        return View(vm);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Rsvp(int eventId, string response, CancellationToken cancellationToken)
+    {
+        if (response != "Going" && response != "NotGoing")
+        {
+            return BadRequest();
+        }
+
+        var ev = await _context.Events.FindAsync([eventId], cancellationToken);
+        if (ev is null)
+        {
+            return NotFound();
+        }
+
+        var responderId = GetCurrentResponderId(createCookieIfMissing: true)!;
+        var playerLabel = User.Identity?.IsAuthenticated == true
+            ? (User.Identity.Name ?? "Parent")
+            : "Parent";
+
+        var existing = await _context.Attendances
+            .FirstOrDefaultAsync(a => a.ClubEventId == eventId && a.UserId == responderId, cancellationToken);
+
+        if (existing is null)
+        {
+            _context.Attendances.Add(new Attendance
+            {
+                ClubEventId = eventId,
+                UserId = responderId,
+                PlayerName = playerLabel,
+                Response = response,
+                UpdatedAt = DateTime.UtcNow
+            });
+        }
+        else
+        {
+            existing.Response = response;
+            existing.UpdatedAt = DateTime.UtcNow;
+        }
+
+        await _context.SaveChangesAsync(cancellationToken);
+        TempData["Message"] = response == "Going"
+            ? $"Marked Going for {ev.Title}."
+            : $"Marked Can't make it for {ev.Title}.";
+
+        return RedirectToAction(nameof(Index));
     }
 
     public IActionResult Privacy()
@@ -20,5 +139,59 @@ public class HomeController : Controller
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+    }
+
+    private string? GetCurrentResponderId(bool createCookieIfMissing)
+    {
+        var authId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrEmpty(authId))
+        {
+            return authId;
+        }
+
+        if (Request?.Cookies.TryGetValue(VisitorCookieName, out var cookieId) == true &&
+            !string.IsNullOrWhiteSpace(cookieId))
+        {
+            return cookieId;
+        }
+
+        if (!createCookieIfMissing || Response is null)
+        {
+            return null;
+        }
+
+        var newId = $"guest-{Guid.NewGuid():N}";
+        Response.Cookies.Append(VisitorCookieName, newId, new CookieOptions
+        {
+            HttpOnly = true,
+            IsEssential = true,
+            SameSite = SameSiteMode.Lax,
+            Expires = DateTimeOffset.UtcNow.AddDays(90)
+        });
+        return newId;
+    }
+
+    private static string FormatDayLabel(DateTime startTime, DateTime today)
+    {
+        var dayDiff = (startTime.Date - today).Days;
+        return dayDiff switch
+        {
+            0 => "Today",
+            1 => "Tomorrow",
+            >= 2 and <= 6 => startTime.ToString("dddd"),
+            _ => startTime.ToString("ddd d MMM")
+        };
+    }
+
+    private static string FormatStatusBadge(string status, string? xpsOriginalNote)
+    {
+        if (status == "Changed")
+        {
+            return string.IsNullOrWhiteSpace(xpsOriginalNote)
+                ? "Changed from XPS"
+                : $"Changed from XPS ({xpsOriginalNote.Trim()})";
+        }
+
+        return status;
     }
 }

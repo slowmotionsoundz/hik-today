@@ -1,0 +1,12 @@
+@model (string Status, string BadgeText)
+
+@{
+    var badgeClass = Model.Status switch
+    {
+        "Changed" => "hik-badge-changed",
+        "Cancelled" => "hik-badge-cancelled",
+        _ => "hik-badge-confirmed"
+    };
+}
+
+<span class="hik-badge @badgeClass">@Model.BadgeText</span>

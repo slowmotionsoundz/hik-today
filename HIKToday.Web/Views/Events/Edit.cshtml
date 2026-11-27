@@ -1,0 +1,32 @@
+@model HIKToday.Web.Models.ViewModels.UpdateEventViewModel
+
+@{
+    ViewData["Title"] = "Update Event";
+    ViewData["IdPrefix"] = "edit";
+}
+
+<div class="hik-hero d-flex align-items-center gap-3">
+    <a asp-controller="Home" asp-action="Index" class="btn btn-sm btn-outline-light rounded-pill px-3">Back</a>
+    <div>
+        <h1 class="h4 fw-bold mb-0">Update Event</h1>
+        <div class="hik-hero-subtitle">@Model.HeaderLabel</div>
+    </div>
+</div>
+
+<div class="hik-card">
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        <input type="hidden" asp-for="Id" />
+        <partial name="_EventFormFields" model="Model" />
+        <button type="submit" class="btn hik-btn-navy w-100 py-2">Save update</button>
+    </form>
+
+    <hr class="my-4" />
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Remove this event from the schedule?');">
+        <button type="submit" class="btn btn-outline-danger btn-sm w-100 rounded-pill">Delete event</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,381 @@
+using System.Security.Claims;
+using HIKToday.Web.Controllers;
+using HIKToday.Web.Data;
+using HIKToday.Web.Models;
+using HIKToday.Web.Models.Dtos;
+using HIKToday.Web.Models.ViewModels;
+using HIKToday.Web.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
+
+namespace HIKToday.Tests;
+
+public class ScheduleAndEventsTests : IDisposable
+{
+    private readonly SqliteConnection _connection;
+    private readonly ApplicationDbContext _context;
+
+    public ScheduleAndEventsTests()
+    {
+        _connection = new SqliteConnection("DataSource=:memory:");
+        _connection.Open();
+
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseSqlite(_connection)
+            .Options;
+
+        _context = new ApplicationDbContext(options);
+        _context.Database.EnsureCreated();
+        SeedTestData();
+    }
+
+    public void Dispose()
+    {
+        _context.Dispose();
+        _connection.Dispose();
+    }
+
+    private void SeedTestData()
+    {
+        var team = new Team { Name = "HIK U12 Boys", AgeGroup = "U12", XpsSourceName = "HIK U12 Drenge" };
+        var kunst1 = new Pitch { Name = "Maglegårdsvej Kunst 1", Address = "Maglegårdsvej 12", IsOutdoor = true };
+        var kunst2 = new Pitch { Name = "Maglegårdsvej Kunst 2", Address = "Maglegårdsvej 12", IsOutdoor = true };
+        _context.Teams.Add(team);
+        _context.Pitches.AddRange(kunst1, kunst2);
+        _context.SaveChanges();
+
+        var ev = new ClubEvent
+        {
+            TeamId = team.Id,
+            PitchId = kunst2.Id,
+            Title = "Training",
+            EventType = "Training",
+            StartTime = DateTime.Today.AddHours(17),
+            EndTime = DateTime.Today.AddHours(18).AddMinutes(30),
+            Status = "Changed",
+            XpsOriginalNote = "was Kunst 1",
+            CoachNote = "Kunst 1 is frozen today. Meet at Kunst 2 at 16:50."
+        };
+        _context.Events.Add(ev);
+        _context.SaveChanges();
+    }
+
+    [Fact]
+    public async Task HomeController_Index_LoadsOrderedEventsWithChangedBadgeAndWeather()
+    {
+        var controller = BuildHomeController("parent-1");
+
+        var result = await controller.Index(CancellationToken.None);
+
+        var viewResult = Assert.IsType<ViewResult>(result);
+        var vm = Assert.IsType<TodayScreenViewModel>(viewResult.Model);
+        var card = Assert.Single(vm.Events);
+        Assert.Equal("Changed from XPS (was Kunst 1)", card.StatusBadgeText);
+        Assert.Equal("4°C · Light wind · Dry", card.Weather?.Summary);
+        Assert.True(vm.WeatherAvailable);
+    }
+
+    [Fact]
+    public async Task HomeController_Rsvp_UpdatesExistingResponseWithoutDuplicates()
+    {
+        var ev = await _context.Events.FirstAsync();
+        var controller = BuildHomeController("parent-42");
+
+        var firstResult = await controller.Rsvp(ev.Id, "Going", CancellationToken.None);
+        var secondResult = await controller.Rsvp(ev.Id, "NotGoing", CancellationToken.None);
+
+        Assert.IsType<RedirectToActionResult>(firstResult);
+        Assert.IsType<RedirectToActionResult>(secondResult);
+        var rows = await _context.Attendances.Where(a => a.ClubEventId == ev.Id && a.UserId == "parent-42").ToListAsync();
+        var single = Assert.Single(rows);
+        Assert.Equal("NotGoing", single.Response);
+    }
+
+    [Fact]
+    public async Task HomeController_Rsvp_RejectsInvalidResponse()
+    {
+        var ev = await _context.Events.FirstAsync();
+        var controller = BuildHomeController("parent-42");
+
+        var result = await controller.Rsvp(ev.Id, "Maybe", CancellationToken.None);
+
+        Assert.IsType<BadRequestResult>(result);
+    }
+
+    [Fact]
+    public async Task EventsController_Edit_UpdatesStatusPitchAndCoachNote()
+    {
+        var ev = await _context.Events.FirstAsync();
+        var kunst1 = await _context.Pitches.FirstAsync(p => p.Name == "Maglegårdsvej Kunst 1");
+        var controller = new EventsController(_context)
+        {
+            TempData = new TempDataDictionary(new DefaultHttpContext(), new StubTempDataProvider())
+        };
+
+        var model = new UpdateEventViewModel
+        {
+            Id = ev.Id,
+            TeamId = ev.TeamId,
+            PitchId = kunst1.Id,
+            Title = "Training",
+            EventType = "Training",
+            EventDate = DateTime.Today,
+            StartTime = new TimeSpan(17, 30, 0),
+            EndTime = new TimeSpan(19, 0, 0),
+            Status = "Cancelled",
+            XpsOriginalNote = "was 17:00",
+            CoachNote = "Cancelled due to ice."
+        };
+
+        var result = await controller.Edit(ev.Id, model);
+
+        var redirect = Assert.IsType<RedirectToActionResult>(result);
+        Assert.Equal("Index", redirect.ActionName);
+        Assert.Equal("Home", redirect.ControllerName);
+
+        var updated = await _context.Events.FirstAsync(e => e.Id == ev.Id);
+        Assert.Equal("Cancelled", updated.Status);
+        Assert.Equal(kunst1.Id, updated.PitchId);
+        Assert.Equal("Cancelled due to ice.", updated.CoachNote);
+    }
+
+    [Fact]
+    public async Task EventsController_Create_ValidatesEndTimeAfterStartTime()
+    {
+        var team = await _context.Teams.FirstAsync();
+        var pitch = await _context.Pitches.FirstAsync();
+        var controller = new EventsController(_context);
+
+        var invalidModel = new UpdateEventViewModel
+        {
+            TeamId = team.Id,
+            PitchId = pitch.Id,
+            Title = "Training",
+            EventType = "Training",
+            EventDate = DateTime.Today,
+            StartTime = new TimeSpan(18, 0, 0),
+            EndTime = new TimeSpan(17, 0, 0),
+            Status = "Confirmed"
+        };
+
+        var result = await controller.Create(invalidModel);
+
+        Assert.IsType<ViewResult>(result);
+        Assert.False(controller.ModelState.IsValid);
+    }
+
+    [Fact]
+    public async Task EventsController_Delete_RemovesEvent()
+    {
+        var ev = await _context.Events.FirstAsync();
+        var controller = new EventsController(_context)
+        {
+            TempData = new TempDataDictionary(new DefaultHttpContext(), new StubTempDataProvider())
+        };
+
+        var result = await controller.Delete(ev.Id);
+
+        Assert.IsType<RedirectToActionResult>(result);
+        Assert.Empty(await _context.Events.ToListAsync());
+    }
+
+    [Fact]
+    public async Task ScheduleApiController_GetToday_ReturnsJsonItemsWithWeather()
+    {
+        var apiController = new ScheduleApiController(_context, new FakeWeatherService());
+
+        var result = await apiController.GetToday(CancellationToken.None);
+
+        var okResult = Assert.IsType<OkObjectResult>(result.Result);
+        var items = Assert.IsType<List<ScheduleEventDto>>(okResult.Value);
+        var item = Assert.Single(items);
+        Assert.Equal("Training", item.Title);
+        Assert.NotNull(item.Weather);
+        Assert.Equal("4°C · Light wind · Dry", item.Weather.Summary);
+    }
+
+    [Fact]
+    public async Task PitchesController_Edit_UpdatesNameSurfaceAndOutdoorFlag()
+    {
+        var pitch = await _context.Pitches.FirstAsync(p => p.Name == "Maglegårdsvej Kunst 1");
+        var controller = new PitchesController(_context)
+        {
+            TempData = new TempDataDictionary(new DefaultHttpContext(), new StubTempDataProvider())
+        };
+
+        var updatedModel = new Pitch
+        {
+            Id = pitch.Id,
+            Name = "HIK Hal 1",
+            Address = "Hartmannsvej 37",
+            SurfaceType = "Indoor turf",
+            IsOutdoor = false
+        };
+
+        var result = await controller.Edit(pitch.Id, updatedModel);
+
+        var redirect = Assert.IsType<RedirectToActionResult>(result);
+        Assert.Equal("Index", redirect.ActionName);
+
+        var saved = await _context.Pitches.FirstAsync(p => p.Id == pitch.Id);
+        Assert.Equal("HIK Hal 1", saved.Name);
+        Assert.Equal("Hartmannsvej 37", saved.Address);
+        Assert.Equal("Indoor turf", saved.SurfaceType);
+        Assert.False(saved.IsOutdoor);
+    }
+
+    [Fact]
+    public async Task UsersController_AssignRole_AllowsFirstAdminBootstrapWhenNoAdminsExist()
+    {
+        var (userManager, roleManager) = BuildIdentityManagers();
+        Assert.True((await roleManager.CreateAsync(new IdentityRole("Admin"))).Succeeded);
+        var user = new IdentityUser { UserName = "coach@hik.dk", Email = "coach@hik.dk" };
+        Assert.True((await userManager.CreateAsync(user)).Succeeded);
+
+        var controller = BuildUsersController(roleManager, userManager, roles: []);
+
+        var result = await controller.AssignRole(user.Id, "Admin");
+
+        var redirect = Assert.IsType<RedirectToActionResult>(result);
+        Assert.Equal("Index", redirect.ActionName);
+        Assert.True(await userManager.IsInRoleAsync(user, "Admin"));
+    }
+
+    [Fact]
+    public async Task UsersController_RoleManagement_ReturnsForbidWhenAdminExistsAndCallerIsNotAdmin()
+    {
+        var (userManager, roleManager) = BuildIdentityManagers();
+        Assert.True((await roleManager.CreateAsync(new IdentityRole("Admin"))).Succeeded);
+        Assert.True((await roleManager.CreateAsync(new IdentityRole("Coach"))).Succeeded);
+
+        var existingAdmin = new IdentityUser { UserName = "admin@hik.dk", Email = "admin@hik.dk" };
+        var targetUser = new IdentityUser { UserName = "parent@hik.dk", Email = "parent@hik.dk" };
+        Assert.True((await userManager.CreateAsync(existingAdmin)).Succeeded);
+        Assert.True((await userManager.CreateAsync(targetUser)).Succeeded);
+        Assert.True((await userManager.AddToRoleAsync(existingAdmin, "Admin")).Succeeded);
+
+        var controller = BuildUsersController(roleManager, userManager, roles: ["Coach"]);
+
+        Assert.IsType<ForbidResult>(await controller.AddNewRole());
+        Assert.IsType<ForbidResult>(await controller.AddNewRole("Parent"));
+        Assert.IsType<ForbidResult>(await controller.AssignRole());
+        Assert.IsType<ForbidResult>(await controller.AssignRole(targetUser.Id, "Coach"));
+    }
+
+    [Fact]
+    public void RoleAuthorizationAttributes_AreConfiguredOnProtectedControllers()
+    {
+        var eventsAuth = typeof(EventsController).GetCustomAttributes(typeof(AuthorizeAttribute), false)
+            .Cast<AuthorizeAttribute>()
+            .SingleOrDefault();
+        var pitchesAuth = typeof(PitchesController).GetCustomAttributes(typeof(AuthorizeAttribute), false)
+            .Cast<AuthorizeAttribute>()
+            .SingleOrDefault();
+        var usersAuth = typeof(UsersController).GetCustomAttributes(typeof(AuthorizeAttribute), false)
+            .Cast<AuthorizeAttribute>()
+            .SingleOrDefault();
+
+        Assert.NotNull(eventsAuth);
+        Assert.Equal("Coach,Admin", eventsAuth.Roles);
+        Assert.NotNull(pitchesAuth);
+        Assert.Equal("Coach,Admin", pitchesAuth.Roles);
+        Assert.NotNull(usersAuth);
+    }
+
+    private UsersController BuildUsersController(
+        RoleManager<IdentityRole> roleManager,
+        UserManager<IdentityUser> userManager,
+        IEnumerable<string> roles)
+    {
+        var claims = new List<Claim>
+        {
+            new(ClaimTypes.NameIdentifier, "caller-1"),
+            new(ClaimTypes.Name, "caller@hik.dk")
+        };
+        claims.AddRange(roles.Select(r => new Claim(ClaimTypes.Role, r)));
+
+        var httpContext = new DefaultHttpContext
+        {
+            User = new ClaimsPrincipal(new ClaimsIdentity(claims, "TestAuth"))
+        };
+
+        return new UsersController(_context, roleManager, userManager)
+        {
+            ControllerContext = new ControllerContext { HttpContext = httpContext },
+            TempData = new TempDataDictionary(httpContext, new StubTempDataProvider())
+        };
+    }
+
+    private (UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager) BuildIdentityManagers()
+    {
+        var userStore = new UserStore<IdentityUser>(_context);
+        var roleStore = new RoleStore<IdentityRole>(_context);
+
+        var userManager = new UserManager<IdentityUser>(
+            userStore,
+            Options.Create(new IdentityOptions()),
+            new PasswordHasher<IdentityUser>(),
+            [],
+            [],
+            new UpperInvariantLookupNormalizer(),
+            new IdentityErrorDescriber(),
+            null!,
+            NullLogger<UserManager<IdentityUser>>.Instance);
+
+        var roleManager = new RoleManager<IdentityRole>(
+            roleStore,
+            [],
+            new UpperInvariantLookupNormalizer(),
+            new IdentityErrorDescriber(),
+            NullLogger<RoleManager<IdentityRole>>.Instance);
+
+        return (userManager, roleManager);
+    }
+
+    private HomeController BuildHomeController(string userId)
+    {
+        var httpContext = new DefaultHttpContext
+        {
+            User = new ClaimsPrincipal(new ClaimsIdentity(
+            [
+                new Claim(ClaimTypes.NameIdentifier, userId),
+                new Claim(ClaimTypes.Name, "parent@hik.dk")
+            ], "TestAuth"))
+        };
+
+        return new HomeController(_context, new FakeWeatherService())
+        {
+            ControllerContext = new ControllerContext { HttpContext = httpContext },
+            TempData = new TempDataDictionary(httpContext, new StubTempDataProvider())
+        };
+    }
+
+    private sealed class FakeWeatherService : IWeatherService
+    {
+        public Task<WeatherPillViewModel?> GetHellerupForecastAsync(DateTime startTime, CancellationToken cancellationToken = default)
+        {
+            return Task.FromResult<WeatherPillViewModel?>(new WeatherPillViewModel
+            {
+                TemperatureC = 4,
+                WindLabel = "Light wind",
+                RainLabel = "Dry",
+                IconType = "wind",
+                Summary = "4°C · Light wind · Dry"
+            });
+        }
+    }
+
+    private sealed class StubTempDataProvider : ITempDataProvider
+    {
+        public IDictionary<string, object> LoadTempData(HttpContext context) => new Dictionary<string, object>();
+        public void SaveTempData(HttpContext context, IDictionary<string, object> values) { }
+    }
+}

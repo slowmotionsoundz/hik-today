@@ -1,8 +1,34 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model HIKToday.Web.Models.ViewModels.TodayScreenViewModel
+
+@{
+    ViewData["Title"] = "Today";
+    var isCoachOrAdmin = User.IsInRole("Coach") || User.IsInRole("Admin");
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hik-hero d-flex justify-content-between align-items-center">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Today</h1>
+        <div class="hik-hero-subtitle">@Model.TeamName</div>
+    </div>
+    @if (isCoachOrAdmin)
+    {
+        <a asp-controller="Events" asp-action="Create" class="btn btn-light btn-sm rounded-pill fw-semibold px-3">
+            + New event
+        </a>
+    }
 </div>
+
+@if (Model.Events.Count == 0)
+{
+    <div class="hik-card text-center py-5">
+        <p class="fw-semibold mb-1">No upcoming sessions scheduled</p>
+        <p class="text-muted small mb-0">Check back later or ask a coach to add a session.</p>
+    </div>
+}
+else
+{
+    @foreach (var ev in Model.Events)
+    {
+        <partial name="_EventCard" model="ev" />
+    }
+}
