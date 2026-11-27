@@ -23,8 +23,11 @@
                 <span class="badge bg-light text-dark border">@(pitch.IsOutdoor ? "Outdoor (Weather on)" : "Indoor")</span>
             </div>
         </div>
-        <form asp-action="Delete" asp-route-id="@pitch.Id" method="post" onsubmit="return confirm('Remove this pitch?');">
-            <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">Delete</button>
-        </form>
+        <div class="d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@pitch.Id" class="btn btn-outline-secondary btn-sm rounded-pill">Edit</a>
+            <form asp-action="Delete" asp-route-id="@pitch.Id" method="post" onsubmit="return confirm('Remove this pitch?');">
+                <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill">Delete</button>
+            </form>
+        </div>
     </div>
 }

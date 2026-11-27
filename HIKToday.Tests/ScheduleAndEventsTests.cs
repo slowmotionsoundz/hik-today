@@ -2,14 +2,19 @@ using System.Security.Claims;
 using HIKToday.Web.Controllers;
 using HIKToday.Web.Data;
 using HIKToday.Web.Models;
+using HIKToday.Web.Models.Dtos;
 using HIKToday.Web.Models.ViewModels;
 using HIKToday.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 
 namespace HIKToday.Tests;
 
@@ -189,9 +194,80 @@ public class ScheduleAndEventsTests : IDisposable
 
         var result = await apiController.GetToday(CancellationToken.None);
 
-        var okResult = Assert.IsType<OkObjectResult>(result);
-        var items = Assert.IsAssignableFrom<IEnumerable<object>>(okResult.Value);
-        Assert.Single(items);
+        var okResult = Assert.IsType<OkObjectResult>(result.Result);
+        var items = Assert.IsType<List<ScheduleEventDto>>(okResult.Value);
+        var item = Assert.Single(items);
+        Assert.Equal("Training", item.Title);
+        Assert.NotNull(item.Weather);
+        Assert.Equal("4°C · Light wind · Dry", item.Weather.Summary);
+    }
+
+    [Fact]
+    public async Task PitchesController_Edit_UpdatesNameSurfaceAndOutdoorFlag()
+    {
+        var pitch = await _context.Pitches.FirstAsync(p => p.Name == "Maglegårdsvej Kunst 1");
+        var controller = new PitchesController(_context)
+        {
+            TempData = new TempDataDictionary(new DefaultHttpContext(), new StubTempDataProvider())
+        };
+
+        var updatedModel = new Pitch
+        {
+            Id = pitch.Id,
+            Name = "HIK Hal 1",
+            Address = "Hartmannsvej 37",
+            SurfaceType = "Indoor turf",
+            IsOutdoor = false
+        };
+
+        var result = await controller.Edit(pitch.Id, updatedModel);
+
+        var redirect = Assert.IsType<RedirectToActionResult>(result);
+        Assert.Equal("Index", redirect.ActionName);
+
+        var saved = await _context.Pitches.FirstAsync(p => p.Id == pitch.Id);
+        Assert.Equal("HIK Hal 1", saved.Name);
+        Assert.Equal("Hartmannsvej 37", saved.Address);
+        Assert.Equal("Indoor turf", saved.SurfaceType);
+        Assert.False(saved.IsOutdoor);
+    }
+
+    [Fact]
+    public async Task UsersController_AssignRole_AllowsFirstAdminBootstrapWhenNoAdminsExist()
+    {
+        var (userManager, roleManager) = BuildIdentityManagers();
+        Assert.True((await roleManager.CreateAsync(new IdentityRole("Admin"))).Succeeded);
+        var user = new IdentityUser { UserName = "coach@hik.dk", Email = "coach@hik.dk" };
+        Assert.True((await userManager.CreateAsync(user)).Succeeded);
+
+        var controller = BuildUsersController(roleManager, userManager, roles: []);
+
+        var result = await controller.AssignRole(user.Id, "Admin");
+
+        var redirect = Assert.IsType<RedirectToActionResult>(result);
+        Assert.Equal("Index", redirect.ActionName);
+        Assert.True(await userManager.IsInRoleAsync(user, "Admin"));
+    }
+
+    [Fact]
+    public async Task UsersController_RoleManagement_ReturnsForbidWhenAdminExistsAndCallerIsNotAdmin()
+    {
+        var (userManager, roleManager) = BuildIdentityManagers();
+        Assert.True((await roleManager.CreateAsync(new IdentityRole("Admin"))).Succeeded);
+        Assert.True((await roleManager.CreateAsync(new IdentityRole("Coach"))).Succeeded);
+
+        var existingAdmin = new IdentityUser { UserName = "admin@hik.dk", Email = "admin@hik.dk" };
+        var targetUser = new IdentityUser { UserName = "parent@hik.dk", Email = "parent@hik.dk" };
+        Assert.True((await userManager.CreateAsync(existingAdmin)).Succeeded);
+        Assert.True((await userManager.CreateAsync(targetUser)).Succeeded);
+        Assert.True((await userManager.AddToRoleAsync(existingAdmin, "Admin")).Succeeded);
+
+        var controller = BuildUsersController(roleManager, userManager, roles: ["Coach"]);
+
+        Assert.IsType<ForbidResult>(await controller.AddNewRole());
+        Assert.IsType<ForbidResult>(await controller.AddNewRole("Parent"));
+        Assert.IsType<ForbidResult>(await controller.AssignRole());
+        Assert.IsType<ForbidResult>(await controller.AssignRole(targetUser.Id, "Coach"));
     }
 
     [Fact]
@@ -212,6 +288,56 @@ public class ScheduleAndEventsTests : IDisposable
         Assert.NotNull(pitchesAuth);
         Assert.Equal("Coach,Admin", pitchesAuth.Roles);
         Assert.NotNull(usersAuth);
+    }
+
+    private UsersController BuildUsersController(
+        RoleManager<IdentityRole> roleManager,
+        UserManager<IdentityUser> userManager,
+        IEnumerable<string> roles)
+    {
+        var claims = new List<Claim>
+        {
+            new(ClaimTypes.NameIdentifier, "caller-1"),
+            new(ClaimTypes.Name, "caller@hik.dk")
+        };
+        claims.AddRange(roles.Select(r => new Claim(ClaimTypes.Role, r)));
+
+        var httpContext = new DefaultHttpContext
+        {
+            User = new ClaimsPrincipal(new ClaimsIdentity(claims, "TestAuth"))
+        };
+
+        return new UsersController(_context, roleManager, userManager)
+        {
+            ControllerContext = new ControllerContext { HttpContext = httpContext },
+            TempData = new TempDataDictionary(httpContext, new StubTempDataProvider())
+        };
+    }
+
+    private (UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager) BuildIdentityManagers()
+    {
+        var userStore = new UserStore<IdentityUser>(_context);
+        var roleStore = new RoleStore<IdentityRole>(_context);
+
+        var userManager = new UserManager<IdentityUser>(
+            userStore,
+            Options.Create(new IdentityOptions()),
+            new PasswordHasher<IdentityUser>(),
+            [],
+            [],
+            new UpperInvariantLookupNormalizer(),
+            new IdentityErrorDescriber(),
+            null!,
+            NullLogger<UserManager<IdentityUser>>.Instance);
+
+        var roleManager = new RoleManager<IdentityRole>(
+            roleStore,
+            [],
+            new UpperInvariantLookupNormalizer(),
+            new IdentityErrorDescriber(),
+            NullLogger<RoleManager<IdentityRole>>.Instance);
+
+        return (userManager, roleManager);
     }
 
     private HomeController BuildHomeController(string userId)

@@ -14,27 +14,7 @@
 
 <div class="hik-card">
     <form asp-action="Create" method="post">
-        <div class="mb-3">
-            <label asp-for="Name" class="form-label fw-semibold"></label>
-            <input asp-for="Name" class="form-control rounded-3" placeholder="Maglegårdsvej Kunst 3" />
-            <span asp-validation-for="Name" class="text-danger small"></span>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="Address" class="form-label fw-semibold"></label>
-            <input asp-for="Address" class="form-control rounded-3" placeholder="Maglegårdsvej 12, 2900 Hellerup" />
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="SurfaceType" class="form-label fw-semibold">Surface</label>
-            <input asp-for="SurfaceType" class="form-control rounded-3" />
-        </div>
-
-        <div class="form-check mb-4">
-            <input asp-for="IsOutdoor" class="form-check-input" />
-            <label asp-for="IsOutdoor" class="form-check-label">Outdoor pitch (show Hellerup weather)</label>
-        </div>
-
+        <partial name="_PitchFormFields" model="Model" />
         <button type="submit" class="btn hik-btn-navy w-100 py-2">Save pitch</button>
     </form>
 </div>

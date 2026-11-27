@@ -47,6 +47,47 @@ public class PitchesController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    public async Task<IActionResult> Edit(int id)
+    {
+        var pitch = await _context.Pitches.FindAsync(id);
+        if (pitch is null)
+        {
+            return NotFound();
+        }
+
+        return View(pitch);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, Pitch model)
+    {
+        if (id != model.Id)
+        {
+            return BadRequest();
+        }
+
+        var pitch = await _context.Pitches.FindAsync(id);
+        if (pitch is null)
+        {
+            return NotFound();
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        pitch.Name = model.Name.Trim();
+        pitch.Address = (model.Address ?? string.Empty).Trim();
+        pitch.SurfaceType = (model.SurfaceType ?? string.Empty).Trim();
+        pitch.IsOutdoor = model.IsOutdoor;
+
+        await _context.SaveChangesAsync();
+        TempData["Message"] = $"Updated pitch {pitch.Name}.";
+        return RedirectToAction(nameof(Index));
+    }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(int id)

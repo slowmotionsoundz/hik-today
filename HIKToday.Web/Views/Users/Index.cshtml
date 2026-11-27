@@ -3,6 +3,8 @@
 @{
     ViewData["Title"] = "Roles";
     var userRoles = ViewBag.UserRoles as Dictionary<string, IList<string>> ?? new Dictionary<string, IList<string>>();
+    var canManageRoles = ViewBag.CanManageRoles as bool? ?? false;
+    var needsAdminBootstrap = ViewBag.NeedsAdminBootstrap as bool? ?? false;
 }
 
 <div class="hik-hero d-flex justify-content-between align-items-center flex-wrap gap-2">
@@ -10,11 +12,21 @@
         <h1 class="h4 fw-bold mb-0">Users and Roles</h1>
         <div class="hik-hero-subtitle">Manage Coach, Admin, and Parent access</div>
     </div>
-    <div class="d-flex gap-2">
-        <a asp-action="AddNewRole" class="btn btn-outline-light btn-sm rounded-pill px-3">New role</a>
-        <a asp-action="AssignRole" class="btn btn-light btn-sm rounded-pill fw-semibold px-3">Assign role</a>
-    </div>
+    @if (canManageRoles)
+    {
+        <div class="d-flex gap-2">
+            <a asp-action="AddNewRole" class="btn btn-outline-light btn-sm rounded-pill px-3">New role</a>
+            <a asp-action="AssignRole" class="btn btn-light btn-sm rounded-pill fw-semibold px-3">Assign role</a>
+        </div>
+    }
 </div>
+
+@if (needsAdminBootstrap)
+{
+    <div class="alert alert-info rounded-4 shadow-sm mb-3" role="status">
+        <strong>First-time setup:</strong> No Admin exists yet. Use <strong>Assign role</strong> to promote the first Admin account.
+    </div>
+}
 
 <div class="hik-card">
     @if (Model.Count == 0)

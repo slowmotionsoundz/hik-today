@@ -35,12 +35,20 @@ public class UsersController : Controller
             userRoles[user.Id] = await _userManager.GetRolesAsync(user);
         }
 
+        var admins = await _userManager.GetUsersInRoleAsync("Admin");
         ViewBag.UserRoles = userRoles;
+        ViewBag.NeedsAdminBootstrap = admins.Count == 0;
+        ViewBag.CanManageRoles = await CanManageRolesAsync();
         return View(users);
     }
 
-    public IActionResult AddNewRole()
+    public async Task<IActionResult> AddNewRole()
     {
+        if (!await CanManageRolesAsync())
+        {
+            return Forbid();
+        }
+
         return View();
     }
 
@@ -48,6 +56,11 @@ public class UsersController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> AddNewRole(string roleName)
     {
+        if (!await CanManageRolesAsync())
+        {
+            return Forbid();
+        }
+
         if (string.IsNullOrWhiteSpace(roleName))
         {
             TempData["Message"] = "Please enter a role name.";
@@ -68,6 +81,11 @@ public class UsersController : Controller
 
     public async Task<IActionResult> AssignRole()
     {
+        if (!await CanManageRolesAsync())
+        {
+            return Forbid();
+        }
+
         ViewBag.Users = await _context.Users.OrderBy(u => u.Email).ToListAsync();
         ViewBag.Roles = await _context.Roles.OrderBy(r => r.Name).ToListAsync();
         return View();
@@ -77,6 +95,11 @@ public class UsersController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> AssignRole(string userId, string roleName)
     {
+        if (!await CanManageRolesAsync())
+        {
+            return Forbid();
+        }
+
         var user = await _userManager.FindByIdAsync(userId);
         if (user is null || string.IsNullOrWhiteSpace(roleName))
         {
@@ -93,5 +116,10 @@ public class UsersController : Controller
 
         TempData["Message"] = $"Assigned {roleName} to {user.Email}. Log out and back in for role changes to take effect.";
         return RedirectToAction(nameof(Index));
+    }
+
+    private async Task<bool> CanManageRolesAsync()
+    {
+        return User.IsInRole("Admin") || (await _userManager.GetUsersInRoleAsync("Admin")).Count == 0;
     }
 }

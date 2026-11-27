@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "New Event";
+    ViewData["IdPrefix"] = "create";
 }
 
 <div class="hik-hero d-flex align-items-center gap-3">
@@ -14,73 +15,7 @@
 
 <div class="hik-card">
     <form asp-action="Create" method="post">
-        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
-
-        <div class="mb-3">
-            <label class="form-label fw-semibold">Status</label>
-            <div class="hik-segmented">
-                <input type="radio" asp-for="Status" value="Confirmed" id="create-confirmed" />
-                <label for="create-confirmed">Confirmed</label>
-
-                <input type="radio" asp-for="Status" value="Changed" id="create-changed" />
-                <label for="create-changed">Changed</label>
-
-                <input type="radio" asp-for="Status" value="Cancelled" id="create-cancelled" />
-                <label for="create-cancelled">Cancelled</label>
-            </div>
-        </div>
-
-        <div class="row g-2 mb-3">
-            <div class="col-sm-7">
-                <label asp-for="Title" class="form-label fw-semibold"></label>
-                <input asp-for="Title" class="form-control rounded-3" placeholder="Training or Match vs. B.93" />
-                <span asp-validation-for="Title" class="text-danger small"></span>
-            </div>
-            <div class="col-sm-5">
-                <label asp-for="EventType" class="form-label fw-semibold"></label>
-                <select asp-for="EventType" class="form-select rounded-3">
-                    <option value="Training">Training</option>
-                    <option value="Match">Match</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="TeamId" class="form-label fw-semibold"></label>
-            <select asp-for="TeamId" asp-items="Model.Teams" class="form-select rounded-3"></select>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="PitchId" class="form-label fw-semibold"></label>
-            <select asp-for="PitchId" asp-items="Model.Pitches" class="form-select rounded-3"></select>
-        </div>
-
-        <div class="row g-2 mb-3">
-            <div class="col-12 col-sm-4">
-                <label asp-for="EventDate" class="form-label fw-semibold">Date</label>
-                <input asp-for="EventDate" class="form-control rounded-3" />
-            </div>
-            <div class="col-6 col-sm-4">
-                <label asp-for="StartTime" class="form-label fw-semibold">Start time</label>
-                <input asp-for="StartTime" class="form-control rounded-3" />
-            </div>
-            <div class="col-6 col-sm-4">
-                <label asp-for="EndTime" class="form-label fw-semibold">End time</label>
-                <input asp-for="EndTime" class="form-control rounded-3" />
-            </div>
-            <span asp-validation-for="EndTime" class="text-danger small"></span>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="XpsOriginalNote" class="form-label fw-semibold"></label>
-            <input asp-for="XpsOriginalNote" class="form-control rounded-3" placeholder="Example: was Kunst 1" />
-        </div>
-
-        <div class="mb-4">
-            <label asp-for="CoachNote" class="form-label fw-semibold"></label>
-            <textarea asp-for="CoachNote" rows="3" class="form-control rounded-3" placeholder="Optional note for parents"></textarea>
-        </div>
-
+        <partial name="_EventFormFields" model="Model" />
         <button type="submit" class="btn hik-btn-navy w-100 py-2">Save event</button>
     </form>
 </div>
