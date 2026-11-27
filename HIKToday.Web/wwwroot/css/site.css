@@ -260,16 +260,19 @@ body.hik-body {
 }
 
 .hik-btn-going {
-  background-color: #0d8f68;
-  border-color: #0d8f68;
-  color: #ffffff;
+  background-color: #eef2f7;
+  border-color: #e1e7ef;
+  color: #1e334d;
   border-radius: 999px;
   font-weight: 600;
 }
 
-.hik-btn-going:hover,
+.hik-btn-going:hover {
+  background-color: #dfe6ef;
+}
+
 .hik-btn-going.active {
-  background-color: #0a7454;
+  background-color: #0d8f68;
   border-color: #0a7454;
   color: #ffffff;
 }
@@ -297,9 +300,9 @@ body.hik-body {
 }
 
 .hik-btn-decline.active {
-  background-color: #d5deea;
-  border-color: #9fb0c7;
-  color: #10243e;
+  background-color: #c62828;
+  border-color: #b71c1c;
+  color: #ffffff;
 }
 
 .hik-segmented {
