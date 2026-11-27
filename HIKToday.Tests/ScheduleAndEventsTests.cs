@@ -73,7 +73,7 @@ public class ScheduleAndEventsTests : IDisposable
     {
         var controller = BuildHomeController("parent-1");
 
-        var result = await controller.Index(CancellationToken.None);
+        var result = await controller.Index(null, null, null, CancellationToken.None);
 
         var viewResult = Assert.IsType<ViewResult>(result);
         var vm = Assert.IsType<TodayScreenViewModel>(viewResult.Model);
@@ -81,6 +81,76 @@ public class ScheduleAndEventsTests : IDisposable
         Assert.Equal("Changed from XPS (was Kunst 1)", card.StatusBadgeText);
         Assert.Equal("4°C · Light wind · Dry", card.Weather?.Summary);
         Assert.True(vm.WeatherAvailable);
+        Assert.Equal(1, vm.UpcomingCount);
+        Assert.Equal(1, vm.ChangedCount);
+    }
+
+    [Fact]
+    public async Task HomeController_Index_FiltersByStatusWhileKeepingSummaryCounts()
+    {
+        var team = await _context.Teams.FirstAsync();
+        var pitch = await _context.Pitches.FirstAsync(p => p.Name == "Maglegårdsvej Kunst 1");
+        _context.Events.Add(new ClubEvent
+        {
+            TeamId = team.Id,
+            PitchId = pitch.Id,
+            Title = "Match vs. B.93",
+            EventType = "Match",
+            StartTime = DateTime.Today.AddDays(2).AddHours(10),
+            EndTime = DateTime.Today.AddDays(2).AddHours(11).AddMinutes(30),
+            Status = "Confirmed"
+        });
+        await _context.SaveChangesAsync();
+
+        var controller = BuildHomeController("parent-1");
+
+        var changedResult = Assert.IsType<ViewResult>(await controller.Index(null, "Changed", null, CancellationToken.None));
+        var changedVm = Assert.IsType<TodayScreenViewModel>(changedResult.Model);
+        Assert.Single(changedVm.Events);
+        Assert.Equal("Changed", changedVm.Events[0].Status);
+        Assert.Equal("Changed", changedVm.SelectedStatus);
+        Assert.Equal(2, changedVm.UpcomingCount);
+        Assert.Equal(1, changedVm.ChangedCount);
+
+        var confirmedResult = Assert.IsType<ViewResult>(await controller.Index(null, "Confirmed", null, CancellationToken.None));
+        var confirmedVm = Assert.IsType<TodayScreenViewModel>(confirmedResult.Model);
+        var confirmedCard = Assert.Single(confirmedVm.Events);
+        Assert.Equal("Match vs. B.93", confirmedCard.Title);
+    }
+
+    [Fact]
+    public async Task HomeController_Index_FiltersBySearchQueryAndTeam()
+    {
+        var secondTeam = new Team { Name = "HIK U11 Girls", AgeGroup = "U11", XpsSourceName = "HIK U11 Piger" };
+        var pitch = await _context.Pitches.FirstAsync(p => p.Name == "Maglegårdsvej Kunst 1");
+        _context.Teams.Add(secondTeam);
+        await _context.SaveChangesAsync();
+
+        _context.Events.Add(new ClubEvent
+        {
+            TeamId = secondTeam.Id,
+            PitchId = pitch.Id,
+            Title = "Cup Qualifier",
+            EventType = "Match",
+            StartTime = DateTime.Today.AddDays(1).AddHours(11),
+            EndTime = DateTime.Today.AddDays(1).AddHours(12),
+            Status = "Confirmed"
+        });
+        await _context.SaveChangesAsync();
+
+        var controller = BuildHomeController("parent-1");
+
+        var searchResult = Assert.IsType<ViewResult>(await controller.Index("kunst 2", null, null, CancellationToken.None));
+        var searchVm = Assert.IsType<TodayScreenViewModel>(searchResult.Model);
+        var matchedCard = Assert.Single(searchVm.Events);
+        Assert.Equal("Maglegårdsvej Kunst 2", matchedCard.PitchName);
+        Assert.True(searchVm.HasActiveFilters);
+
+        var teamResult = Assert.IsType<ViewResult>(await controller.Index(null, null, secondTeam.Id, CancellationToken.None));
+        var teamVm = Assert.IsType<TodayScreenViewModel>(teamResult.Model);
+        var teamCard = Assert.Single(teamVm.Events);
+        Assert.Equal("HIK U11 Girls", teamCard.TeamName);
+        Assert.Equal("Cup Qualifier", teamCard.Title);
     }
 
     [Fact]
