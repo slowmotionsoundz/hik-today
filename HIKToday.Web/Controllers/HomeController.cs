@@ -5,6 +5,7 @@ using HIKToday.Web.Models;
 using HIKToday.Web.Models.ViewModels;
 using HIKToday.Web.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace HIKToday.Web.Controllers;
@@ -22,16 +23,52 @@ public class HomeController : Controller
         _weatherService = weatherService;
     }
 
-    public async Task<IActionResult> Index(CancellationToken cancellationToken)
+    public async Task<IActionResult> Index(
+        string? q,
+        string? status,
+        int? teamId,
+        CancellationToken cancellationToken)
     {
         var today = DateTime.Today;
         var currentVisitorId = GetCurrentResponderId(createCookieIfMissing: false);
+        var selectedStatus = NormalizeStatusFilter(status);
 
-        var events = await _context.Events
+        var teams = await _context.Teams
+            .OrderBy(t => t.Name)
+            .ToListAsync(cancellationToken);
+
+        var upcomingQuery = _context.Events
             .Include(e => e.Team)
             .Include(e => e.Pitch)
             .Include(e => e.Attendances)
-            .Where(e => e.StartTime >= today)
+            .Where(e => e.StartTime >= today);
+
+        var upcomingCount = await upcomingQuery.CountAsync(cancellationToken);
+        var changedCount = await upcomingQuery.CountAsync(e => e.Status == "Changed", cancellationToken);
+
+        var filteredQuery = upcomingQuery;
+        if (teamId.HasValue)
+        {
+            filteredQuery = filteredQuery.Where(e => e.TeamId == teamId.Value);
+        }
+
+        if (selectedStatus != "All")
+        {
+            filteredQuery = filteredQuery.Where(e => e.Status == selectedStatus);
+        }
+
+        if (!string.IsNullOrWhiteSpace(q))
+        {
+            var term = q.Trim().ToLower();
+            filteredQuery = filteredQuery.Where(e =>
+                e.Title.ToLower().Contains(term) ||
+                (e.Pitch != null && e.Pitch.Name.ToLower().Contains(term)) ||
+                (e.Team != null && e.Team.Name.ToLower().Contains(term)) ||
+                (e.CoachNote != null && e.CoachNote.ToLower().Contains(term)) ||
+                (e.XpsOriginalNote != null && e.XpsOriginalNote.ToLower().Contains(term)));
+        }
+
+        var events = await filteredQuery
             .OrderBy(e => e.StartTime)
             .ToListAsync(cancellationToken);
 
@@ -72,11 +109,27 @@ public class HomeController : Controller
             });
         }
 
+        var teamItems = new List<SelectListItem>
+        {
+            new("All teams", "", teamId is null)
+        };
+        teamItems.AddRange(teams.Select(t => new SelectListItem(t.Name, t.Id.ToString(), teamId == t.Id)));
+
+        var headerTeamName = teamId.HasValue
+            ? teams.FirstOrDefault(t => t.Id == teamId.Value)?.Name ?? "HIK Youth"
+            : (teams.Count == 1 ? teams[0].Name : "All HIK Teams");
+
         var vm = new TodayScreenViewModel
         {
-            TeamName = cards.FirstOrDefault()?.TeamName ?? "HIK U12 Boys",
+            TeamName = headerTeamName,
             Events = cards,
-            WeatherAvailable = weatherAvailable
+            WeatherAvailable = weatherAvailable,
+            SearchQuery = q?.Trim(),
+            SelectedStatus = selectedStatus,
+            SelectedTeamId = teamId,
+            UpcomingCount = upcomingCount,
+            ChangedCount = changedCount,
+            Teams = teamItems
         };
 
         return View(vm);
@@ -170,6 +223,13 @@ public class HomeController : Controller
         });
         return newId;
     }
+
+    private static string NormalizeStatusFilter(string? status) => status switch
+    {
+        "Changed" => "Changed",
+        "Confirmed" => "Confirmed",
+        _ => "All"
+    };
 
     private static string FormatDayLabel(DateTime startTime, DateTime today)
     {

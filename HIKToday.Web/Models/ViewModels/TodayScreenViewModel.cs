@@ -1,13 +1,27 @@
+using Microsoft.AspNetCore.Mvc.Rendering;
+
 namespace HIKToday.Web.Models.ViewModels;
 
 /// <summary>
-/// ViewModel for the parent-facing Today screen.
+/// ViewModel for the parent-facing Today screen with search and filter state.
 /// </summary>
 public class TodayScreenViewModel
 {
     public string TeamName { get; set; } = "HIK U12 Boys";
     public List<EventCardViewModel> Events { get; set; } = [];
     public bool WeatherAvailable { get; set; }
+
+    public string? SearchQuery { get; set; }
+    public string SelectedStatus { get; set; } = "All";
+    public int? SelectedTeamId { get; set; }
+    public int UpcomingCount { get; set; }
+    public int ChangedCount { get; set; }
+    public List<SelectListItem> Teams { get; set; } = [];
+
+    public bool HasActiveFilters =>
+        !string.IsNullOrWhiteSpace(SearchQuery) ||
+        SelectedStatus != "All" ||
+        SelectedTeamId.HasValue;
 }
 
 /// <summary>
