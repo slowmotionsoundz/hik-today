@@ -1,0 +1,24 @@
+@model HIKToday.Web.Models.Team
+
+@{
+    ViewData["Title"] = "Add Team";
+}
+
+<div class="hik-hero d-flex align-items-center gap-3">
+    <a asp-action="Index" class="btn btn-sm btn-outline-light rounded-pill px-3">Back</a>
+    <div>
+        <h1 class="h4 fw-bold mb-0">Add Team</h1>
+        <div class="hik-hero-subtitle">Add a HIK squad</div>
+    </div>
+</div>
+
+<div class="hik-card">
+    <form asp-action="Create" method="post">
+        <partial name="_TeamFormFields" model="Model" />
+        <button type="submit" class="btn hik-btn-navy w-100 py-2">Save team</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

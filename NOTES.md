@@ -2,19 +2,21 @@
 
 ## Decisions Made
 - Created standalone project in `/Users/eqeu/Desktop/HIKToday` (`slowmotionsoundz/hik-today`, private GitHub repo) so `MVC1` stays clean and separate.
-- Kept `main` unused; `feat/project-setup` is the base branch.
-- Merged PR #1 (`feat/today-weather-api` into `feat/project-setup`, commit `677b350`) and PR #11 (`feat/search-filter` into `feat/project-setup`, commit `78b1007`).
-- Created GitHub labels, 3 milestones (`Week 1`, `Week 2`, `Week 3`), and Issues #2 to #10 (`https://github.com/slowmotionsoundz/hik-today/issues`).
-- Selected plain-language button label `Sync from XPS` and subtitle `Bring in sessions from XPS` for Phase 2 schedule import (Issue #6).
+- Set up clean Git structure: `main` (production, untouched), `dev` (development integration), and feature branches (`feat/*`).
+- Merged PR #1 (`feat/today-weather-api`), PR #11 (`feat/search-filter`), PR #12 (`feat/xps-import`), and PR #13 (`feat/teams-and-roster`).
+- Switched seeded squads to **HIK U14 T1** (`HIK U14 Drenge T1`) and **HIK U14 T2** (`HIK U14 Drenge T2`).
+- Attendance RSVP buttons start neutral gray. When clicked, "Going" turns green and "Can't make it" turns red, with unselected options remaining neutral gray.
 
 ## Current Status
-- Working on branch `feat/xps-import` (Issue #6):
-  - Added `IXpsScheduleSyncService` and `XpsScheduleSyncService` supporting `.ics` calendar uploads and pasted XPS schedule text.
-  - Added `EventsController.Import` (GET/POST, protected by `[Authorize(Roles = "Coach,Admin")]`), `ImportScheduleViewModel`, `Views/Events/Import.cshtml`, and `Sync XPS` nav link.
-  - Sync preserves existing `Changed` and `Cancelled` coach edits (`Keep change`), skips duplicates, and creates missing pitches automatically.
-  - Added `XpsImportTests.cs` alongside `HellerupWeatherServiceTests.cs` and `ScheduleAndEventsTests.cs`.
+- Branch `dev` is up to date and contains all Phase 1 and Phase 2 features:
+  - Open-Meteo live Hellerup weather cache and API endpoint.
+  - Search and filter bar with compact summary pill.
+  - XPS schedule import and sync (.ics and plain text).
+  - Teams management with HIK U14 T1/T2 squads and green "My team" indicator.
+  - Session Details view with attendance roster (Going / Can't make it).
+  - Clean three-state RSVP buttons.
+  - 26 of 26 tests passing.
 
 ## Open Questions & Next Steps
-- Review the PR for `feat/xps-import` and test `Events/Import` in your browser or GitHub Codespaces.
-- Submit the Dec 1 Pre-Project Planning Template with your name, email, and GitHub Issues link.
-- Next feature branch: `TeamsController` CRUD and Event Details roster view (Issue #7).
+- Submit the Dec 1 Pre-Project Planning Template (Issue #8).
+- Next feature branch: Week 3 polish (Issue #9: `Attendance.UserId` FK migration, role removal in `UsersController`, and custom `Privacy.cshtml`).

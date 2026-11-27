@@ -17,11 +17,99 @@ public class EventsController : Controller
 {
     private readonly ApplicationDbContext _context;
     private readonly IXpsScheduleSyncService _syncService;
+    private readonly IWeatherService _weatherService;
 
-    public EventsController(ApplicationDbContext context, IXpsScheduleSyncService? syncService = null)
+    public EventsController(
+        ApplicationDbContext context,
+        IXpsScheduleSyncService? syncService = null,
+        IWeatherService? weatherService = null)
     {
         _context = context;
         _syncService = syncService ?? new XpsScheduleSyncService(context);
+        _weatherService = weatherService!;
+    }
+
+    [AllowAnonymous]
+    public async Task<IActionResult> Details(int id, CancellationToken cancellationToken)
+    {
+        var ev = await _context.Events
+            .Include(e => e.Team)
+            .Include(e => e.Pitch)
+            .Include(e => e.Attendances)
+            .FirstOrDefaultAsync(e => e.Id == id, cancellationToken);
+
+        if (ev is null)
+        {
+            return NotFound();
+        }
+
+        WeatherPillViewModel? weather = null;
+        if (ev.Pitch is { IsOutdoor: true } && _weatherService is not null)
+        {
+            weather = await _weatherService.GetHellerupForecastAsync(ev.StartTime, cancellationToken);
+        }
+
+        var today = DateTime.Today;
+        var dayDiff = (ev.StartTime.Date - today).Days;
+        var dayLabel = dayDiff switch
+        {
+            0 => "Today",
+            1 => "Tomorrow",
+            >= 2 and <= 6 => ev.StartTime.ToString("dddd"),
+            _ => ev.StartTime.ToString("ddd d MMM")
+        };
+
+        var statusBadgeText = ev.Status == "Changed"
+            ? (string.IsNullOrWhiteSpace(ev.XpsOriginalNote) ? "Changed from XPS" : $"Changed from XPS ({ev.XpsOriginalNote.Trim()})")
+            : ev.Status;
+
+        var roster = ev.Attendances
+            .OrderByDescending(a => a.Response == "Going")
+            .ThenBy(a => a.PlayerName)
+            .Select(a => new RosterRowViewModel
+            {
+                AttendanceId = a.Id,
+                PlayerName = a.PlayerName,
+                Response = a.Response
+            })
+            .ToList();
+
+        var vm = new EventDetailsViewModel
+        {
+            Id = ev.Id,
+            Title = ev.Title,
+            EventType = ev.EventType,
+            TeamName = ev.Team?.Name ?? "HIK U14",
+            PitchName = ev.Pitch?.Name ?? "Pitch TBD",
+            PitchSurface = ev.Pitch?.SurfaceType ?? "Artificial turf",
+            DayLabel = dayLabel,
+            TimeRangeLabel = $"{ev.StartTime:HH:mm} - {ev.EndTime:HH:mm}",
+            Status = ev.Status,
+            StatusBadgeText = statusBadgeText,
+            CoachNote = ev.CoachNote,
+            Weather = weather,
+            GoingCount = roster.Count(r => r.Response == "Going"),
+            NotGoingCount = roster.Count(r => r.Response == "NotGoing"),
+            Roster = roster
+        };
+
+        return View(vm);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RemoveAttendance(int id, int eventId)
+    {
+        var row = await _context.Attendances.FirstOrDefaultAsync(a => a.Id == id && a.ClubEventId == eventId);
+        if (row is null)
+        {
+            return NotFound();
+        }
+
+        _context.Attendances.Remove(row);
+        await _context.SaveChangesAsync();
+        TempData["Message"] = $"Removed {row.PlayerName} from roster.";
+        return RedirectToAction(nameof(Details), new { id = eventId });
     }
 
     public async Task<IActionResult> Create()
