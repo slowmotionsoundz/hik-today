@@ -44,12 +44,19 @@ public static class DbInitializer
     {
         if (!await context.Teams.AnyAsync())
         {
-            context.Teams.Add(new Team
-            {
-                Name = "HIK U12 Boys",
-                AgeGroup = "U12",
-                XpsSourceName = "HIK U12 Drenge"
-            });
+            context.Teams.AddRange(
+                new Team
+                {
+                    Name = "HIK U14 T1",
+                    AgeGroup = "U14",
+                    XpsSourceName = "HIK U14 Drenge T1"
+                },
+                new Team
+                {
+                    Name = "HIK U14 T2",
+                    AgeGroup = "U14",
+                    XpsSourceName = "HIK U14 Drenge T2"
+                });
             await context.SaveChangesAsync();
         }
 
@@ -82,7 +89,9 @@ public static class DbInitializer
 
         if (!await context.Events.AnyAsync())
         {
-            var team = await context.Teams.FirstAsync();
+            var t1 = await context.Teams.FirstAsync(t => t.Name.Contains("T1")) ?? await context.Teams.FirstAsync();
+            var t2 = await context.Teams.FirstOrDefaultAsync(t => t.Name.Contains("T2")) ?? t1;
+            var kunst1 = await context.Pitches.FirstAsync(p => p.Name == "Maglegårdsvej Kunst 1");
             var kunst2 = await context.Pitches.FirstAsync(p => p.Name == "Maglegårdsvej Kunst 2");
             var gentofte = await context.Pitches.FirstAsync(p => p.Name == "Gentofte Sportspark");
 
@@ -94,9 +103,9 @@ public static class DbInitializer
             }
             var nextSaturday = today.AddDays(daysUntilSaturday);
 
-            var training = new ClubEvent
+            var t1Training = new ClubEvent
             {
-                TeamId = team.Id,
+                TeamId = t1.Id,
                 PitchId = kunst2.Id,
                 Title = "Training",
                 EventType = "Training",
@@ -107,9 +116,9 @@ public static class DbInitializer
                 CoachNote = "Kunst 1 is frozen today. Meet at Kunst 2 at 16:50."
             };
 
-            var match = new ClubEvent
+            var t1Match = new ClubEvent
             {
-                TeamId = team.Id,
+                TeamId = t1.Id,
                 PitchId = gentofte.Id,
                 Title = "Match vs. B.93",
                 EventType = "Match",
@@ -118,28 +127,66 @@ public static class DbInitializer
                 Status = "Confirmed"
             };
 
-            context.Events.AddRange(training, match);
+            var t2Training = new ClubEvent
+            {
+                TeamId = t2.Id,
+                PitchId = kunst1.Id,
+                Title = "T2 Training",
+                EventType = "Training",
+                StartTime = today.AddDays(2).AddHours(17).AddMinutes(30),
+                EndTime = today.AddDays(2).AddHours(19),
+                Status = "Confirmed"
+            };
+
+            context.Events.AddRange(t1Training, t1Match, t2Training);
             await context.SaveChangesAsync();
 
+            string[] playerNames =
+            [
+                "Oliver Hansen", "Lucas Møller", "Noah Lind", "William Holm",
+                "Oscar Nørgaard", "Emil Madsen", "Victor Jensen", "Alfred Krog",
+                "Carl Sørensen", "Malthe Bruun", "Valdemar Lund", "August Bech",
+                "Elias Friis", "Theo Vestergaard"
+            ];
+
             var attendances = new List<Attendance>();
-            for (var i = 1; i <= 14; i++)
+            for (var i = 0; i < playerNames.Length; i++)
             {
                 attendances.Add(new Attendance
                 {
-                    ClubEventId = training.Id,
-                    UserId = $"seed-u12-{i}",
-                    PlayerName = $"Player {i}",
+                    ClubEventId = t1Training.Id,
+                    UserId = $"seed-u14-t1-{i + 1}",
+                    PlayerName = playerNames[i],
                     Response = "Going"
                 });
             }
 
-            for (var i = 1; i <= 11; i++)
+            attendances.Add(new Attendance
+            {
+                ClubEventId = t1Training.Id,
+                UserId = "seed-u14-t1-15",
+                PlayerName = "Mikkel Krogh",
+                Response = "NotGoing"
+            });
+
+            for (var i = 0; i < 11; i++)
             {
                 attendances.Add(new Attendance
                 {
-                    ClubEventId = match.Id,
-                    UserId = $"seed-u12-{i}",
-                    PlayerName = $"Player {i}",
+                    ClubEventId = t1Match.Id,
+                    UserId = $"seed-u14-t1-{i + 1}",
+                    PlayerName = playerNames[i],
+                    Response = "Going"
+                });
+            }
+
+            for (var i = 0; i < 9; i++)
+            {
+                attendances.Add(new Attendance
+                {
+                    ClubEventId = t2Training.Id,
+                    UserId = $"seed-u14-t2-{i + 1}",
+                    PlayerName = $"T2 Player {i + 1}",
                     Response = "Going"
                 });
             }

@@ -1,0 +1,89 @@
+@model HIKToday.Web.Models.ViewModels.EventDetailsViewModel
+
+@{
+    ViewData["Title"] = "Session Details";
+    var isCoachOrAdmin = User.IsInRole("Coach") || User.IsInRole("Admin");
+}
+
+<div class="hik-hero d-flex justify-content-between align-items-center gap-2">
+    <div>
+        <h1 class="h4 fw-bold mb-0">Session Details</h1>
+        <div class="hik-hero-subtitle">@Model.TeamName &middot; @Model.EventType</div>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-sm btn-outline-light rounded-pill px-3">Back</a>
+        @if (isCoachOrAdmin)
+        {
+            <a asp-controller="Events" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-light rounded-pill fw-semibold px-3">Update</a>
+        }
+    </div>
+</div>
+
+<article class="hik-card">
+    <div class="mb-2">
+        <partial name="_StatusBadge" model="(Model.Status, Model.StatusBadgeText)" />
+    </div>
+
+    <h2 class="h5 fw-bold mb-1">
+        @Model.DayLabel @Model.TimeRangeLabel &middot; @Model.Title
+    </h2>
+
+    <div class="text-muted mb-2">
+        @Model.PitchName (@Model.PitchSurface)
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.CoachNote))
+    {
+        <div class="hik-note-box mb-3">
+            @Model.CoachNote
+        </div>
+    }
+
+    @if (Model.Weather is not null)
+    {
+        <div>
+            <partial name="_WeatherPill" model="Model.Weather" />
+        </div>
+    }
+</article>
+
+<section class="hik-card">
+    <h2 class="h5 fw-bold mb-3">Attendance Roster</h2>
+
+    <div class="d-flex gap-2 mb-3">
+        <span class="hik-roster-count hik-roster-going flex-fill text-center">Going (@Model.GoingCount)</span>
+        <span class="hik-roster-count hik-roster-decline flex-fill text-center">Can't make it (@Model.NotGoingCount)</span>
+    </div>
+
+    @if (Model.Roster.Count == 0)
+    {
+        <p class="text-muted small mb-0">No responses recorded yet.</p>
+    }
+    else
+    {
+        <div class="d-flex flex-column gap-2">
+            @foreach (var row in Model.Roster)
+            {
+                var isGoing = row.Response == "Going";
+                <div class="hik-roster-row">
+                    <span class="fw-semibold">@row.PlayerName</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="hik-badge @(isGoing ? "hik-badge-going" : "hik-badge-decline")">
+                            @(isGoing ? "Going" : "Can't make it")
+                        </span>
+                        @if (isCoachOrAdmin)
+                        {
+                            <form asp-action="RemoveAttendance" method="post">
+                                <input type="hidden" name="id" value="@row.AttendanceId" />
+                                <input type="hidden" name="eventId" value="@Model.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-secondary rounded-pill px-2 py-0" title="Remove">
+                                    &times;
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</section>
