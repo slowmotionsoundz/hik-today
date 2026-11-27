@@ -292,3 +292,42 @@ body.hik-body {
   border-top: 1px solid #e4e9f0;
   background-color: #ffffff;
 }
+
+.hik-import-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  background-color: #edf1f6;
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.hik-import-tab {
+  border: 0;
+  background: transparent;
+  color: #364b63;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hik-import-tab.active {
+  background-color: #0f2a4a;
+  color: #ffffff;
+}
+
+.hik-dropzone {
+  display: block;
+  padding: 24px 16px;
+  border: 1.5px dashed #94a3b8;
+  border-radius: 14px;
+  background-color: #f8fafc;
+  cursor: pointer;
+}
+
+.hik-dropzone:hover {
+  border-color: #0f2a4a;
+  background-color: #f1f5f9;
+}

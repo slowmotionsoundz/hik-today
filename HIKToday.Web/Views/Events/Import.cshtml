@@ -1,0 +1,136 @@
+@model HIKToday.Web.Models.ViewModels.ImportScheduleViewModel
+
+@{
+    ViewData["Title"] = "Import Schedule";
+}
+
+<div class="hik-hero d-flex align-items-center gap-3">
+    <a asp-controller="Home" asp-action="Index" class="btn btn-sm btn-outline-light rounded-pill px-3">Back</a>
+    <div>
+        <h1 class="h4 fw-bold mb-0">Import Schedule</h1>
+        <div class="hik-hero-subtitle">Bring in sessions from XPS</div>
+    </div>
+</div>
+
+<div class="hik-card">
+    <form asp-action="Import" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="InputMode" id="import-mode-input" />
+        <input type="hidden" asp-for="UploadedIcsContent" />
+        <input type="hidden" asp-for="UploadedFileName" />
+
+        <div class="mb-3">
+            <label asp-for="TeamId" class="form-label fw-semibold"></label>
+            <select asp-for="TeamId" asp-items="Model.Teams" class="form-select rounded-3"></select>
+        </div>
+
+        <div class="hik-import-tabs mb-3" role="tablist" aria-label="Import source">
+            <button type="button"
+                    class="hik-import-tab @(Model.InputMode != "text" ? "active" : "")"
+                    data-import-tab="ics">
+                Upload .ics file
+            </button>
+            <button type="button"
+                    class="hik-import-tab @(Model.InputMode == "text" ? "active" : "")"
+                    data-import-tab="text">
+                Paste XPS text
+            </button>
+        </div>
+
+        <div id="pane-ics" class="mb-3 @(Model.InputMode == "text" ? "d-none" : "")">
+            <label for="ics-file-input" class="hik-dropzone w-100 text-center">
+                <div class="fw-bold text-primary-emphasis mb-1">Choose .ics calendar file</div>
+                <div class="text-muted small">Exported from XPS or your team calendar</div>
+                @if (!string.IsNullOrWhiteSpace(Model.UploadedFileName))
+                {
+                    <div class="mt-2">
+                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill" id="selected-file-pill">@Model.UploadedFileName</span>
+                    </div>
+                }
+                else
+                {
+                    <div class="mt-2 d-none" id="selected-file-wrap">
+                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill" id="selected-file-pill"></span>
+                    </div>
+                }
+            </label>
+            <input asp-for="IcsFile" id="ics-file-input" type="file" accept=".ics,text/calendar" class="d-none" />
+        </div>
+
+        <div id="pane-text" class="mb-3 @(Model.InputMode == "text" ? "" : "d-none")">
+            <label asp-for="PastedText" class="form-label fw-semibold"></label>
+            <textarea asp-for="PastedText"
+                      rows="4"
+                      class="form-control rounded-3"
+                      placeholder="Mon 17:00-18:30 | Training | Maglegårdsvej Kunst 1&#10;Sat 10:00-11:30 | Match vs. Lyngby | Gentofte Sportspark"></textarea>
+            <div class="form-text">One session per line: Day or YYYY-MM-DD, time, title, and pitch separated by |</div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.ParseMessage))
+        {
+            <div class="alert alert-warning rounded-3 small mb-3">@Model.ParseMessage</div>
+        }
+
+        <div class="d-flex gap-2 mb-3">
+            <button type="submit" name="submitAction" value="preview" class="btn btn-outline-secondary rounded-pill flex-fill fw-semibold">
+                Preview sessions
+            </button>
+        </div>
+
+        @if (Model.HasPreview && Model.PreviewRows.Count > 0)
+        {
+            <div class="mb-4">
+                <div class="fw-semibold small mb-2">Preview (@Model.PreviewRows.Count @(Model.PreviewRows.Count == 1 ? "session" : "sessions") found)</div>
+                <div class="d-flex flex-column gap-2">
+                    @foreach (var row in Model.PreviewRows)
+                    {
+                        var isKeep = row.ActionType == "KeepChange";
+                        var isNew = row.ActionType == "New";
+                        <div class="p-3 rounded-3 border @(isKeep ? "hik-note-box border-warning-subtle" : "bg-light")">
+                            <span class="hik-badge @(isKeep ? "hik-badge-changed" : isNew ? "hik-badge-confirmed" : "bg-secondary-subtle text-secondary") mb-1">
+                                @row.BadgeText
+                            </span>
+                            <div class="fw-semibold small">@row.SummaryLine</div>
+                            <div class="text-muted small">@row.DetailLine</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        <button type="submit" name="submitAction" value="sync" class="btn hik-btn-navy w-100 py-2">
+            Sync from XPS
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('[data-import-tab]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var mode = btn.getAttribute('data-import-tab');
+                document.getElementById('import-mode-input').value = mode;
+                document.querySelectorAll('[data-import-tab]').forEach(function (other) {
+                    other.classList.toggle('active', other === btn);
+                });
+                document.getElementById('pane-ics').classList.toggle('d-none', mode !== 'ics');
+                document.getElementById('pane-text').classList.toggle('d-none', mode !== 'text');
+            });
+        });
+
+        var fileInput = document.getElementById('ics-file-input');
+        if (fileInput) {
+            fileInput.addEventListener('change', function () {
+                if (fileInput.files && fileInput.files.length > 0) {
+                    var pill = document.getElementById('selected-file-pill');
+                    var wrap = document.getElementById('selected-file-wrap');
+                    if (pill) {
+                        pill.textContent = fileInput.files[0].name;
+                    }
+                    if (wrap) {
+                        wrap.classList.remove('d-none');
+                    }
+                }
+            });
+        }
+    </script>
+}
