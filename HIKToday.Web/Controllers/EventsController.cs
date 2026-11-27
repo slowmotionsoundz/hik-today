@@ -1,6 +1,7 @@
 using HIKToday.Web.Data;
 using HIKToday.Web.Models;
 using HIKToday.Web.Models.ViewModels;
+using HIKToday.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -15,10 +16,12 @@ namespace HIKToday.Web.Controllers;
 public class EventsController : Controller
 {
     private readonly ApplicationDbContext _context;
+    private readonly IXpsScheduleSyncService _syncService;
 
-    public EventsController(ApplicationDbContext context)
+    public EventsController(ApplicationDbContext context, IXpsScheduleSyncService? syncService = null)
     {
         _context = context;
+        _syncService = syncService ?? new XpsScheduleSyncService(context);
     }
 
     public async Task<IActionResult> Create()
@@ -160,6 +163,73 @@ public class EventsController : Controller
         TempData["Message"] = $"Removed {ev.Title}.";
         return RedirectToAction("Index", "Home");
     }
+
+    public async Task<IActionResult> Import()
+    {
+        var vm = new ImportScheduleViewModel
+        {
+            InputMode = "ics",
+            Teams = await GetTeamSelectListAsync()
+        };
+        return View(vm);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Import(ImportScheduleViewModel model, string? submitAction, CancellationToken cancellationToken)
+    {
+        model.Teams = await GetTeamSelectListAsync();
+
+        var parsedEvents = new List<ParsedXpsEvent>();
+        if (model.InputMode == "text")
+        {
+            parsedEvents = _syncService.ParsePlainText(model.PastedText ?? string.Empty, DateTime.Today);
+        }
+        else
+        {
+            var icsContent = model.UploadedIcsContent;
+            if (model.IcsFile is { Length: > 0 })
+            {
+                using var reader = new StreamReader(model.IcsFile.OpenReadStream());
+                icsContent = await reader.ReadToEndAsync(cancellationToken);
+                model.UploadedIcsContent = icsContent;
+                model.UploadedFileName = model.IcsFile.FileName;
+            }
+
+            if (!string.IsNullOrWhiteSpace(icsContent))
+            {
+                parsedEvents = _syncService.ParseIcs(icsContent);
+            }
+        }
+
+        if (parsedEvents.Count == 0)
+        {
+            model.ParseMessage = model.InputMode == "text"
+                ? "Could not find any sessions. Try a line like: Mon 17:00-18:30 | Training | Maglegårdsvej Kunst 1"
+                : "Choose a valid .ics calendar file or switch to Paste XPS text.";
+            return View(model);
+        }
+
+        if (string.Equals(submitAction, "preview", StringComparison.OrdinalIgnoreCase))
+        {
+            model.PreviewRows = await _syncService.BuildPreviewAsync(model.TeamId, parsedEvents, cancellationToken);
+            model.HasPreview = true;
+            return View(model);
+        }
+
+        var result = await _syncService.ApplySyncAsync(model.TeamId, parsedEvents, cancellationToken);
+        TempData["Message"] = result.KeptChangesCount > 0
+            ? $"Synced {result.AddedCount} new {(result.AddedCount == 1 ? "session" : "sessions")} from XPS (kept {result.KeptChangesCount} coach {(result.KeptChangesCount == 1 ? "change" : "changes")})."
+            : $"Synced {result.AddedCount} new {(result.AddedCount == 1 ? "session" : "sessions")} from XPS.";
+
+        return RedirectToAction("Index", "Home");
+    }
+
+    private Task<List<SelectListItem>> GetTeamSelectListAsync() =>
+        _context.Teams
+            .OrderBy(t => t.Name)
+            .Select(t => new SelectListItem(t.Name, t.Id.ToString()))
+            .ToListAsync();
 
     private async Task PopulateDropdownsAsync(UpdateEventViewModel vm)
     {

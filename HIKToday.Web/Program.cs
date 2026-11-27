@@ -24,6 +24,7 @@ builder.Services.AddHttpClient<IWeatherService, HellerupWeatherService>(client =
 {
     client.Timeout = TimeSpan.FromSeconds(4);
 });
+builder.Services.AddScoped<IXpsScheduleSyncService, XpsScheduleSyncService>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
