@@ -6,9 +6,9 @@
     var declineActive = Model.CurrentUserResponse == "NotGoing" ? "active" : "";
 }
 
-<article class="hik-card">
+<article class="hik-card @(Model.Status == "Changed" ? "hik-card-changed" : "")">
     <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-        <partial name="_StatusBadge" model="(Model.Status, Model.StatusBadgeText)" />
+        @if (Model.Status == "Changed") { <span class="hik-badge hik-badge-changed">Pitch changed</span> } else { <partial name="_StatusBadge" model="(Model.Status, Model.StatusBadgeText)" /> }
         @if (isCoachOrAdmin)
         {
             <a asp-controller="Events" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
@@ -32,10 +32,17 @@
         <span>@Model.PitchName</span>
     </div>
 
-    @if (!string.IsNullOrWhiteSpace(Model.CoachNote))
+    @if (Model.Status == "Changed" || !string.IsNullOrWhiteSpace(Model.CoachNote))
     {
         <div class="hik-note-box mb-3">
-            @Model.CoachNote
+            @if (Model.Status == "Changed")
+            {
+                <div class="hik-note-title">&#128260; @Model.StatusBadgeText</div>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.CoachNote))
+            {
+                <div>@Model.CoachNote</div>
+            }
         </div>
     }
 
