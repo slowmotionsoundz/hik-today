@@ -486,6 +486,5 @@ $RECYCLE.BIN/
 *.db-shm
 *.db-wal
 
-# Local Graphify knowledge graph and agent rules
-graphify-out/
-.agent/
+# Graphify extraction cache
+graphify-out/cache/
