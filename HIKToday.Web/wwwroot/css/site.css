@@ -504,3 +504,29 @@ body.hik-body {
   background-color: #0a5733;
   color: #ffffff;
 }
+
+/* Today redesign */
+.hik-card-changed {
+  border: 2px solid #f0a53a;
+  box-shadow: 0 6px 18px rgba(217, 130, 15, 0.16);
+}
+
+.hik-note-box {
+  background-color: #ffe3b0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: #4f3107;
+  font-size: 1rem;
+}
+
+.hik-note-title {
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.hik-btn-going,
+.hik-btn-decline {
+  min-height: 48px;
+  border-radius: 999px;
+  font-weight: 700;
+}
