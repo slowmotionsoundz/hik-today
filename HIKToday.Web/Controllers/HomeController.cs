@@ -30,7 +30,7 @@ public class HomeController : Controller
         CancellationToken cancellationToken)
     {
         var today = DateTime.Today;
-        var currentVisitorId = GetCurrentResponderId(createCookieIfMissing: false);
+        var (authUserId, visitorId) = GetCurrentResponder(createCookieIfMissing: false);
         var selectedStatus = NormalizeStatusFilter(status);
 
         if (!teamId.HasValue &&
@@ -95,9 +95,11 @@ public class HomeController : Controller
                 }
             }
 
-            var userRsvp = currentVisitorId is null
-                ? null
-                : ev.Attendances.FirstOrDefault(a => a.UserId == currentVisitorId)?.Response;
+            var userRsvp = authUserId is not null
+                ? ev.Attendances.FirstOrDefault(a => a.UserId == authUserId)?.Response
+                : (visitorId is null
+                    ? null
+                    : ev.Attendances.FirstOrDefault(a => a.VisitorId == visitorId)?.Response);
 
             cards.Add(new EventCardViewModel
             {
@@ -158,20 +160,24 @@ public class HomeController : Controller
             return NotFound();
         }
 
-        var responderId = GetCurrentResponderId(createCookieIfMissing: true)!;
+        var (authUserId, visitorId) = GetCurrentResponder(createCookieIfMissing: true);
         var playerLabel = User.Identity?.IsAuthenticated == true
             ? (User.Identity.Name ?? "Parent")
             : "Parent";
 
-        var existing = await _context.Attendances
-            .FirstOrDefaultAsync(a => a.ClubEventId == eventId && a.UserId == responderId, cancellationToken);
+        var existing = authUserId is not null
+            ? await _context.Attendances.FirstOrDefaultAsync(
+                a => a.ClubEventId == eventId && a.UserId == authUserId, cancellationToken)
+            : await _context.Attendances.FirstOrDefaultAsync(
+                a => a.ClubEventId == eventId && a.VisitorId == visitorId, cancellationToken);
 
         if (existing is null)
         {
             _context.Attendances.Add(new Attendance
             {
                 ClubEventId = eventId,
-                UserId = responderId,
+                UserId = authUserId,
+                VisitorId = authUserId is null ? visitorId : null,
                 PlayerName = playerLabel,
                 Response = response,
                 UpdatedAt = DateTime.UtcNow
@@ -202,23 +208,23 @@ public class HomeController : Controller
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 
-    private string? GetCurrentResponderId(bool createCookieIfMissing)
+    private (string? authUserId, string? visitorId) GetCurrentResponder(bool createCookieIfMissing)
     {
         var authId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (!string.IsNullOrEmpty(authId))
         {
-            return authId;
+            return (authId, null);
         }
 
         if (Request?.Cookies.TryGetValue(VisitorCookieName, out var cookieId) == true &&
             !string.IsNullOrWhiteSpace(cookieId))
         {
-            return cookieId;
+            return (null, cookieId);
         }
 
         if (!createCookieIfMissing || Response is null)
         {
-            return null;
+            return (null, null);
         }
 
         var newId = $"guest-{Guid.NewGuid():N}";
@@ -229,7 +235,7 @@ public class HomeController : Controller
             SameSite = SameSiteMode.Lax,
             Expires = DateTimeOffset.UtcNow.AddDays(90)
         });
-        return newId;
+        return (null, newId);
     }
 
     private static string NormalizeStatusFilter(string? status) => status switch

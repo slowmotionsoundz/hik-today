@@ -155,7 +155,7 @@ public static class DbInitializer
                 attendances.Add(new Attendance
                 {
                     ClubEventId = t1Training.Id,
-                    UserId = $"seed-u14-t1-{i + 1}",
+                    VisitorId = $"seed-u14-t1-{i + 1}",
                     PlayerName = playerNames[i],
                     Response = "Going"
                 });
@@ -164,7 +164,7 @@ public static class DbInitializer
             attendances.Add(new Attendance
             {
                 ClubEventId = t1Training.Id,
-                UserId = "seed-u14-t1-15",
+                VisitorId = "seed-u14-t1-15",
                 PlayerName = "Mikkel Krogh",
                 Response = "NotGoing"
             });
@@ -174,7 +174,7 @@ public static class DbInitializer
                 attendances.Add(new Attendance
                 {
                     ClubEventId = t1Match.Id,
-                    UserId = $"seed-u14-t1-{i + 1}",
+                    VisitorId = $"seed-u14-t1-{i + 1}",
                     PlayerName = playerNames[i],
                     Response = "Going"
                 });
@@ -185,7 +185,7 @@ public static class DbInitializer
                 attendances.Add(new Attendance
                 {
                     ClubEventId = t2Training.Id,
-                    UserId = $"seed-u14-t2-{i + 1}",
+                    VisitorId = $"seed-u14-t2-{i + 1}",
                     PlayerName = $"T2 Player {i + 1}",
                     Response = "Going"
                 });

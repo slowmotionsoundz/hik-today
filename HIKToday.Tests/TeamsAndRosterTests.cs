@@ -53,8 +53,8 @@ public class TeamsAndRosterTests : IDisposable
         _context.SaveChanges();
 
         _context.Attendances.AddRange(
-            new Attendance { ClubEventId = ev.Id, UserId = "u1", PlayerName = "Oliver Hansen", Response = "Going" },
-            new Attendance { ClubEventId = ev.Id, UserId = "u2", PlayerName = "Mikkel Krogh", Response = "NotGoing" });
+            new Attendance { ClubEventId = ev.Id, VisitorId = "u1", PlayerName = "Oliver Hansen", Response = "Going" },
+            new Attendance { ClubEventId = ev.Id, VisitorId = "u2", PlayerName = "Mikkel Krogh", Response = "NotGoing" });
         _context.SaveChanges();
     }
 
