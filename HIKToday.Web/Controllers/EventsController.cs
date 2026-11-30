@@ -50,14 +50,7 @@ public class EventsController : Controller
         }
 
         var today = DateTime.Today;
-        var dayDiff = (ev.StartTime.Date - today).Days;
-        var dayLabel = dayDiff switch
-        {
-            0 => "Today",
-            1 => "Tomorrow",
-            >= 2 and <= 6 => ev.StartTime.ToString("dddd"),
-            _ => ev.StartTime.ToString("ddd d MMM")
-        };
+        var dayLabel = ScheduleDateFormatter.FormatDayLabel(ev.StartTime, today);
 
         var statusBadgeText = ev.Status == "Changed"
             ? (string.IsNullOrWhiteSpace(ev.XpsOriginalNote) ? "Changed from XPS" : $"Changed from XPS ({ev.XpsOriginalNote.Trim()})")
