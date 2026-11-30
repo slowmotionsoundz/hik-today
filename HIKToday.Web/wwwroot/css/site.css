@@ -427,6 +427,84 @@ body.hik-body {
   color: #ffffff;
 }
 
+/* Register redesign */
+.hik-auth {
+  max-width: 420px;
+  margin: 12px auto 0;
+}
+
+.hik-auth-logo {
+  width: 64px;
+  height: 64px;
+  margin: 8px auto 14px;
+  border-radius: 18px;
+  background-color: #0d6b3f;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hik-field {
+  margin-bottom: 14px;
+}
+
+.hik-field-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.hik-input-wrap {
+  position: relative;
+}
+
+.hik-input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid #d9e1ec;
+  background-color: #ffffff;
+  color: #10243e;
+  font-size: 1rem;
+}
+
+.hik-input:focus {
+  outline: none;
+  border-color: #0d6b3f;
+  box-shadow: 0 0 0 3px rgba(13, 107, 63, 0.15);
+}
+
+.hik-show-btn {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: #0d6b3f;
+  font-weight: 600;
+  padding: 0 10px;
+}
+
+.hik-btn-create {
+  min-height: 50px;
+  border-radius: 999px;
+  background-color: #0d6b3f;
+  border-color: #0d6b3f;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.hik-btn-create:hover {
+  background-color: #0a5733;
+  color: #ffffff;
+}
+
 /* Today redesign */
 .hik-card-changed {
   border: 2px solid #f0a53a;
