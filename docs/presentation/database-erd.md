@@ -1,6 +1,11 @@
 # HIK Today Presentation Assets and Database ERD
 
 This folder holds the presentation visuals for the HIK Today final project:
+- [Final Presentation Deck & Demo Script](./presentation-deck.md)
+- [Teams Management Live Screenshot](./hik_teams_live_screenshot.png)
+- [Session Details Roster Live Screenshot](./hik_session_details_live_screenshot.png)
+- [Users and Roles Live Screenshot](./hik_users_roles_live.png)
+- [RSVP Selected State Screenshot](./hik_rsvp_going_green.png)
 - [Parent Today Screen Mockup](./parent-today-mockup.jpg)
 - [Coach Update Event Screen Mockup](./coach-update-mockup.jpg)
 - [Database ERD Illustration (SVG)](./database-erd.svg)
@@ -49,7 +54,8 @@ erDiagram
     ATTENDANCE {
         int Id PK
         int ClubEventId FK
-        string UserId FK
+        string UserId FK "nullable, OnDelete SetNull"
+        string VisitorId "guest cookies & starter rosters"
         string PlayerName
         string Response
         datetime UpdatedAt
@@ -95,7 +101,8 @@ Table Events {
 Table Attendances {
   Id int [pk, increment]
   ClubEventId int [ref: > Events.Id]
-  UserId varchar [ref: > AspNetUsers.Id]
+  UserId varchar [ref: > AspNetUsers.Id, null]
+  VisitorId varchar [null]
   PlayerName varchar
   Response varchar
   UpdatedAt datetime

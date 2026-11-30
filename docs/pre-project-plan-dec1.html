@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HIK Today - Pre-Project Plan (Cory Parham)</title>
+  <style>
+    :root {
+      --hik-blue: #0c3e74;
+      --hik-navy: #0f2a4a;
+      --hik-light: #f4f7fb;
+      --hik-border: #dbe3ef;
+      --hik-text: #10243e;
+      --hik-muted: #4b627d;
+      --hik-green: #0d8f68;
+      --hik-green-bg: #d8f3e3;
+      --hik-amber-bg: #ffe3b0;
+      --hik-amber-border: #f0a53a;
+      --hik-amber-text: #4f3107;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--hik-text);
+      background-color: #ffffff;
+      line-height: 1.48;
+      font-size: 13.5px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--hik-navy) 0%, var(--hik-blue) 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 26px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 22px rgba(12, 62, 116, 0.14);
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hik-badge-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background-color: #ffffff;
+      color: var(--hik-blue);
+      font-weight: 800;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      margin: 0 0 4px 0;
+      font-size: 26px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-sub {
+      color: #b8d2f2;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .hero-meta {
+      text-align: right;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #e2ecf8;
+    }
+
+    .hero-meta strong {
+      color: #ffffff;
+      font-size: 14.5px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .story-card {
+      background-color: var(--hik-light);
+      border: 1px solid var(--hik-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .story-card.highlight {
+      background-color: #fff9ee;
+      border: 1.5px solid var(--hik-amber-border);
+    }
+
+    .story-card h3 {
+      margin: 0 0 6px 0;
+      font-size: 15px;
+      color: var(--hik-blue);
+    }
+
+    .story-card.highlight h3 {
+      color: var(--hik-amber-text);
+    }
+
+    .story-card p {
+      margin: 0;
+      color: var(--hik-text);
+      font-size: 13.5px;
+    }
+
+    h2.section-title {
+      font-size: 17px;
+      color: var(--hik-blue);
+      border-bottom: 2px solid var(--hik-border);
+      padding-bottom: 6px;
+      margin: 24px 0 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h2.section-title span.pill {
+      font-size: 11.5px;
+      background-color: var(--hik-light);
+      color: var(--hik-blue);
+      border: 1px solid var(--hik-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    th {
+      background-color: var(--hik-navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 600;
+    }
+
+    th:first-child {
+      border-top-left-radius: 10px;
+    }
+
+    th:last-child {
+      border-top-right-radius: 10px;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--hik-border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fafbfd;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .tag-high {
+      background-color: #e0ecfb;
+      color: var(--hik-blue);
+    }
+
+    .tag-med {
+      background-color: #eef2f7;
+      color: var(--hik-muted);
+    }
+
+    .tag-done {
+      background-color: var(--hik-green-bg);
+      color: #0b5e43;
+    }
+
+    .tag-plan {
+      background-color: var(--hik-amber-bg);
+      color: var(--hik-amber-text);
+    }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 14px 0 20px 0;
+    }
+
+    .shot-box {
+      border: 1px solid var(--hik-border);
+      border-radius: 14px;
+      padding: 10px;
+      background-color: var(--hik-light);
+      text-align: center;
+    }
+
+    .shot-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--hik-border);
+    }
+
+    .shot-caption {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--hik-muted);
+      margin-top: 6px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      background-color: var(--hik-light);
+      border: 1px solid var(--hik-border);
+      color: var(--hik-text);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .chip.primary {
+      background-color: var(--hik-blue);
+      border-color: var(--hik-blue);
+      color: #ffffff;
+    }
+
+    .callout-note {
+      background-color: var(--hik-light);
+      border-left: 4px solid var(--hik-blue);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    .erd-wrap {
+      border: 1px solid var(--hik-border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background-color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .erd-wrap img {
+      max-width: 100%;
+      max-height: 290px;
+      height: auto;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    a {
+      color: var(--hik-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hik-badge-logo">HIK</div>
+        <div>
+          <h1>HIK Today</h1>
+          <p class="hero-sub">Pre-Project Planning Document &middot; Full Stack Web Application</p>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <strong>Cory Parham</strong><br />
+        slowmotion767@gmail.com<br />
+        GitHub: @slowmotionsoundz &middot; Due 2026-12-01
+      </div>
+    </div>
+
+    <div class="story-grid">
+      <div class="story-card highlight">
+        <h3>Why I Built This (The Real Problem)</h3>
+        <p>
+          At HIK youth football, coaches are supposed to update the schedule in XPS when practice times shift, sessions are cancelled, or team events like pizza parties or picnics are planned. Because coaches get busy or forget, they tell a parent instead, and parents post the update in a WhatsApp group chat if they remember. Important details get buried in chat messages or lost in translation, leaving families confused about where and when to show up.
+        </p>
+      </div>
+      <div class="story-card">
+        <h3>One Dependable Source of Truth</h3>
+        <p>
+          <strong>HIK Today</strong> checks the planned XPS schedule automatically every day and gives coaches and team parents one fast place to post updates from our WhatsApp chats. Parents open one phone friendly screen to see time changes, cancellations, team social events, live Hellerup weather, and player attendance. Because players are expected at practice, <strong>Going</strong> is green by default and families only tap when they cannot make it.
+        </p>
+      </div>
+    </div>
+
+    <div class="screenshots-grid">
+      <div class="shot-box">
+        <img src="presentation/hik_today_live_v2.png" alt="HIK Today Home Screen" />
+        <div class="shot-caption">Parent Today Screen: Orange Change Callout, Weather &amp; Default Green Going</div>
+      </div>
+      <div class="shot-box">
+        <img src="presentation/hik_login_royal_blue.png" alt="HIK Royal Blue Login Screen" />
+        <div class="shot-caption">HIK Royal Blue &amp; White Sign In with Show/Hide Password</div>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2 class="section-title">
+      1. Main Features &amp; Backlog
+      <span class="pill">GitHub Tracker: github.com/slowmotionsoundz/hik-today/issues</span>
+    </h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 26%;">Feature</th>
+          <th>What It Does</th>
+          <th style="width: 12%;">Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Parent Today Schedule</strong></td>
+          <td>Phone friendly feed of upcoming practices, matches, and team events with clear orange callout boxes whenever something changes from XPS.</td>
+          <td><span class="tag tag-high">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>Daily Automatic XPS Check</strong></td>
+          <td>Background timer (<code>XpsDailyAutoSyncHostedService</code>) that wakes up once a day to sync the baseline XPS schedule without overwriting changes posted from WhatsApp.</td>
+          <td><span class="tag tag-high">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>Default Going Attendance</strong></td>
+          <td><strong>Going</strong> starts green because players are assumed to attend. Parents or players tap <strong>Can't make it</strong> if they need to miss a session.</td>
+          <td><span class="tag tag-high">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>Coach &amp; Parent Updates (CRUD)</strong></td>
+          <td>Protected screens to post time changes, practice cancellations, pitch moves, or team events (pizza parties, picnics) with a plain note for families.</td>
+          <td><span class="tag tag-high">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>Live Hellerup Weather API</strong></td>
+          <td>Server service (<code>HellerupWeatherService</code>) calling Open-Meteo (<code>55.7311, 12.5676</code>) with a 30 minute memory cache to show temperature, wind, and rain.</td>
+          <td><span class="tag tag-high">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>Read Only Schedule JSON API</strong></td>
+          <td><code>GET /api/schedule/today</code> returning upcoming sessions, attendance counts, and live Hellerup weather in JSON.</td>
+          <td><span class="tag tag-high">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>Role Based Access (RBAC)</strong></td>
+          <td>ASP.NET Core Identity with HIK Royal Blue &amp; White login and registration pages, <code>Admin</code>, <code>Coach</code>, and <code>Parent</code> roles, and role assignment screen.</td>
+          <td><span class="tag tag-high">High</span></td>
+        </tr>
+        <tr>
+          <td><strong>Manual XPS Import &amp; Pitches</strong></td>
+          <td>Backup tool on <code>/Events/Import</code> to upload <code>.ics</code> files or paste XPS lines anytime, plus a venue directory (<code>/Pitches</code>).</td>
+          <td><span class="tag tag-med">Medium</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h2 class="section-title">2. User Roles &amp; Technology Stack</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 20%;">Role</th>
+          <th>Permissions &amp; Access</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Admin</strong></td>
+          <td>Full access: manage user accounts, create, assign, and remove roles (<code>UsersController</code> with last Admin protection), manage teams and pitches, and edit all schedule events.</td>
+        </tr>
+        <tr>
+          <td><strong>Coach</strong></td>
+          <td>Create, update, and delete events (<code>EventsController</code>), mark time changes, cancellations, or team events with parent notes, sync XPS schedules, and manage pitches.</td>
+        </tr>
+        <tr>
+          <td><strong>Parent (User)</strong></td>
+          <td>Register and log in, filter the <code>Today</code> screen by team (<code>HIK U14 T1</code>, <code>HIK U14 T2</code>), view live Hellerup weather, and update <code>Going</code> / <code>Can't make it</code> attendance.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="chips">
+      <span class="chip primary">C# &middot; .NET 10</span>
+      <span class="chip primary">ASP.NET Core MVC</span>
+      <span class="chip primary">ASP.NET Core Web API</span>
+      <span class="chip primary">Entity Framework Core (SQLite)</span>
+      <span class="chip primary">ASP.NET Core Identity (RBAC)</span>
+      <span class="chip">BackgroundService (Daily XPS Sync)</span>
+      <span class="chip">Open-Meteo Weather API + IMemoryCache</span>
+      <span class="chip">Bootstrap 5 + HIK Royal Blue CSS</span>
+      <span class="chip">xUnit (32 Automated Tests)</span>
+      <span class="chip">GitHub Issues &amp; Actions CI</span>
+    </div>
+
+    <div class="callout-note">
+      <strong>Mandatory Startup Data Seeding &amp; AI Usage:</strong><br />
+      &bull; <strong>Automatic Data Seeding:</strong> <code>DbInitializer.SeedAsync</code> runs on startup so the database immediately has <code>HIK U14 T1</code>, <code>HIK U14 T2</code>, 3 Hellerup/Gentofte pitches, upcoming sessions, and 36 attendance records ready for grading with zero manual typing.<br />
+      &bull; <strong>How AI Was Used:</strong> Used AI as a pair programmer for debugging, writing unit tests, and generating UI mockups before coding. The app itself does not use AI features; it focuses on fast schedule data, daily XPS checks, and live weather.
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2 class="section-title">3. Database Design &amp; Entity Relationship Diagram (ERD)</h2>
+
+    <div class="erd-wrap">
+      <img src="presentation/database-erd.svg" alt="HIK Today Database ERD" />
+    </div>
+
+    <div class="callout-note">
+      <strong>Why Pitches is its own table (Database Normalization):</strong><br />
+      Instead of typing <code>"Kunst 1"</code> as plain text on every practice, pitches live in their own table and each event links to a pitch by its ID (<code>PitchId</code>). That way we do not repeat the address and surface type on every single practice, the app can check <code>IsOutdoor</code> on the pitch to decide whether to fetch the weather forecast, and if a pitch name changes, we update it in one spot instead of fixing 100 events.
+    </div>
+
+    <h2 class="section-title">4. UI Screens &amp; 3-Week Development Plan</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Milestone / Week</th>
+          <th>Key Tasks &amp; Deliverables (Responsible: Cory Parham)</th>
+          <th style="width: 14%;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Week 1</strong><br />Foundation &amp; Core MVP</td>
+          <td>Set up GitHub repo, SQLite database, EF Core migrations, automatic data seeding (<code>DbInitializer</code>), <code>HellerupWeatherService</code>, <code>GET /api/schedule/today</code>, and Parent <code>Today</code> screen.</td>
+          <td><span class="tag tag-done">Completed</span></td>
+        </tr>
+        <tr>
+          <td><strong>Week 2</strong><br />XPS Sync &amp; Royal Blue UI</td>
+          <td>Build XPS <code>.ics</code> &amp; paste sync service, add daily automatic XPS background check (<code>XpsDailyAutoSyncHostedService</code>), orange change callouts, green default <code>Going</code> button, and HIK Royal Blue &amp; White Login/Register screens.</td>
+          <td><span class="tag tag-done">Completed</span></td>
+        </tr>
+        <tr>
+          <td><strong>Week 3</strong><br />Testing &amp; Presentation</td>
+          <td>Verify 32 of 32 passing xUnit tests across controllers and services, finalize project plan and <code>README.md</code>, merge <code>dev</code> into <code>main</code>, and deliver the 15 to 20 minute live presentation.</td>
+          <td><span class="tag tag-plan">In Progress</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</body>
+</html>

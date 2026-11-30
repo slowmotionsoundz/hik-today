@@ -1,22 +1,20 @@
 # Project Notes (HIK Today)
 
 ## Decisions Made
-- Created standalone project in `/Users/eqeu/Desktop/HIKToday` (`slowmotionsoundz/hik-today`, private GitHub repo) so `MVC1` stays clean and separate.
-- Set up clean Git structure: `main` (production, untouched), `dev` (development integration), and feature branches (`feat/*`).
-- Merged PR #1 (`feat/today-weather-api`), PR #11 (`feat/search-filter`), PR #12 (`feat/xps-import`), and PR #13 (`feat/teams-and-roster`).
-- Switched seeded squads to **HIK U14 T1** (`HIK U14 Drenge T1`) and **HIK U14 T2** (`HIK U14 Drenge T2`).
-- Attendance RSVP buttons start neutral gray. When clicked, "Going" turns green and "Can't make it" turns red, with unselected options remaining neutral gray.
+- Standalone project in `/Users/eqeu/Desktop/HIKToday` (`slowmotionsoundz/hik-today`, public GitHub repo).
+- Git model: `main` is production, `dev` is integration, small single-purpose branches and PRs.
+- Visual changes are mocked up first, reviewed, then coded.
+- HIK colors are royal blue and white. Green is kept only for "Going" (attendance). Amber is for schedule changes.
+- "Going" shows green by default because players are assumed to attend unless they tap "Can't make it".
+- Added `XpsDailyAutoSyncHostedService` (`BackgroundService`) that checks the HIK U14 weekly XPS schedule once a day without overwriting changes posted from WhatsApp.
+- Created the Dec 1 Pre-Project Planning Document in Markdown (`docs/pre-project-plan-dec1.md`) and styled HIK Royal Blue & White 4-page PDF (`docs/HIK-Today-Project-Plan.pdf` and `/Users/eqeu/Desktop/HIK-Today-Project-Plan.pdf`).
+- Added global rule to `~/.gemini/AGENTS.md` to avoid hyphenated compound words that sound like AI copy.
 
 ## Current Status
-- Branch `dev` is up to date and contains all Phase 1 and Phase 2 features:
-  - Open-Meteo live Hellerup weather cache and API endpoint.
-  - Search and filter bar with compact summary pill.
-  - XPS schedule import and sync (.ics and plain text).
-  - Teams management with HIK U14 T1/T2 squads and green "My team" indicator.
-  - Session Details view with attendance roster (Going / Can't make it).
-  - Clean three-state RSVP buttons.
-  - 26 of 26 tests passing.
+- Merged into `dev` and `main`: PRs #23 (Today card), #24 (Register), #25 (Login), #26 (Royal Blue theme), #27 (Notes), #28 (Team scoped Today counts), #29 (Daily XPS auto sync & Dec 1 Project Plan PDF).
+- 32 of 32 automated xUnit tests passing.
+- `main` and `dev` are in sync and public on GitHub.
 
-## Open Questions & Next Steps
-- Submit the Dec 1 Pre-Project Planning Template (Issue #8).
-- Next feature branch: Week 3 polish (Issue #9: `Attendance.UserId` FK migration, role removal in `UsersController`, and custom `Privacy.cshtml`).
+## Open Questions and Next Steps
+- Submit `HIK-Today-Project-Plan.pdf` for the Dec 1 deadline.
+- Optional future items: live XPS `.ics` calendar URL in `appsettings.json`, bottom tab bar on mobile, and live 15 to 20 minute presentation demo.

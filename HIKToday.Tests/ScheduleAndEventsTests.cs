@@ -338,6 +338,50 @@ public class ScheduleAndEventsTests : IDisposable
         Assert.IsType<ForbidResult>(await controller.AddNewRole("Parent"));
         Assert.IsType<ForbidResult>(await controller.AssignRole());
         Assert.IsType<ForbidResult>(await controller.AssignRole(targetUser.Id, "Coach"));
+        Assert.IsType<ForbidResult>(await controller.RemoveRole(existingAdmin.Id, "Admin"));
+    }
+
+    [Fact]
+    public async Task UsersController_RemoveRole_RemovesAssignedRoleForAdmin()
+    {
+        var (userManager, roleManager) = BuildIdentityManagers();
+        Assert.True((await roleManager.CreateAsync(new IdentityRole("Admin"))).Succeeded);
+        Assert.True((await roleManager.CreateAsync(new IdentityRole("Coach"))).Succeeded);
+
+        var admin = new IdentityUser { UserName = "admin@hik.dk", Email = "admin@hik.dk" };
+        var coach = new IdentityUser { UserName = "coach@hik.dk", Email = "coach@hik.dk" };
+        Assert.True((await userManager.CreateAsync(admin)).Succeeded);
+        Assert.True((await userManager.CreateAsync(coach)).Succeeded);
+        Assert.True((await userManager.AddToRoleAsync(admin, "Admin")).Succeeded);
+        Assert.True((await userManager.AddToRoleAsync(coach, "Coach")).Succeeded);
+
+        var controller = BuildUsersController(roleManager, userManager, roles: ["Admin"]);
+
+        var result = await controller.RemoveRole(coach.Id, "Coach");
+
+        var redirect = Assert.IsType<RedirectToActionResult>(result);
+        Assert.Equal("Index", redirect.ActionName);
+        Assert.False(await userManager.IsInRoleAsync(coach, "Coach"));
+    }
+
+    [Fact]
+    public async Task UsersController_RemoveRole_PreventsRemovingLastAdmin()
+    {
+        var (userManager, roleManager) = BuildIdentityManagers();
+        Assert.True((await roleManager.CreateAsync(new IdentityRole("Admin"))).Succeeded);
+
+        var admin = new IdentityUser { UserName = "admin@hik.dk", Email = "admin@hik.dk" };
+        Assert.True((await userManager.CreateAsync(admin)).Succeeded);
+        Assert.True((await userManager.AddToRoleAsync(admin, "Admin")).Succeeded);
+
+        var controller = BuildUsersController(roleManager, userManager, roles: ["Admin"]);
+
+        var result = await controller.RemoveRole(admin.Id, "Admin");
+
+        var redirect = Assert.IsType<RedirectToActionResult>(result);
+        Assert.Equal("Index", redirect.ActionName);
+        Assert.True(await userManager.IsInRoleAsync(admin, "Admin"));
+        Assert.Equal("You cannot remove the last Admin account.", controller.TempData["Message"]);
     }
 
     [Fact]
@@ -410,8 +454,80 @@ public class ScheduleAndEventsTests : IDisposable
         return (userManager, roleManager);
     }
 
+    [Fact]
+    public async Task HomeController_Rsvp_GuestVisitorStoresVisitorIdWithoutAuth()
+    {
+        var ev = await _context.Events.FirstAsync();
+        var httpContext = new DefaultHttpContext();
+        httpContext.Request.Headers.Cookie = "hik_visitor_id=guest-abc";
+        var controller = new HomeController(_context, new FakeWeatherService())
+        {
+            ControllerContext = new ControllerContext { HttpContext = httpContext },
+            TempData = new TempDataDictionary(httpContext, new StubTempDataProvider())
+        };
+
+        var result = await controller.Rsvp(ev.Id, "Going", CancellationToken.None);
+
+        Assert.IsType<RedirectToActionResult>(result);
+        var saved = await _context.Attendances.SingleAsync(a => a.ClubEventId == ev.Id && a.VisitorId == "guest-abc");
+        Assert.Null(saved.UserId);
+        Assert.Equal("Going", saved.Response);
+    }
+
+    [Fact]
+    public async Task Attendance_DeletingIdentityUserSetsAttendanceUserIdToNull()
+    {
+        var ev = await _context.Events.FirstAsync();
+        var user = new IdentityUser { Id = "user-del-1", UserName = "del@hik.dk", Email = "del@hik.dk" };
+        _context.Users.Add(user);
+        await _context.SaveChangesAsync();
+
+        _context.Attendances.Add(new Attendance
+        {
+            ClubEventId = ev.Id,
+            UserId = user.Id,
+            PlayerName = "del@hik.dk",
+            Response = "Going"
+        });
+        await _context.SaveChangesAsync();
+
+        _context.Users.Remove(user);
+        await _context.SaveChangesAsync();
+
+        var saved = await _context.Attendances.AsNoTracking().SingleAsync(a => a.ClubEventId == ev.Id && a.PlayerName == "del@hik.dk");
+        Assert.Null(saved.UserId);
+    }
+
+    [Fact]
+    public void ScheduleDateFormatter_IncludesCalendarDateForAllUpcomingDays()
+    {
+        var today = new DateTime(2026, 11, 30);
+
+        Assert.Equal("Today, 30 Nov", ScheduleDateFormatter.FormatDayLabel(today.AddHours(17), today));
+        Assert.Equal("Tomorrow, 1 Dec", ScheduleDateFormatter.FormatDayLabel(today.AddDays(1).AddHours(17), today));
+        Assert.Equal("Sat 5 Dec", ScheduleDateFormatter.FormatDayLabel(today.AddDays(5).AddHours(10), today));
+    }
+
+    [Fact]
+    public void XpsDailyAutoSync_BuildsBaselineWeeklyXpsEventsWithoutOverwritingLocalChanges()
+    {
+        var monday = new DateTime(2026, 11, 30);
+
+        var slots = XpsDailyAutoSyncHostedService.BuildBaselineWeeklyXpsEvents(monday);
+
+        Assert.Equal(4, slots.Count);
+        Assert.Contains(slots, s => s.StartTime == new DateTime(2026, 11, 30, 17, 30, 0) && s.EndTime == new DateTime(2026, 11, 30, 18, 45, 0));
+        Assert.Contains(slots, s => s.StartTime == new DateTime(2026, 12, 3, 16, 10, 0) && s.EndTime == new DateTime(2026, 12, 3, 17, 25, 0));
+    }
+
     private HomeController BuildHomeController(string userId)
     {
+        if (!_context.Users.Any(u => u.Id == userId))
+        {
+            _context.Users.Add(new IdentityUser { Id = userId, UserName = $"{userId}@hik.dk", Email = $"{userId}@hik.dk" });
+            _context.SaveChanges();
+        }
+
         var httpContext = new DefaultHttpContext
         {
             User = new ClaimsPrincipal(new ClaimsIdentity(

@@ -24,8 +24,12 @@
         <partial name="_StatusBadge" model="(Model.Status, Model.StatusBadgeText)" />
     </div>
 
+    <div class="text-muted small fw-semibold mb-1">
+        @Model.DayLabel &middot; @Model.TimeRangeLabel
+    </div>
+
     <h2 class="h5 fw-bold mb-1">
-        @Model.DayLabel @Model.TimeRangeLabel &middot; @Model.Title
+        @Model.Title
     </h2>
 
     <div class="text-muted mb-2">

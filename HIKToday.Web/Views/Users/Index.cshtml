@@ -7,14 +7,12 @@
     var needsAdminBootstrap = ViewBag.NeedsAdminBootstrap as bool? ?? false;
 }
 
-<div class="hik-hero d-flex justify-content-between align-items-center flex-wrap gap-2">
-    <div>
-        <h1 class="h4 fw-bold mb-0">Users and Roles</h1>
-        <div class="hik-hero-subtitle">Manage Coach, Admin, and Parent access</div>
-    </div>
+<div class="hik-hero">
+    <h1 class="h4 fw-bold mb-0">Users and Roles</h1>
+    <div class="hik-hero-subtitle @(canManageRoles ? "mb-3" : "")">Manage Coach, Admin, and Parent access</div>
     @if (canManageRoles)
     {
-        <div class="d-flex gap-2">
+        <div class="d-flex flex-wrap gap-2">
             <a asp-action="AddNewRole" class="btn btn-outline-light btn-sm rounded-pill px-3">New role</a>
             <a asp-action="AssignRole" class="btn btn-light btn-sm rounded-pill fw-semibold px-3">Assign role</a>
         </div>
@@ -56,10 +54,30 @@
                                 }
                                 else
                                 {
-                                    @foreach (var role in roles)
-                                    {
-                                        <span class="badge bg-primary rounded-pill me-1">@role</span>
-                                    }
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var role in roles)
+                                        {
+                                            if (canManageRoles)
+                                            {
+                                                <form asp-action="RemoveRole" method="post" class="d-inline"
+                                                      data-confirm="Remove the @role role from @user.Email?"
+                                                      onsubmit="return confirm(this.dataset.confirm);">
+                                                    <input type="hidden" name="userId" value="@user.Id" />
+                                                    <input type="hidden" name="roleName" value="@role" />
+                                                    <span class="hik-role-pill">
+                                                        <span>@role</span>
+                                                        <button type="submit" class="hik-role-remove" title="Remove @role" aria-label="Remove @role from @user.Email">
+                                                            &times;
+                                                        </button>
+                                                    </span>
+                                                </form>
+                                            }
+                                            else
+                                            {
+                                                <span class="hik-role-pill">@role</span>
+                                            }
+                                        }
+                                    </div>
                                 }
                             </td>
                         </tr>
@@ -67,5 +85,11 @@
                 </tbody>
             </table>
         </div>
+        @if (canManageRoles)
+        {
+            <p class="text-muted small mt-3 mb-0">
+                Admins can remove any role with one tap, except the last Admin account.
+            </p>
+        }
     }
 </div>
