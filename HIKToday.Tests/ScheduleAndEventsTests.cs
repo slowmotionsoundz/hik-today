@@ -498,6 +498,16 @@ public class ScheduleAndEventsTests : IDisposable
         Assert.Null(saved.UserId);
     }
 
+    [Fact]
+    public void ScheduleDateFormatter_IncludesCalendarDateForAllUpcomingDays()
+    {
+        var today = new DateTime(2026, 11, 30);
+
+        Assert.Equal("Today, 30 Nov", ScheduleDateFormatter.FormatDayLabel(today.AddHours(17), today));
+        Assert.Equal("Tomorrow, 1 Dec", ScheduleDateFormatter.FormatDayLabel(today.AddDays(1).AddHours(17), today));
+        Assert.Equal("Sat 5 Dec", ScheduleDateFormatter.FormatDayLabel(today.AddDays(5).AddHours(10), today));
+    }
+
     private HomeController BuildHomeController(string userId)
     {
         if (!_context.Users.Any(u => u.Id == userId))

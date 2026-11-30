@@ -108,7 +108,7 @@ public class HomeController : Controller
                 EventType = ev.EventType,
                 TeamName = ev.Team?.Name ?? "HIK U12 Boys",
                 PitchName = ev.Pitch?.Name ?? "Pitch TBD",
-                DayLabel = FormatDayLabel(ev.StartTime, today),
+                DayLabel = ScheduleDateFormatter.FormatDayLabel(ev.StartTime, today),
                 TimeRangeLabel = $"{ev.StartTime:HH:mm} - {ev.EndTime:HH:mm}",
                 Status = ev.Status,
                 StatusBadgeText = FormatStatusBadge(ev.Status, ev.XpsOriginalNote),
@@ -244,18 +244,6 @@ public class HomeController : Controller
         "Confirmed" => "Confirmed",
         _ => "All"
     };
-
-    private static string FormatDayLabel(DateTime startTime, DateTime today)
-    {
-        var dayDiff = (startTime.Date - today).Days;
-        return dayDiff switch
-        {
-            0 => "Today",
-            1 => "Tomorrow",
-            >= 2 and <= 6 => startTime.ToString("dddd"),
-            _ => startTime.ToString("ddd d MMM")
-        };
-    }
 
     private static string FormatStatusBadge(string status, string? xpsOriginalNote)
     {

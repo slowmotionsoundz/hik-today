@@ -17,9 +17,13 @@
         }
     </div>
 
+    <div class="text-muted small fw-semibold mb-1">
+        @Model.DayLabel &middot; @Model.TimeRangeLabel
+    </div>
+
     <h2 class="h5 fw-bold mb-1">
         <a asp-controller="Events" asp-action="Details" asp-route-id="@Model.Id" class="hik-event-title-link">
-            @Model.DayLabel @Model.TimeRangeLabel &middot; @Model.Title
+            @Model.Title
         </a>
     </h2>
 
