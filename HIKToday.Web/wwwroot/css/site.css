@@ -438,7 +438,7 @@ body.hik-body {
   height: 64px;
   margin: 8px auto 14px;
   border-radius: 18px;
-  background-color: #0d6b3f;
+  background-color: #0c3e74;
   color: #ffffff;
   font-weight: 800;
   font-size: 1.3rem;
@@ -475,8 +475,8 @@ body.hik-body {
 
 .hik-input:focus {
   outline: none;
-  border-color: #0d6b3f;
-  box-shadow: 0 0 0 3px rgba(13, 107, 63, 0.15);
+  border-color: #0c3e74;
+  box-shadow: 0 0 0 3px rgba(12, 62, 116, 0.15);
 }
 
 .hik-show-btn {
@@ -486,7 +486,7 @@ body.hik-body {
   height: 34px;
   border: 0;
   background: transparent;
-  color: #0d6b3f;
+  color: #0c3e74;
   font-weight: 600;
   padding: 0 10px;
 }
@@ -494,14 +494,14 @@ body.hik-body {
 .hik-btn-create {
   min-height: 50px;
   border-radius: 999px;
-  background-color: #0d6b3f;
-  border-color: #0d6b3f;
+  background-color: #0c3e74;
+  border-color: #0c3e74;
   color: #ffffff;
   font-weight: 700;
 }
 
 .hik-btn-create:hover {
-  background-color: #0a5733;
+  background-color: #092f58;
   color: #ffffff;
 }
 
