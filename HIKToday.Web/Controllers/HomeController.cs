@@ -51,14 +51,16 @@ public class HomeController : Controller
             .Include(e => e.Attendances)
             .Where(e => e.StartTime >= today);
 
-        var upcomingCount = await upcomingQuery.CountAsync(cancellationToken);
-        var changedCount = await upcomingQuery.CountAsync(e => e.Status == "Changed", cancellationToken);
-
-        var filteredQuery = upcomingQuery;
+        var teamScopedQuery = upcomingQuery;
         if (teamId.HasValue)
         {
-            filteredQuery = filteredQuery.Where(e => e.TeamId == teamId.Value);
+            teamScopedQuery = teamScopedQuery.Where(e => e.TeamId == teamId.Value);
         }
+
+        var upcomingCount = await teamScopedQuery.CountAsync(cancellationToken);
+        var changedCount = await teamScopedQuery.CountAsync(e => e.Status == "Changed", cancellationToken);
+
+        var filteredQuery = teamScopedQuery;
 
         if (selectedStatus != "All")
         {
