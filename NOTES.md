@@ -3,19 +3,16 @@
 ## Decisions Made
 - Created standalone project in `/Users/eqeu/Desktop/HIKToday` (`slowmotionsoundz/hik-today`, private GitHub repo) so `MVC1` stays clean and separate.
 - Set up clean Git structure: `main` (production), `dev` (development integration), and small single-purpose PRs.
-- Merged PR #16 (`feat/privacy-policy`), PR #17 (`feat/remove-role`), and PR #18 (`feat/attendance-user-fk`) into `dev` (2026-11-30).
-- Split `Attendance` identifiers cleanly into nullable `UserId` (FK to `AspNetUsers`, `OnDelete SetNull`) for logged-in users and `VisitorId` for phone guests and starter players.
-- Chose Option 3 card date layout (`Today, 30 Nov · 17:00 - 18:30` / `Sat 5 Dec · 10:00 - 11:30` above bold session title).
+- Merged Week 3 polish (PRs #16, #17, #18, #19, #20) and Presentation & README package (PR #21) into `dev`.
+- Tracked lightweight Graphify knowledge graph (`graph.json`, `GRAPH_REPORT.md`, `graph.html`) and `.agent/` rules in git so Cloud sessions and remote environments have full codebase context out of the box.
+- Ignored only `graphify-out/cache/` to keep git commits fast and small.
 
 ## Current Status
-- All Week 3 polish items (Issue #9) implemented:
-  - Plain-language HIK family privacy policy (PR #16, merged to `dev`).
-  - Role removal (`RemoveRole`) with last-Admin guard, confirmation dialog, and clean Users header layout (PR #17, merged to `dev`).
-  - `Attendance.UserId` foreign key + `VisitorId` migration (PR #18, merged to `dev`).
-  - Shared `ScheduleDateFormatter` and Option 3 card date display (PR #19, open against `dev`).
-  - `.gitignore` updated for `graphify-out/` and `.agent/` caches.
+- Dec 1 Pre-Project Plan committed in `docs/pre-project-plan-dec1.md` (Issue #8).
+- Graphify graph (237 KB) and agent rules tracked for Antigravity Cloud sessions and Codespaces.
+- 31 of 31 automated tests passing.
 
 ## Open Questions & Next Steps
-- Review and merge PR #19 (`feat/card-date-display`) and the `.gitignore` cleanup PR into `dev`.
-- Submit the Dec 1 Pre-Project Planning Template (Issue #8).
-- Prepare final presentation slides and README/documentation (Issue #10), then merge `dev` to `main` when ready for release.
+- Merge `docs/pre-project-plan-and-graph` PR into `dev`.
+- Launch a new Antigravity Cloud session or local chat to verify clean load.
+- Merge `dev` into `main` when ready for production release.
