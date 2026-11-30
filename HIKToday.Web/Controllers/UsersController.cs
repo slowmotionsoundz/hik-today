@@ -118,6 +118,43 @@ public class UsersController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RemoveRole(string userId, string roleName)
+    {
+        if (!await CanManageRolesAsync())
+        {
+            return Forbid();
+        }
+
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user is null || string.IsNullOrWhiteSpace(roleName))
+        {
+            TempData["Message"] = "Select a valid user and role.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        if (string.Equals(roleName, "Admin", StringComparison.OrdinalIgnoreCase))
+        {
+            var admins = await _userManager.GetUsersInRoleAsync("Admin");
+            if (admins.Count <= 1 && admins.Any(a => a.Id == user.Id))
+            {
+                TempData["Message"] = "You cannot remove the last Admin account.";
+                return RedirectToAction(nameof(Index));
+            }
+        }
+
+        var result = await _userManager.RemoveFromRoleAsync(user, roleName);
+        if (!result.Succeeded)
+        {
+            TempData["Message"] = string.Join(" ", result.Errors.Select(e => e.Description));
+            return RedirectToAction(nameof(Index));
+        }
+
+        TempData["Message"] = $"Removed {roleName} from {user.Email}. Log out and back in for role changes to take effect.";
+        return RedirectToAction(nameof(Index));
+    }
+
     private async Task<bool> CanManageRolesAsync()
     {
         return User.IsInRole("Admin") || (await _userManager.GetUsersInRoleAsync("Admin")).Count == 0;

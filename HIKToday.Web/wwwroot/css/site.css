@@ -390,3 +390,39 @@ body.hik-body {
   border-color: #0f2a4a;
   background-color: #f1f5f9;
 }
+
+.hik-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #e6eef8;
+  border: 1px solid #b9cce4;
+  color: #0f2a4a;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hik-role-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid #b9cce4;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #c62828;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hik-role-remove:hover {
+  background-color: #c62828;
+  border-color: #b71c1c;
+  color: #ffffff;
+}

@@ -338,6 +338,50 @@ public class ScheduleAndEventsTests : IDisposable
         Assert.IsType<ForbidResult>(await controller.AddNewRole("Parent"));
         Assert.IsType<ForbidResult>(await controller.AssignRole());
         Assert.IsType<ForbidResult>(await controller.AssignRole(targetUser.Id, "Coach"));
+        Assert.IsType<ForbidResult>(await controller.RemoveRole(existingAdmin.Id, "Admin"));
+    }
+
+    [Fact]
+    public async Task UsersController_RemoveRole_RemovesAssignedRoleForAdmin()
+    {
+        var (userManager, roleManager) = BuildIdentityManagers();
+        Assert.True((await roleManager.CreateAsync(new IdentityRole("Admin"))).Succeeded);
+        Assert.True((await roleManager.CreateAsync(new IdentityRole("Coach"))).Succeeded);
+
+        var admin = new IdentityUser { UserName = "admin@hik.dk", Email = "admin@hik.dk" };
+        var coach = new IdentityUser { UserName = "coach@hik.dk", Email = "coach@hik.dk" };
+        Assert.True((await userManager.CreateAsync(admin)).Succeeded);
+        Assert.True((await userManager.CreateAsync(coach)).Succeeded);
+        Assert.True((await userManager.AddToRoleAsync(admin, "Admin")).Succeeded);
+        Assert.True((await userManager.AddToRoleAsync(coach, "Coach")).Succeeded);
+
+        var controller = BuildUsersController(roleManager, userManager, roles: ["Admin"]);
+
+        var result = await controller.RemoveRole(coach.Id, "Coach");
+
+        var redirect = Assert.IsType<RedirectToActionResult>(result);
+        Assert.Equal("Index", redirect.ActionName);
+        Assert.False(await userManager.IsInRoleAsync(coach, "Coach"));
+    }
+
+    [Fact]
+    public async Task UsersController_RemoveRole_PreventsRemovingLastAdmin()
+    {
+        var (userManager, roleManager) = BuildIdentityManagers();
+        Assert.True((await roleManager.CreateAsync(new IdentityRole("Admin"))).Succeeded);
+
+        var admin = new IdentityUser { UserName = "admin@hik.dk", Email = "admin@hik.dk" };
+        Assert.True((await userManager.CreateAsync(admin)).Succeeded);
+        Assert.True((await userManager.AddToRoleAsync(admin, "Admin")).Succeeded);
+
+        var controller = BuildUsersController(roleManager, userManager, roles: ["Admin"]);
+
+        var result = await controller.RemoveRole(admin.Id, "Admin");
+
+        var redirect = Assert.IsType<RedirectToActionResult>(result);
+        Assert.Equal("Index", redirect.ActionName);
+        Assert.True(await userManager.IsInRoleAsync(admin, "Admin"));
+        Assert.Equal("You cannot remove the last Admin account.", controller.TempData["Message"]);
     }
 
     [Fact]
