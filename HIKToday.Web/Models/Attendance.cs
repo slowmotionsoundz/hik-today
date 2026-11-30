@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 
 namespace HIKToday.Web.Models;
 
@@ -14,6 +15,10 @@ public class Attendance
 
     [StringLength(120)]
     public string? UserId { get; set; }
+    public IdentityUser? User { get; set; }
+
+    [StringLength(120)]
+    public string? VisitorId { get; set; }
 
     [Required]
     [StringLength(80)]

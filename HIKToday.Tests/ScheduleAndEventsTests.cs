@@ -454,8 +454,58 @@ public class ScheduleAndEventsTests : IDisposable
         return (userManager, roleManager);
     }
 
+    [Fact]
+    public async Task HomeController_Rsvp_GuestVisitorStoresVisitorIdWithoutAuth()
+    {
+        var ev = await _context.Events.FirstAsync();
+        var httpContext = new DefaultHttpContext();
+        httpContext.Request.Headers.Cookie = "hik_visitor_id=guest-abc";
+        var controller = new HomeController(_context, new FakeWeatherService())
+        {
+            ControllerContext = new ControllerContext { HttpContext = httpContext },
+            TempData = new TempDataDictionary(httpContext, new StubTempDataProvider())
+        };
+
+        var result = await controller.Rsvp(ev.Id, "Going", CancellationToken.None);
+
+        Assert.IsType<RedirectToActionResult>(result);
+        var saved = await _context.Attendances.SingleAsync(a => a.ClubEventId == ev.Id && a.VisitorId == "guest-abc");
+        Assert.Null(saved.UserId);
+        Assert.Equal("Going", saved.Response);
+    }
+
+    [Fact]
+    public async Task Attendance_DeletingIdentityUserSetsAttendanceUserIdToNull()
+    {
+        var ev = await _context.Events.FirstAsync();
+        var user = new IdentityUser { Id = "user-del-1", UserName = "del@hik.dk", Email = "del@hik.dk" };
+        _context.Users.Add(user);
+        await _context.SaveChangesAsync();
+
+        _context.Attendances.Add(new Attendance
+        {
+            ClubEventId = ev.Id,
+            UserId = user.Id,
+            PlayerName = "del@hik.dk",
+            Response = "Going"
+        });
+        await _context.SaveChangesAsync();
+
+        _context.Users.Remove(user);
+        await _context.SaveChangesAsync();
+
+        var saved = await _context.Attendances.AsNoTracking().SingleAsync(a => a.ClubEventId == ev.Id && a.PlayerName == "del@hik.dk");
+        Assert.Null(saved.UserId);
+    }
+
     private HomeController BuildHomeController(string userId)
     {
+        if (!_context.Users.Any(u => u.Id == userId))
+        {
+            _context.Users.Add(new IdentityUser { Id = userId, UserName = $"{userId}@hik.dk", Email = $"{userId}@hik.dk" });
+            _context.SaveChanges();
+        }
+
         var httpContext = new DefaultHttpContext
         {
             User = new ClaimsPrincipal(new ClaimsIdentity(
