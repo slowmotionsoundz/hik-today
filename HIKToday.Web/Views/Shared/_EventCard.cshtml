@@ -2,7 +2,7 @@
 
 @{
     var isCoachOrAdmin = User.IsInRole("Coach") || User.IsInRole("Admin");
-    var goingActive = Model.CurrentUserResponse == "Going" ? "active" : "";
+    var goingActive = Model.CurrentUserResponse != "NotGoing" ? "active" : "";
     var declineActive = Model.CurrentUserResponse == "NotGoing" ? "active" : "";
 }
 
