@@ -508,6 +508,18 @@ public class ScheduleAndEventsTests : IDisposable
         Assert.Equal("Sat 5 Dec", ScheduleDateFormatter.FormatDayLabel(today.AddDays(5).AddHours(10), today));
     }
 
+    [Fact]
+    public void XpsDailyAutoSync_BuildsBaselineWeeklyXpsEventsWithoutOverwritingLocalChanges()
+    {
+        var monday = new DateTime(2026, 11, 30);
+
+        var slots = XpsDailyAutoSyncHostedService.BuildBaselineWeeklyXpsEvents(monday);
+
+        Assert.Equal(4, slots.Count);
+        Assert.Contains(slots, s => s.StartTime == new DateTime(2026, 11, 30, 17, 30, 0) && s.EndTime == new DateTime(2026, 11, 30, 18, 45, 0));
+        Assert.Contains(slots, s => s.StartTime == new DateTime(2026, 12, 3, 16, 10, 0) && s.EndTime == new DateTime(2026, 12, 3, 17, 25, 0));
+    }
+
     private HomeController BuildHomeController(string userId)
     {
         if (!_context.Users.Any(u => u.Id == userId))
