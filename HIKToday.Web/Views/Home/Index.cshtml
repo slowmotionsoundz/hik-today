@@ -38,7 +38,13 @@
         else
         {
             <p class="fw-semibold mb-1">No upcoming sessions scheduled</p>
-            <p class="text-muted small mb-0">Check back later or ask a coach to add a session.</p>
+            <p class="text-muted small mb-3">Check back later or ask a coach to add a session.</p>
+            @if (isCoachOrAdmin)
+            {
+                <form asp-controller="Events" asp-action="LoadDemoWeek" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-sm hik-btn-navy px-3">Load Demo Week</button>
+                </form>
+            }
         }
     </div>
 }

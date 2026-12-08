@@ -306,6 +306,31 @@ public class EventsController : Controller
         return RedirectToAction("Index", "Home");
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> LoadDemoWeek(int? teamId, CancellationToken cancellationToken)
+    {
+        var team = teamId.HasValue
+            ? await _context.Teams.FirstOrDefaultAsync(t => t.Id == teamId.Value, cancellationToken)
+            : await _context.Teams.FirstOrDefaultAsync(t => t.Name.Contains("T1"), cancellationToken)
+              ?? await _context.Teams.FirstOrDefaultAsync(cancellationToken);
+
+        if (team is null)
+        {
+            TempData["Message"] = "No teams found to load demo sessions for.";
+            return RedirectToAction("Index", "Home");
+        }
+
+        var demoEvents = XpsDailyAutoSyncHostedService.BuildBaselineWeeklyXpsEvents(DateTime.Today);
+        var result = await _syncService.ApplySyncAsync(team.Id, demoEvents, cancellationToken);
+
+        TempData["Message"] = result.AddedCount > 0
+            ? $"Loaded {result.AddedCount} demo {(result.AddedCount == 1 ? "session" : "sessions")} from the HIK U14 XPS weekly schedule."
+            : "Demo week sessions are already loaded.";
+
+        return RedirectToAction("Index", "Home");
+    }
+
     private Task<List<SelectListItem>> GetTeamSelectListAsync() =>
         _context.Teams
             .OrderBy(t => t.Name)
