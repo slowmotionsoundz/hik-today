@@ -1,4 +1,71 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿(() => {
+  const toastEl = document.getElementById('hik-toast');
+  let toastTimer = null;
 
-// Write your JavaScript code.
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('show');
+    }, 1800);
+  }
+
+  document.addEventListener('submit', async (event) => {
+    const form = event.target.closest('.hik-rsvp-form');
+    if (!form) return;
+
+    event.preventDefault();
+    const wrapper = form.closest('.hik-rsvp-switch');
+    if (!wrapper) {
+      form.submit();
+      return;
+    }
+
+    const responseInput = form.querySelector('input[name="response"]');
+    const nextState = responseInput ? responseInput.value : 'Going';
+    const prevState = wrapper.getAttribute('data-state') || 'Going';
+    const countEl = wrapper.querySelector('.hik-going-count');
+    const prevCount = countEl ? parseInt(countEl.textContent || '0', 10) : 0;
+
+    if (prevState !== nextState && countEl) {
+      const delta = nextState === 'Going' ? 1 : -1;
+      countEl.textContent = String(Math.max(0, prevCount + delta));
+    }
+
+    wrapper.setAttribute('data-state', nextState);
+    wrapper.querySelectorAll('.hik-rsvp-btn').forEach((btn) => {
+      const btnResponse = btn.closest('form')?.querySelector('input[name="response"]')?.value;
+      btn.classList.toggle('active', btnResponse === nextState);
+    });
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest',
+          'Accept': 'application/json'
+        }
+      });
+
+      if (!res.ok) {
+        throw new Error('RSVP request failed');
+      }
+
+      const data = await res.json();
+      if (countEl && typeof data.goingCount === 'number') {
+        countEl.textContent = String(data.goingCount);
+      }
+      if (navigator.vibrate) {
+        navigator.vibrate(10);
+      }
+      showToast(nextState === 'Going' ? "You're going" : "Got it, you can't make it");
+    } catch {
+      wrapper.setAttribute('data-state', prevState);
+      if (countEl) countEl.textContent = String(prevCount);
+      form.submit();
+    }
+  });
+})();
