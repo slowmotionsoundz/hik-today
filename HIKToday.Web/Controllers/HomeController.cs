@@ -192,9 +192,20 @@ public class HomeController : Controller
         }
 
         await _context.SaveChangesAsync(cancellationToken);
-        TempData["Message"] = response == "Going"
+        var message = response == "Going"
             ? $"Marked Going for {ev.Title}."
             : $"Marked Can't make it for {ev.Title}.";
+
+        if (Request.Headers.XRequestedWith == "XMLHttpRequest" ||
+            Request.Headers.Accept.ToString().Contains("application/json", StringComparison.OrdinalIgnoreCase))
+        {
+            var goingCount = await _context.Attendances.CountAsync(
+                a => a.ClubEventId == eventId && a.Response == "Going",
+                cancellationToken);
+            return Json(new { eventId, response, goingCount, message });
+        }
+
+        TempData["Message"] = message;
 
         return RedirectToAction(nameof(Index));
     }
