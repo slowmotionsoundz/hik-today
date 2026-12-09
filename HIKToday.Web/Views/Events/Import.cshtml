@@ -101,6 +101,17 @@
             Sync from XPS
         </button>
     </form>
+
+    <hr class="my-4" />
+
+    <form asp-action="LoadDemoWeek" method="post">
+        <button type="submit" class="btn btn-outline-secondary rounded-pill w-100 fw-semibold">
+            Load Demo Week (from HIK U14 XPS timetable)
+        </button>
+        <div class="form-text text-center mt-2">
+            Adds this week's HIK U14 practice times starting from today if XPS is on break.
+        </div>
+    </form>
 </div>
 
 @section Scripts {
