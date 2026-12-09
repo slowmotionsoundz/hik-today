@@ -61,7 +61,9 @@
       if (navigator.vibrate) {
         navigator.vibrate(10);
       }
-      showToast(nextState === 'Going' ? "You're going" : "Got it, you can't make it");
+      const goingMsg = wrapper.getAttribute('data-toast-going') || "You're going";
+      const notGoingMsg = wrapper.getAttribute('data-toast-notgoing') || "Got it, you can't make it";
+      showToast(nextState === 'Going' ? goingMsg : notGoingMsg);
     } catch {
       wrapper.setAttribute('data-state', prevState);
       if (countEl) countEl.textContent = String(prevCount);

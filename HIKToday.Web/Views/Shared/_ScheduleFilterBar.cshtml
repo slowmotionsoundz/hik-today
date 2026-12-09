@@ -1,3 +1,4 @@
+@using HIKToday.Web.Services
 @model HIKToday.Web.Models.ViewModels.TodayScreenViewModel
 
 @{
@@ -10,13 +11,13 @@
                 name="status"
                 value="All"
                 class="hik-chip @(Model.SelectedStatus == "All" ? "active" : "")">
-            All
+            @AppText.T("All")
         </button>
         <button type="submit"
                 name="status"
                 value="Changed"
                 class="hik-chip @(Model.SelectedStatus == "Changed" ? "active" : "")">
-            <span>Changed</span>
+            <span>@AppText.T("Changed")</span>
             @if (Model.ChangedCount > 0)
             {
                 <span class="hik-chip-badge">@Model.ChangedCount</span>
@@ -26,7 +27,7 @@
                 name="status"
                 value="Confirmed"
                 class="hik-chip @(Model.SelectedStatus == "Confirmed" ? "active" : "")">
-            Confirmed
+            @AppText.T("Confirmed")
         </button>
 
         <select name="teamId"
@@ -58,7 +59,7 @@
                    name="q"
                    value="@Model.SearchQuery"
                    class="hik-search-input"
-                   placeholder="Search pitch or note..."
+                   placeholder="@AppText.T("Search pitch or note...")"
                    aria-label="Search schedule" />
         </div>
     </div>

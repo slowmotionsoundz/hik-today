@@ -1,10 +1,12 @@
-﻿@{
+﻿@using HIKToday.Web.Services
+@{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
     var isCoachOrAdmin = User.IsInRole("Coach") || User.IsInRole("Admin");
+    var langCode = AppText.IsDanish ? "da" : "en";
 }
 <!DOCTYPE html>
-<html lang="en">
+<html lang="@langCode">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -82,7 +84,7 @@
                 <line x1="8" y1="3" x2="8" y2="7"></line>
                 <line x1="16" y1="3" x2="16" y2="7"></line>
             </svg>
-            <span>Today</span>
+            <span>@AppText.T("Today")</span>
         </a>
         <a asp-controller="Teams" asp-action="Index" class="hik-bottom-tab @(currentController == "Teams" ? "active" : "")">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -91,7 +93,7 @@
                 <path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"></path>
                 <path d="M15.5 14.6c2.6 0 4.6 1.6 5.3 4.4"></path>
             </svg>
-            <span>Teams</span>
+            <span>@AppText.T("Teams")</span>
         </a>
         @if (isCoachOrAdmin)
         {
@@ -101,7 +103,7 @@
                     <line x1="12" y1="8" x2="12" y2="16"></line>
                     <line x1="8" y1="12" x2="16" y2="12"></line>
                 </svg>
-                <span>Add</span>
+                <span>@AppText.T("Add")</span>
             </a>
         }
         <a asp-controller="Home" asp-action="Me" class="hik-bottom-tab @(currentController == "Home" && currentAction == "Me" ? "active" : "")">
@@ -109,7 +111,7 @@
                 <circle cx="12" cy="8" r="4"></circle>
                 <path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"></path>
             </svg>
-            <span>Me</span>
+            <span>@AppText.T("Me")</span>
         </a>
     </nav>
 
