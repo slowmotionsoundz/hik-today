@@ -50,8 +50,14 @@
 }
 else
 {
+    string? currentDay = null;
     @foreach (var ev in Model.Events)
     {
+        if (ev.DayLabel != currentDay)
+        {
+            currentDay = ev.DayLabel;
+            <h2 class="hik-day-heading">@currentDay</h2>
+        }
         <partial name="_EventCard" model="ev" />
     }
 }
