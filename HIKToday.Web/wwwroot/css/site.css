@@ -630,6 +630,19 @@ body.hik-body {
   font-weight: 500;
 }
 
+.hik-day-heading {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hik-ink-muted);
+  margin: 18px 4px 8px;
+}
+
+.hik-day-heading:first-of-type {
+  margin-top: 6px;
+}
+
 /* Sliding Going switch & toast */
 .hik-rsvp-switch {
   position: relative;
