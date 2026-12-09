@@ -131,6 +131,24 @@ public class HomeController : Controller
             ? teams.FirstOrDefault(t => t.Id == teamId.Value)?.Name ?? "HIK Youth"
             : (teams.Count == 1 ? teams[0].Name : "All HIK Teams");
 
+        var nextEvent = events.FirstOrDefault(e => e.Status != "Cancelled");
+        NextUpViewModel? nextUp = null;
+        if (nextEvent is not null)
+        {
+            var nextCard = cards.First(c => c.Id == nextEvent.Id);
+            nextUp = new NextUpViewModel
+            {
+                EventId = nextEvent.Id,
+                Title = nextEvent.Title,
+                TeamName = nextEvent.Team?.Name ?? headerTeamName,
+                PitchName = nextEvent.Pitch?.Name ?? "Pitch TBD",
+                CountdownLabel = FormatCountdown(nextEvent.StartTime, DateTime.Now),
+                TimeLabel = $"{nextEvent.StartTime:HH:mm}",
+                WeatherSummary = nextCard.Weather?.Summary,
+                GoingCount = nextCard.GoingCount
+            };
+        }
+
         var vm = new TodayScreenViewModel
         {
             TeamName = headerTeamName,
@@ -141,7 +159,8 @@ public class HomeController : Controller
             SelectedTeamId = teamId,
             UpcomingCount = upcomingCount,
             ChangedCount = changedCount,
-            Teams = teamItems
+            Teams = teamItems,
+            NextUp = nextUp
         };
 
         return View(vm);
@@ -268,5 +287,27 @@ public class HomeController : Controller
         }
 
         return status;
+    }
+
+    private static string FormatCountdown(DateTime startTime, DateTime now)
+    {
+        var diff = startTime - now;
+        if (diff.TotalMinutes <= 0)
+        {
+            return "Now";
+        }
+        if (diff.TotalMinutes < 60)
+        {
+            return $"in {Math.Max(1, (int)Math.Ceiling(diff.TotalMinutes))} min";
+        }
+        if (diff.TotalHours < 24)
+        {
+            var hours = (int)diff.TotalHours;
+            var mins = diff.Minutes;
+            return mins > 0 ? $"in {hours} h {mins} min" : $"in {hours} h";
+        }
+
+        var days = (int)Math.Ceiling((startTime.Date - now.Date).TotalDays);
+        return days == 1 ? "Tomorrow" : $"in {days} days";
     }
 }

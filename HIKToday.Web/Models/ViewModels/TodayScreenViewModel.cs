@@ -17,6 +17,7 @@ public class TodayScreenViewModel
     public int UpcomingCount { get; set; }
     public int ChangedCount { get; set; }
     public List<SelectListItem> Teams { get; set; } = [];
+    public NextUpViewModel? NextUp { get; set; }
 
     public bool HasActiveFilters =>
         !string.IsNullOrWhiteSpace(SearchQuery) ||
@@ -42,4 +43,19 @@ public class EventCardViewModel
     public WeatherPillViewModel? Weather { get; set; }
     public int GoingCount { get; set; }
     public string? CurrentUserResponse { get; set; }
+}
+
+/// <summary>
+/// Summary of the next upcoming session for the hero card.
+/// </summary>
+public class NextUpViewModel
+{
+    public int EventId { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public string TeamName { get; set; } = string.Empty;
+    public string PitchName { get; set; } = string.Empty;
+    public string CountdownLabel { get; set; } = string.Empty;
+    public string TimeLabel { get; set; } = string.Empty;
+    public string? WeatherSummary { get; set; }
+    public int GoingCount { get; set; }
 }
