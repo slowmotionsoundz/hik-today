@@ -25,13 +25,13 @@
 
 <div class="row g-2 mb-3">
     <div class="col-sm-7">
-        <label asp-for="Title" class="form-label fw-semibold"></label>
-        <input asp-for="Title" class="form-control rounded-3" placeholder="Training or Match vs. B.93" />
+        <label asp-for="Title" class="hik-field-label"></label>
+        <input asp-for="Title" class="hik-input" placeholder="Training or Match vs. B.93" />
         <span asp-validation-for="Title" class="text-danger small"></span>
     </div>
     <div class="col-sm-5">
-        <label asp-for="EventType" class="form-label fw-semibold"></label>
-        <select asp-for="EventType" class="form-select rounded-3">
+        <label asp-for="EventType" class="hik-field-label"></label>
+        <select asp-for="EventType" class="hik-input hik-select">
             <option value="Training">Training</option>
             <option value="Match">Match</option>
         </select>
@@ -39,38 +39,38 @@
 </div>
 
 <div class="mb-3">
-    <label asp-for="TeamId" class="form-label fw-semibold"></label>
-    <select asp-for="TeamId" asp-items="Model.Teams" class="form-select rounded-3"></select>
+    <label asp-for="TeamId" class="hik-field-label"></label>
+    <select asp-for="TeamId" asp-items="Model.Teams" class="hik-input hik-select"></select>
 </div>
 
 <div class="mb-3">
-    <label asp-for="PitchId" class="form-label fw-semibold"></label>
-    <select asp-for="PitchId" asp-items="Model.Pitches" class="form-select rounded-3"></select>
+    <label asp-for="PitchId" class="hik-field-label"></label>
+    <select asp-for="PitchId" asp-items="Model.Pitches" class="hik-input hik-select"></select>
     <span asp-validation-for="PitchId" class="text-danger small"></span>
 </div>
 
 <div class="row g-2 mb-3">
     <div class="col-12 col-sm-4">
-        <label asp-for="EventDate" class="form-label fw-semibold">Date</label>
-        <input asp-for="EventDate" class="form-control rounded-3" />
+        <label asp-for="EventDate" class="hik-field-label">Date</label>
+        <input asp-for="EventDate" class="hik-input" />
     </div>
     <div class="col-6 col-sm-4">
-        <label asp-for="StartTime" class="form-label fw-semibold">Start time</label>
-        <input asp-for="StartTime" class="form-control rounded-3" />
+        <label asp-for="StartTime" class="hik-field-label">Start time</label>
+        <input asp-for="StartTime" class="hik-input" />
     </div>
     <div class="col-6 col-sm-4">
-        <label asp-for="EndTime" class="form-label fw-semibold">End time</label>
-        <input asp-for="EndTime" class="form-control rounded-3" />
+        <label asp-for="EndTime" class="hik-field-label">End time</label>
+        <input asp-for="EndTime" class="hik-input" />
     </div>
     <span asp-validation-for="EndTime" class="text-danger small"></span>
 </div>
 
 <div class="mb-3">
-    <label asp-for="XpsOriginalNote" class="form-label fw-semibold"></label>
-    <input asp-for="XpsOriginalNote" class="form-control rounded-3" placeholder="Example: was Kunst 1" />
+    <label asp-for="XpsOriginalNote" class="hik-field-label"></label>
+    <input asp-for="XpsOriginalNote" class="hik-input" placeholder="Example: was Kunst 1" />
 </div>
 
 <div class="mb-4">
-    <label asp-for="CoachNote" class="form-label fw-semibold"></label>
-    <textarea asp-for="CoachNote" rows="3" class="form-control rounded-3" placeholder="Tell parents what changed and where to meet."></textarea>
+    <label asp-for="CoachNote" class="hik-field-label"></label>
+    <textarea asp-for="CoachNote" rows="3" class="hik-input hik-textarea" placeholder="Tell parents what changed and where to meet."></textarea>
 </div>
