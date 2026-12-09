@@ -554,6 +554,82 @@ body.hik-body {
   font-weight: 700;
 }
 
+/* Event card refresh */
+.hik-card-refresh {
+  padding: 0;
+  overflow: hidden;
+}
+
+.hik-card-layout {
+  display: flex;
+  align-items: stretch;
+}
+
+.hik-card-stripe {
+  width: 6px;
+  flex-shrink: 0;
+}
+
+.hik-stripe-confirmed {
+  background-color: var(--hik-navy);
+}
+
+.hik-stripe-changed {
+  background-color: var(--hik-amber);
+}
+
+.hik-stripe-cancelled {
+  background-color: var(--hik-red);
+}
+
+.hik-card-body {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 18px;
+}
+
+.hik-card-day {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--hik-ink-muted);
+}
+
+.hik-card-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.hik-time-col {
+  min-width: 52px;
+  text-align: center;
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hik-time-start {
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--hik-ink);
+}
+
+.hik-time-end {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--hik-ink-muted);
+  margin-top: 2px;
+}
+
+.hik-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--hik-ink-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
 /* Tactile press, soft elevation, and focus accessibility */
 .hik-btn-going,
 .hik-btn-decline,

@@ -4,70 +4,113 @@
     var isCoachOrAdmin = User.IsInRole("Coach") || User.IsInRole("Admin");
     var goingActive = Model.CurrentUserResponse != "NotGoing" ? "active" : "";
     var declineActive = Model.CurrentUserResponse == "NotGoing" ? "active" : "";
+    var timeParts = Model.TimeRangeLabel.Split(" - ", 2, StringSplitOptions.TrimEntries);
+    var startLabel = timeParts.Length > 0 ? timeParts[0] : Model.TimeRangeLabel;
+    var endLabel = timeParts.Length > 1 ? timeParts[1] : "";
+    var stripeClass = Model.Status switch
+    {
+        "Changed" => "hik-stripe-changed",
+        "Cancelled" => "hik-stripe-cancelled",
+        _ => "hik-stripe-confirmed"
+    };
 }
 
-<article class="hik-card @(Model.Status == "Changed" ? "hik-card-changed" : "")">
-    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-        @if (Model.Status == "Changed") { <span class="hik-badge hik-badge-changed">Pitch changed</span> } else { <partial name="_StatusBadge" model="(Model.Status, Model.StatusBadgeText)" /> }
-        @if (isCoachOrAdmin)
-        {
-            <a asp-controller="Events" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
-                Update
-            </a>
-        }
-    </div>
+<article class="hik-card hik-card-refresh @(Model.Status == "Changed" ? "hik-card-changed" : "")">
+    <div class="hik-card-layout">
+        <div class="hik-card-stripe @stripeClass" aria-hidden="true"></div>
+        <div class="hik-card-body">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="hik-card-day">@Model.DayLabel</span>
+                    @if (Model.Status == "Changed")
+                    {
+                        <span class="hik-badge hik-badge-changed">Changed</span>
+                    }
+                    else
+                    {
+                        <partial name="_StatusBadge" model="(Model.Status, Model.StatusBadgeText)" />
+                    }
+                </div>
+                @if (isCoachOrAdmin)
+                {
+                    <a asp-controller="Events" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                        Update
+                    </a>
+                }
+            </div>
 
-    <div class="text-muted small fw-semibold mb-1">
-        @Model.DayLabel &middot; @Model.TimeRangeLabel
-    </div>
+            <div class="hik-card-main">
+                <div class="hik-time-col">
+                    <div class="hik-time-start">@startLabel</div>
+                    @if (!string.IsNullOrEmpty(endLabel))
+                    {
+                        <div class="hik-time-end">@endLabel</div>
+                    }
+                </div>
 
-    <h2 class="h5 fw-bold mb-1">
-        <a asp-controller="Events" asp-action="Details" asp-route-id="@Model.Id" class="hik-event-title-link">
-            @Model.Title
-        </a>
-    </h2>
+                <div class="flex-grow-1 min-w-0">
+                    <h2 class="h5 fw-bold mb-1">
+                        <a asp-controller="Events" asp-action="Details" asp-route-id="@Model.Id" class="hik-event-title-link">
+                            @Model.Title
+                        </a>
+                    </h2>
 
-    <div class="text-muted mb-2 d-flex align-items-center gap-1">
-        <span aria-hidden="true">&#128205;</span>
-        <span>@Model.PitchName</span>
-    </div>
+                    <div class="hik-meta-row mb-2">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path>
+                            <circle cx="12" cy="10" r="2.5"></circle>
+                        </svg>
+                        <span>@Model.PitchName</span>
+                    </div>
 
-    @if (Model.Status == "Changed" || !string.IsNullOrWhiteSpace(Model.CoachNote))
-    {
-        <div class="hik-note-box mb-3">
-            @if (Model.Status == "Changed")
-            {
-                <div class="hik-note-title">&#128260; @Model.StatusBadgeText</div>
-            }
-            @if (!string.IsNullOrWhiteSpace(Model.CoachNote))
-            {
-                <div>@Model.CoachNote</div>
-            }
+                    @if (Model.Status == "Changed" || !string.IsNullOrWhiteSpace(Model.CoachNote))
+                    {
+                        <div class="hik-note-box mb-3">
+                            @if (Model.Status == "Changed")
+                            {
+                                <div class="hik-note-title d-flex align-items-center gap-1">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="17 1 21 5 17 9"></polyline>
+                                        <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                                        <polyline points="7 23 3 19 7 15"></polyline>
+                                        <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                                    </svg>
+                                    <span>@Model.StatusBadgeText</span>
+                                </div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(Model.CoachNote))
+                            {
+                                <div>@Model.CoachNote</div>
+                            }
+                        </div>
+                    }
+
+                    @if (Model.Weather is not null)
+                    {
+                        <div class="mb-3">
+                            <partial name="_WeatherPill" model="Model.Weather" />
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-1">
+                <form asp-controller="Home" asp-action="Rsvp" method="post" class="flex-fill">
+                    <input type="hidden" name="eventId" value="@Model.Id" />
+                    <input type="hidden" name="response" value="Going" />
+                    <button type="submit" class="btn hik-btn-going w-100 @goingActive">
+                        Going (@Model.GoingCount)
+                    </button>
+                </form>
+
+                <form asp-controller="Home" asp-action="Rsvp" method="post" class="flex-fill">
+                    <input type="hidden" name="eventId" value="@Model.Id" />
+                    <input type="hidden" name="response" value="NotGoing" />
+                    <button type="submit" class="btn hik-btn-decline w-100 @declineActive">
+                        Can't make it
+                    </button>
+                </form>
+            </div>
         </div>
-    }
-
-    @if (Model.Weather is not null)
-    {
-        <div class="mb-3">
-            <partial name="_WeatherPill" model="Model.Weather" />
-        </div>
-    }
-
-    <div class="d-flex gap-2">
-        <form asp-controller="Home" asp-action="Rsvp" method="post" class="flex-fill">
-            <input type="hidden" name="eventId" value="@Model.Id" />
-            <input type="hidden" name="response" value="Going" />
-            <button type="submit" class="btn hik-btn-going w-100 @goingActive">
-                Going (@Model.GoingCount)
-            </button>
-        </form>
-
-        <form asp-controller="Home" asp-action="Rsvp" method="post" class="flex-fill">
-            <input type="hidden" name="eventId" value="@Model.Id" />
-            <input type="hidden" name="response" value="NotGoing" />
-            <button type="submit" class="btn hik-btn-decline w-100 @declineActive">
-                Can't make it
-            </button>
-        </form>
     </div>
 </article>
