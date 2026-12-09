@@ -630,6 +630,88 @@ body.hik-body {
   font-weight: 500;
 }
 
+/* Filter chips & collapsible search */
+.hik-chips-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+  scrollbar-width: none;
+}
+
+.hik-chips-row::-webkit-scrollbar {
+  display: none;
+}
+
+.hik-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: var(--hik-radius-pill);
+  border: 1px solid var(--hik-border-input);
+  background-color: var(--hik-surface);
+  color: var(--hik-ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(16, 36, 62, 0.06);
+  transition: transform 0.12s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hik-chip:active {
+  transform: scale(0.96);
+}
+
+.hik-chip.active {
+  background-color: var(--hik-navy);
+  border-color: var(--hik-navy);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 42, 74, 0.22);
+}
+
+.hik-chip-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--hik-radius-pill);
+  background-color: var(--hik-amber);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.hik-chip-select {
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='none' stroke='%2310243e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 6 8 10 12 6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 11px 11px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.hik-chip-icon {
+  width: 38px;
+  padding: 0;
+  justify-content: center;
+}
+
+.hik-search-drawer {
+  display: none;
+}
+
+.hik-search-drawer.open {
+  display: block;
+}
+
 .hik-day-heading {
   font-size: 0.78rem;
   font-weight: 700;

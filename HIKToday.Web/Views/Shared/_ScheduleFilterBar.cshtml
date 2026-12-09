@@ -1,7 +1,54 @@
 @model HIKToday.Web.Models.ViewModels.TodayScreenViewModel
 
+@{
+    var hasSearch = !string.IsNullOrWhiteSpace(Model.SearchQuery);
+}
+
 <form asp-controller="Home" asp-action="Index" method="get" class="hik-filter-bar mb-3">
-    <div class="hik-filter-row">
+    <div class="hik-chips-row" role="group" aria-label="Filter schedule">
+        <button type="submit"
+                name="status"
+                value="All"
+                class="hik-chip @(Model.SelectedStatus == "All" ? "active" : "")">
+            All
+        </button>
+        <button type="submit"
+                name="status"
+                value="Changed"
+                class="hik-chip @(Model.SelectedStatus == "Changed" ? "active" : "")">
+            <span>Changed</span>
+            @if (Model.ChangedCount > 0)
+            {
+                <span class="hik-chip-badge">@Model.ChangedCount</span>
+            }
+        </button>
+        <button type="submit"
+                name="status"
+                value="Confirmed"
+                class="hik-chip @(Model.SelectedStatus == "Confirmed" ? "active" : "")">
+            Confirmed
+        </button>
+
+        <select name="teamId"
+                asp-items="Model.Teams"
+                class="hik-chip hik-chip-select"
+                aria-label="Filter by team"
+                onchange="this.form.submit()">
+        </select>
+
+        <button type="button"
+                class="hik-chip hik-chip-icon @(hasSearch ? "active" : "")"
+                aria-expanded="@(hasSearch ? "true" : "false")"
+                aria-controls="hik-search-drawer"
+                aria-label="Toggle search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+            </svg>
+        </button>
+    </div>
+
+    <div id="hik-search-drawer" class="hik-search-drawer @(hasSearch ? "open" : "")">
         <div class="hik-search-wrap">
             <svg class="hik-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"></circle>
@@ -14,33 +61,5 @@
                    placeholder="Search pitch or note..."
                    aria-label="Search schedule" />
         </div>
-
-        <select name="teamId"
-                asp-items="Model.Teams"
-                class="hik-team-select"
-                aria-label="Filter by team"
-                onchange="this.form.submit()">
-        </select>
-    </div>
-
-    <div class="hik-filter-tabs" role="group" aria-label="Filter by status">
-        <button type="submit"
-                name="status"
-                value="All"
-                class="hik-filter-tab @(Model.SelectedStatus == "All" ? "active" : "")">
-            All
-        </button>
-        <button type="submit"
-                name="status"
-                value="Changed"
-                class="hik-filter-tab @(Model.SelectedStatus == "Changed" ? "active" : "")">
-            Changed
-        </button>
-        <button type="submit"
-                name="status"
-                value="Confirmed"
-                class="hik-filter-tab @(Model.SelectedStatus == "Confirmed" ? "active" : "")">
-            Confirmed
-        </button>
     </div>
 </form>

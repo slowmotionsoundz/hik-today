@@ -68,4 +68,19 @@
       form.submit();
     }
   });
+
+  document.addEventListener('click', (event) => {
+    const toggle = event.target.closest('.hik-chip-icon');
+    if (!toggle) return;
+    const drawer = document.getElementById('hik-search-drawer');
+    if (!drawer) return;
+
+    const isOpen = drawer.classList.toggle('open');
+    toggle.classList.toggle('active', isOpen);
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (isOpen) {
+      const input = drawer.querySelector('input[type="search"]');
+      if (input) input.focus();
+    }
+  });
 })();
