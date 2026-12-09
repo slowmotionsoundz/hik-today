@@ -630,6 +630,41 @@ body.hik-body {
   font-weight: 500;
 }
 
+/* Next up hero */
+.hik-hero-next {
+  background: linear-gradient(145deg, var(--hik-navy-hover) 0%, var(--hik-navy) 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hik-hero-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hik-navy-tint);
+}
+
+.hik-hero-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hik-hero-countdown {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hik-hero-count {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Filter chips & collapsible search */
 .hik-chips-row {
   display: flex;
