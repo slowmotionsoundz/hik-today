@@ -166,6 +166,26 @@ public class HomeController : Controller
         return View(vm);
     }
 
+    public async Task<IActionResult> Me(CancellationToken cancellationToken)
+    {
+        var teams = await _context.Teams
+            .OrderBy(t => t.Name)
+            .ToListAsync(cancellationToken);
+
+        int? myTeamId = null;
+        if (Request?.Cookies.TryGetValue(TeamsController.MyTeamCookieName, out var rawMyTeam) == true &&
+            int.TryParse(rawMyTeam, out var parsedId))
+        {
+            myTeamId = parsedId;
+        }
+
+        ViewBag.MyTeam = myTeamId.HasValue
+            ? teams.FirstOrDefault(t => t.Id == myTeamId.Value)?.Name
+            : null;
+
+        return View(teams);
+    }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Rsvp(int eventId, string response, CancellationToken cancellationToken)
