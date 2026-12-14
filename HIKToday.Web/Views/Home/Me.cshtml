@@ -1,39 +1,50 @@
+@using HIKToday.Web.Services
 @model List<HIKToday.Web.Models.Team>
 @{
-    ViewData["Title"] = "Me";
+    ViewData["Title"] = AppText.T("Me");
     var isSignedIn = User.Identity?.IsAuthenticated == true;
     var isCoachOrAdmin = User.IsInRole("Coach") || User.IsInRole("Admin");
     var myTeam = ViewBag.MyTeam as string;
+    var isDa = AppText.IsDanish;
 }
 
 <div class="hik-hero mb-3">
-    <div class="hik-hero-kicker mb-1">Account</div>
-    <h1 class="h4 fw-bold mb-1">@(isSignedIn ? (User.Identity?.Name ?? "Member") : "Guest")</h1>
+    <div class="hik-hero-kicker mb-1">@AppText.T("Account")</div>
+    <h1 class="h4 fw-bold mb-1">@(isSignedIn ? (User.Identity?.Name ?? "Member") : AppText.T("Guest"))</h1>
     <div class="hik-hero-subtitle">
-        @(string.IsNullOrWhiteSpace(myTeam) ? "No default team selected" : $"My team: {myTeam}")
+        @(string.IsNullOrWhiteSpace(myTeam) ? AppText.T("No default team selected") : myTeam)
     </div>
 </div>
 
 <div class="hik-card">
-    <div class="fw-bold mb-2">My Teams</div>
+    <div class="fw-bold mb-2">@AppText.T("Language")</div>
+    <form asp-controller="Home" asp-action="SetLanguage" method="post" class="hik-filter-tabs">
+        <input type="hidden" name="returnUrl" value="@Url.Action("Me", "Home")" />
+        <button type="submit" name="culture" value="en" class="hik-filter-tab @(!isDa ? "active" : "")">English</button>
+        <button type="submit" name="culture" value="da" class="hik-filter-tab @(isDa ? "active" : "")">Dansk</button>
+    </form>
+</div>
+
+<div class="hik-card">
+    <div class="fw-bold mb-2">@AppText.T("My Teams")</div>
     <p class="text-muted small mb-3">
         @(string.IsNullOrWhiteSpace(myTeam)
-            ? "Pick your default team so Today opens straight to your sessions."
-            : $"Today opens to {myTeam} automatically.")
+            ? AppText.T("Pick your default team so Today opens straight to your sessions.")
+            : myTeam)
     </p>
     <a asp-controller="Teams" asp-action="Index" class="btn hik-btn-navy w-100">
-        Manage teams
+        @AppText.T("Manage teams")
     </a>
 </div>
 
 @if (isCoachOrAdmin)
 {
     <div class="hik-card">
-        <div class="fw-bold mb-2">Coach tools</div>
+        <div class="fw-bold mb-2">@AppText.T("Coach tools")</div>
         <div class="d-grid gap-2">
-            <a asp-controller="Events" asp-action="Create" class="btn btn-outline-secondary rounded-pill fw-semibold">New event</a>
-            <a asp-controller="Events" asp-action="Import" class="btn btn-outline-secondary rounded-pill fw-semibold">Sync XPS</a>
-            <a asp-controller="Pitches" asp-action="Index" class="btn btn-outline-secondary rounded-pill fw-semibold">Pitches</a>
+            <a asp-controller="Events" asp-action="Create" class="btn btn-outline-secondary rounded-pill fw-semibold">@AppText.T("New event")</a>
+            <a asp-controller="Events" asp-action="Import" class="btn btn-outline-secondary rounded-pill fw-semibold">@AppText.T("Sync XPS")</a>
+            <a asp-controller="Pitches" asp-action="Index" class="btn btn-outline-secondary rounded-pill fw-semibold">@AppText.T("Pitches")</a>
         </div>
     </div>
 }
@@ -42,9 +53,9 @@
 {
     <div class="hik-card">
         <div class="d-grid gap-2">
-            <a asp-controller="Users" asp-action="Index" class="btn btn-outline-secondary rounded-pill fw-semibold">Roles</a>
+            <a asp-controller="Users" asp-action="Index" class="btn btn-outline-secondary rounded-pill fw-semibold">@AppText.T("Roles")</a>
             <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home")" method="post">
-                <button type="submit" class="btn hik-btn-decline active w-100">Log out</button>
+                <button type="submit" class="btn hik-btn-decline active w-100">@AppText.T("Log out")</button>
             </form>
         </div>
     </div>
@@ -53,8 +64,8 @@ else
 {
     <div class="hik-card">
         <div class="d-grid gap-2">
-            <a asp-area="Identity" asp-page="/Account/Login" class="btn hik-btn-navy w-100">Log in</a>
-            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-secondary rounded-pill fw-semibold">Register</a>
+            <a asp-area="Identity" asp-page="/Account/Login" class="btn hik-btn-navy w-100">@AppText.T("Log in")</a>
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-secondary rounded-pill fw-semibold">@AppText.T("Register")</a>
         </div>
     </div>
 }

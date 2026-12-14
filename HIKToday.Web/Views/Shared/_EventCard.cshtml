@@ -1,3 +1,4 @@
+@using HIKToday.Web.Services
 @model HIKToday.Web.Models.ViewModels.EventCardViewModel
 
 @{
@@ -24,17 +25,17 @@
                     <span class="hik-card-day">@Model.DayLabel</span>
                     @if (Model.Status == "Changed")
                     {
-                        <span class="hik-badge hik-badge-changed">Changed</span>
+                        <span class="hik-badge hik-badge-changed">@AppText.T("Changed")</span>
                     }
                     else
                     {
-                        <partial name="_StatusBadge" model="(Model.Status, Model.StatusBadgeText)" />
+                        <partial name="_StatusBadge" model="(Model.Status, AppText.T(Model.StatusBadgeText))" />
                     }
                 </div>
                 @if (isCoachOrAdmin)
                 {
                     <a asp-controller="Events" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
-                        Update
+                        @AppText.T("Update")
                     </a>
                 }
             </div>
@@ -96,13 +97,15 @@
 
             <div class="hik-rsvp-switch mt-1"
                  data-event-id="@Model.Id"
-                 data-state="@(Model.CurrentUserResponse == "NotGoing" ? "NotGoing" : "Going")">
+                 data-state="@(Model.CurrentUserResponse == "NotGoing" ? "NotGoing" : "Going")"
+                 data-toast-going="@AppText.T("You're going")"
+                 data-toast-notgoing="@AppText.T("Got it, you can't make it")">
                 <div class="hik-rsvp-thumb" aria-hidden="true"></div>
                 <form asp-controller="Home" asp-action="Rsvp" method="post" class="hik-rsvp-form">
                     <input type="hidden" name="eventId" value="@Model.Id" />
                     <input type="hidden" name="response" value="Going" />
                     <button type="submit" class="hik-rsvp-btn @goingActive">
-                        Going &middot; <span class="hik-going-count">@Model.GoingCount</span>
+                        @AppText.T("Going") &middot; <span class="hik-going-count">@Model.GoingCount</span>
                     </button>
                 </form>
 
@@ -110,7 +113,7 @@
                     <input type="hidden" name="eventId" value="@Model.Id" />
                     <input type="hidden" name="response" value="NotGoing" />
                     <button type="submit" class="hik-rsvp-btn @declineActive">
-                        Can't make it
+                        @AppText.T("Can't make it")
                     </button>
                 </form>
             </div>
