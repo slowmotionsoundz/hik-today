@@ -520,6 +520,28 @@ public class ScheduleAndEventsTests : IDisposable
         Assert.Contains(slots, s => s.StartTime == new DateTime(2026, 12, 3, 16, 10, 0) && s.EndTime == new DateTime(2026, 12, 3, 17, 25, 0));
     }
 
+    [Fact]
+    public async Task EventsController_LoadDemoWeek_AddsBaselineEventsOnce()
+    {
+        var team = await _context.Teams.FirstAsync();
+        var controller = new EventsController(_context, new XpsScheduleSyncService(_context))
+        {
+            ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() },
+            TempData = new TempDataDictionary(new DefaultHttpContext(), new StubTempDataProvider())
+        };
+
+        var first = await controller.LoadDemoWeek(team.Id, CancellationToken.None);
+        var redirect = Assert.IsType<RedirectToActionResult>(first);
+        Assert.Equal("Index", redirect.ActionName);
+
+        var countAfterFirst = await _context.Events.CountAsync(e => e.TeamId == team.Id);
+        Assert.True(countAfterFirst >= 4);
+
+        await controller.LoadDemoWeek(team.Id, CancellationToken.None);
+        var countAfterSecond = await _context.Events.CountAsync(e => e.TeamId == team.Id);
+        Assert.Equal(countAfterFirst, countAfterSecond);
+    }
+
     private HomeController BuildHomeController(string userId)
     {
         if (!_context.Users.Any(u => u.Id == userId))
