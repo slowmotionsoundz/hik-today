@@ -18,7 +18,7 @@
 
 <div class="hik-card">
     <div class="fw-bold mb-2">@AppText.T("Language")</div>
-    <form asp-controller="Home" asp-action="SetLanguage" method="post" class="hik-filter-tabs">
+    <form asp-controller="Home" asp-action="SetLanguage" method="post" class="hik-filter-tabs hik-lang-switch">
         <input type="hidden" name="returnUrl" value="@Url.Action("Me", "Home")" />
         <button type="submit" name="culture" value="en" class="hik-filter-tab @(!isDa ? "active" : "")">English</button>
         <button type="submit" name="culture" value="da" class="hik-filter-tab @(isDa ? "active" : "")">Dansk</button>

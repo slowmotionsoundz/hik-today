@@ -182,6 +182,12 @@ body.hik-body {
   color: #ffffff;
 }
 
+.hik-lang-switch {
+  grid-template-columns: repeat(2, 1fr);
+  background-color: var(--hik-surface-pill);
+  border-color: transparent;
+}
+
 .hik-card {
   background: var(--hik-surface);
   border: 1px solid var(--hik-border);
