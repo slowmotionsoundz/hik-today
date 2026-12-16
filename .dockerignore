@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/app.db*
+.git/
+.vs/
+docs/
+graphify-out/
+HIKToday.Tests/
