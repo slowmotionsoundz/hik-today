@@ -11,11 +11,16 @@ public class RegisterModel : PageModel
 {
     private readonly UserManager<IdentityUser> _userManager;
     private readonly SignInManager<IdentityUser> _signInManager;
+    private readonly RoleManager<IdentityRole> _roleManager;
 
-    public RegisterModel(UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager)
+    public RegisterModel(
+        UserManager<IdentityUser> userManager,
+        SignInManager<IdentityUser> signInManager,
+        RoleManager<IdentityRole> roleManager)
     {
         _userManager = userManager;
         _signInManager = signInManager;
+        _roleManager = roleManager;
     }
 
     [BindProperty]
@@ -62,6 +67,16 @@ public class RegisterModel : PageModel
 
         if (result.Succeeded)
         {
+            var isFirstAdmin = (await _userManager.GetUsersInRoleAsync("Admin")).Count == 0;
+            string[] rolesToAssign = isFirstAdmin ? ["Admin", "Coach", "Parent"] : ["Parent"];
+            foreach (var role in rolesToAssign)
+            {
+                if (await _roleManager.RoleExistsAsync(role))
+                {
+                    await _userManager.AddToRoleAsync(user, role);
+                }
+            }
+
             await _signInManager.SignInAsync(user, isPersistent: false);
             return LocalRedirect(returnUrl);
         }
