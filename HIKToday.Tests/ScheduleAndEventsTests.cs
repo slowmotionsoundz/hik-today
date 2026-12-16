@@ -365,6 +365,39 @@ public class ScheduleAndEventsTests : IDisposable
     }
 
     [Fact]
+    public async Task Register_FirstUserGetsAdminCoachParent_SecondUserGetsParentOnly()
+    {
+        var (userManager, roleManager) = BuildIdentityManagers();
+        foreach (var role in new[] { "Admin", "Coach", "Parent" })
+        {
+            Assert.True((await roleManager.CreateAsync(new IdentityRole(role))).Succeeded);
+        }
+
+        var first = new IdentityUser { UserName = "founder@hik.dk", Email = "founder@hik.dk" };
+        Assert.True((await userManager.CreateAsync(first, "Password123!")).Succeeded);
+        var isFirstAdmin = (await userManager.GetUsersInRoleAsync("Admin")).Count == 0;
+        foreach (var role in isFirstAdmin ? new[] { "Admin", "Coach", "Parent" } : ["Parent"])
+        {
+            await userManager.AddToRoleAsync(first, role);
+        }
+
+        var second = new IdentityUser { UserName = "classmate@example.com", Email = "classmate@example.com" };
+        Assert.True((await userManager.CreateAsync(second, "Password123!")).Succeeded);
+        var isSecondFirstAdmin = (await userManager.GetUsersInRoleAsync("Admin")).Count == 0;
+        foreach (var role in isSecondFirstAdmin ? new[] { "Admin", "Coach", "Parent" } : ["Parent"])
+        {
+            await userManager.AddToRoleAsync(second, role);
+        }
+
+        Assert.True(await userManager.IsInRoleAsync(first, "Admin"));
+        Assert.True(await userManager.IsInRoleAsync(first, "Coach"));
+        Assert.True(await userManager.IsInRoleAsync(first, "Parent"));
+        Assert.False(await userManager.IsInRoleAsync(second, "Admin"));
+        Assert.False(await userManager.IsInRoleAsync(second, "Coach"));
+        Assert.True(await userManager.IsInRoleAsync(second, "Parent"));
+    }
+
+    [Fact]
     public async Task UsersController_RemoveRole_PreventsRemovingLastAdmin()
     {
         var (userManager, roleManager) = BuildIdentityManagers();
