@@ -47,7 +47,7 @@ public class ScheduleApiController : ControllerBase
                 Title = ev.Title,
                 EventType = ev.EventType,
                 Team = ev.Team?.Name ?? "HIK",
-                Pitch = ev.Pitch?.Name ?? "TBD",
+                Pitch = !string.IsNullOrWhiteSpace(ev.CustomLocation) ? ev.CustomLocation : (ev.Pitch?.Name ?? "TBD"),
                 StartTime = ev.StartTime,
                 EndTime = ev.EndTime,
                 Status = ev.Status,

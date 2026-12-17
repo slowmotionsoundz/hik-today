@@ -73,7 +73,7 @@ public class EventsController : Controller
             Title = ev.Title,
             EventType = ev.EventType,
             TeamName = ev.Team?.Name ?? "HIK U14",
-            PitchName = ev.Pitch?.Name ?? "Pitch TBD",
+            PitchName = !string.IsNullOrWhiteSpace(ev.CustomLocation) ? ev.CustomLocation : (ev.Pitch?.Name ?? "Pitch TBD"),
             PitchSurface = ev.Pitch?.SurfaceType ?? "Artificial turf",
             DayLabel = dayLabel,
             TimeRangeLabel = $"{ev.StartTime:HH:mm} - {ev.EndTime:HH:mm}",
@@ -140,6 +140,7 @@ public class EventsController : Controller
         {
             TeamId = model.TeamId,
             PitchId = model.PitchId,
+            CustomLocation = string.IsNullOrWhiteSpace(model.CustomLocation) ? null : model.CustomLocation.Trim(),
             Title = model.Title.Trim(),
             EventType = model.EventType,
             StartTime = model.EventDate.Date + model.StartTime,
@@ -170,6 +171,7 @@ public class EventsController : Controller
             Id = ev.Id,
             TeamId = ev.TeamId,
             PitchId = ev.PitchId,
+            CustomLocation = ev.CustomLocation,
             Title = ev.Title,
             EventType = ev.EventType,
             EventDate = ev.StartTime.Date,
@@ -216,6 +218,7 @@ public class EventsController : Controller
 
         ev.TeamId = model.TeamId;
         ev.PitchId = model.PitchId;
+        ev.CustomLocation = string.IsNullOrWhiteSpace(model.CustomLocation) ? null : model.CustomLocation.Trim();
         ev.Title = model.Title.Trim();
         ev.EventType = model.EventType;
         ev.StartTime = model.EventDate.Date + model.StartTime;

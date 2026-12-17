@@ -398,6 +398,38 @@ public class ScheduleAndEventsTests : IDisposable
     }
 
     [Fact]
+    public async Task TodayScreen_ShowsCustomLocation_ForOffsiteTeamEvent()
+    {
+        var team = new Team { Name = "HIK U14 T1", AgeGroup = "U14" };
+        var offsite = new Pitch { Name = "Offsite / Non-football", Address = "See event location", SurfaceType = "Offsite", IsOutdoor = false };
+        _context.Teams.Add(team);
+        _context.Pitches.Add(offsite);
+        await _context.SaveChangesAsync();
+
+        _context.Events.Add(new ClubEvent
+        {
+            TeamId = team.Id,
+            PitchId = offsite.Id,
+            Title = "Team Bowling Night",
+            EventType = "Team event",
+            StartTime = DateTime.Today.AddDays(1).AddHours(17),
+            EndTime = DateTime.Today.AddDays(1).AddHours(19),
+            Status = "Confirmed",
+            CustomLocation = "Lyngby Bowling, Klampenborgvej 215"
+        });
+        await _context.SaveChangesAsync();
+
+        var controller = BuildHomeController("parent-1");
+        var result = await controller.Index(null, null, null, CancellationToken.None);
+        var view = Assert.IsType<ViewResult>(result);
+        var model = Assert.IsType<TodayScreenViewModel>(view.Model);
+
+        var card = Assert.Single(model.Events, e => e.Title == "Team Bowling Night");
+        Assert.Equal("Lyngby Bowling, Klampenborgvej 215", card.PitchName);
+        Assert.Null(card.Weather);
+    }
+
+    [Fact]
     public async Task UsersController_RemoveRole_PreventsRemovingLastAdmin()
     {
         var (userManager, roleManager) = BuildIdentityManagers();
