@@ -17,7 +17,7 @@ On first launch, `DbInitializer.SeedAsync` automatically runs Entity Framework C
 ## Hosting & Live Preview
 
 - **Free temporary class/demo link:** `cloudflared tunnel --url http://localhost:5123`
-- **Always-on Fly.io hosting:** Ready via [Dockerfile](Dockerfile) and [fly.toml](fly.toml) (Stockholm `arn` region with a persistent 1 GB `/data` volume for SQLite).
+- **Live production app (Fly.io):** https://hik-today.fly.dev (Frankfurt `fra` region with a persistent 1 GB `/data` volume for SQLite, configured via [Dockerfile](Dockerfile) and [fly.toml](fly.toml)).
 
 ## Core Features
 
