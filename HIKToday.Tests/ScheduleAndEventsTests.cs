@@ -468,6 +468,26 @@ public class ScheduleAndEventsTests : IDisposable
         Assert.Contains("Parent", capturedBody);
     }
 
+    [Fact]
+    public async Task Rsvp_UsesPlayerNameAndJerseyNumberFromUserClaims()
+    {
+        var ev = await _context.Events.FirstAsync();
+        if (!await _context.Users.AnyAsync(u => u.Id == "parent-claim-test"))
+        {
+            _context.Users.Add(new IdentityUser { Id = "parent-claim-test", UserName = "mom@hik.dk", Email = "mom@hik.dk" });
+        }
+        _context.UserClaims.AddRange(
+            new IdentityUserClaim<string> { UserId = "parent-claim-test", ClaimType = PlayerProfileHelper.PlayerNameClaim, ClaimValue = "Emil" },
+            new IdentityUserClaim<string> { UserId = "parent-claim-test", ClaimType = PlayerProfileHelper.JerseyNumberClaim, ClaimValue = "10" });
+        await _context.SaveChangesAsync();
+
+        var controller = BuildHomeController("parent-claim-test");
+        await controller.Rsvp(ev.Id, "Going", CancellationToken.None);
+
+        var saved = await _context.Attendances.FirstAsync(a => a.ClubEventId == ev.Id && a.UserId == "parent-claim-test");
+        Assert.Equal("Emil #10", saved.PlayerName);
+    }
+
     private sealed class StubHttpHandler(Func<HttpRequestMessage, Task<HttpResponseMessage>> onSend) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
