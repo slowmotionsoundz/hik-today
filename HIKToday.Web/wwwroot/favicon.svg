@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="18" fill="#0f2a4a"/>
+  <text x="30" y="38" text-anchor="middle" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-weight="900" font-size="19" letter-spacing="0.03em">HIK</text>
+  <circle cx="51" cy="15" r="5" fill="#0d8f68"/>
+</svg>

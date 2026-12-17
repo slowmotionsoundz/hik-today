@@ -11,6 +11,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - HIK Today</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -20,7 +21,11 @@
     <header>
         <nav class="navbar navbar-dark hik-navbar">
             <div class="container hik-shell d-flex align-items-center justify-content-between">
-                <a class="navbar-brand fw-bold m-0" asp-area="" asp-controller="Home" asp-action="Index">HIK Today</a>
+                <a class="navbar-brand hik-brand-mark m-0" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="hik-brand-strong">HIK</span>
+                    <span class="hik-brand-light">Today</span>
+                    <span class="hik-brand-dot" aria-hidden="true"></span>
+                </a>
                 <div class="hik-top-links d-none d-sm-flex align-items-center gap-1">
                     <a class="hik-top-link @(currentController == "Home" && currentAction == "Index" ? "active" : "")"
                        asp-area="" asp-controller="Home" asp-action="Index">@AppText.T("Today")</a>
