@@ -48,6 +48,51 @@ body.hik-body {
 
 .hik-navbar {
   background-color: var(--hik-navy);
+  min-height: 56px;
+}
+
+.hik-navbar .navbar-brand {
+  white-space: nowrap;
+}
+
+.hik-top-link {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: var(--hik-radius-pill);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.hik-top-link:hover,
+.hik-top-link.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.hik-top-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 6px 14px;
+  margin-left: 4px;
+  border-radius: var(--hik-radius-pill);
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.hik-top-pill:hover,
+.hik-top-pill.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.26);
 }
 
 .hik-navbar .nav-link {
