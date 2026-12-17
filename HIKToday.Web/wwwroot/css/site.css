@@ -55,6 +55,36 @@ body.hik-body {
   white-space: nowrap;
 }
 
+.hik-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.hik-brand-strong {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.hik-brand-light {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.hik-brand-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--hik-green);
+  display: inline-block;
+  margin-left: 1px;
+  margin-bottom: 1px;
+}
+
 .hik-top-link {
   color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
@@ -516,17 +546,28 @@ body.hik-body {
 }
 
 .hik-auth-logo {
-  width: 64px;
-  height: 64px;
-  margin: 8px auto 14px;
-  border-radius: var(--hik-radius-card);
-  background-color: var(--hik-navy);
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 1.3rem;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
+  height: 46px;
+  padding: 0 20px;
+  margin: 8px auto 16px;
+  border-radius: var(--hik-radius-pill);
+  background-color: var(--hik-navy);
+  color: #ffffff;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  box-shadow: 0 6px 16px rgba(15, 42, 74, 0.16);
+}
+
+.hik-auth {
+  text-align: left;
+}
+
+.hik-auth .hik-auth-logo {
+  display: flex;
+  width: fit-content;
 }
 
 .hik-field {
