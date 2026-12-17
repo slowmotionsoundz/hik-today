@@ -1,4 +1,4 @@
-# HIK Today Final Presentation (15 to 20 Minutes)
+# HIK Today Final Presentation (15 to 20 Minutes, Microsoft Teams)
 
 ## 1. Project Goals and Problem Statement (2 minutes)
 - **Club context**: Hellerup Idræts Klub (HIK) U14 T1 and T2 youth football squads.
@@ -7,29 +7,34 @@
 
 ---
 
-## 2. Live Mobile Demo Walkthrough (6 minutes)
-Run locally (`dotnet run --project HIKToday.Web --urls "http://0.0.0.0:5050"`) or in GitHub Codespaces on your phone:
+## 2. Highlight Reel & Club Context (1 to 2 minutes)
+- Short highlight clip(s) from HIK U14 matches/training right inside the presentation deck (`docs/presentation/index.html`).
 
-1. **Automatic Database Seeding on Startup**: Show that `DbInitializer.SeedAsync` migrates SQLite and populates `HIK U14 T1`, `HIK U14 T2`, 3 Hellerup/Gentofte pitches, upcoming sessions, and 36 sample attendance records automatically.
-2. **Parent Today View (`/`)**:
-   - Point out the header summary pill (`Upcoming` and `Changed` counts) and clean filter bar (search, team filter, `All` / `Changed` / `Confirmed`).
-   - Show the date/time line above each bold title (`Today, 30 Nov · 17:00 - 18:30`, `Sat 5 Dec · 10:00 - 11:30`).
-   - Show the live Open-Meteo Hellerup weather pill (`temperature`, `wind`, `rain/dry`).
-   - Tap **Going** / **Can't make it** without logging in (guest cookie saved in `VisitorId`). Point out how buttons start neutral gray and turn green or red only when chosen.
-3. **Teams & "My Team" Cookie (`/Teams`)**:
+---
+
+## 3. Live Mobile Demo Walkthrough (6 minutes)
+Run locally (`dotnet run --project HIKToday.Web --urls "http://0.0.0.0:5123"`) and share screen in Teams:
+
+1. **Next Up & Parent Today View (`/`)**:
+   - Point out the **Next up** hero card with live countdown (`in 23 min`, `Tomorrow`, `in 2 days`), pitch, weather, and going count.
+   - Show the single-row filter chips (`All`, `Changed` with amber badge, `Confirmed`, team picker, and collapsible search).
+   - Point out day group headings (`Today`, `Tomorrow`, dates) and event cards (left time column, colored status stripe, line icons, live Open-Meteo Hellerup weather pill).
+   - Slide **Going / Can't make it** without logging in: instant background save with smooth animation and bottom toast (guest cookie saved in `VisitorId`).
+2. **Teams & "My Team" Cookie (`/Teams`)**:
    - Mark `HIK U14 T1` as **My team** (green border glow and badge) so the home schedule opens filtered to your child's squad.
-4. **Session Details & Roster (`/Events/Details/1`)**:
-   - Tap a session title to view full pitch surface info, coach notes, and the `Going` / `Can't make it` player roster.
-5. **Coach & Admin Workflows**:
-   - Log in with a `Coach` or `Admin` account.
-   - Update a pitch status to `Changed` with a coach note, import/preview `.ics` or pasted text via **Sync XPS** (`/Events/Import`), and manage user roles on **Users and Roles** (`/Users`, creating, assigning, and removing roles with confirmation prompts and last-Admin protection).
-6. **JSON API Endpoint (`/api/schedule/today`)**:
+3. **Me Page & English / Dansk Switch (`/Home/Me`)**:
+   - Show the frosted-glass bottom tab bar on phone width (`Today`, `Teams`, `Add` for coaches, `Me`) and the **Me** link in the desktop top bar.
+   - Switch **English → Dansk** live and watch the UI update.
+4. **Coach & Admin Workflows**:
+   - Log in with a `Coach` or `Admin` account (or assign `Coach` via `/Users`).
+   - Show **Coach tools** on **Me**, update a pitch status to `Changed` with a coach note, and open **Sync XPS** (`/Events/Import`) to show **Load Demo Week** and `.ics` / pasted text import.
+5. **JSON API Endpoint (`/api/schedule/today`)**:
    - Open `/api/schedule/today` to show the typed JSON payload combining schedule data and Hellerup weather.
 
 ---
 
-## 3. Technical Architecture & Database Design (4 minutes)
-- **Stack**: C#, ASP.NET Core MVC, Entity Framework Core (SQLite), ASP.NET Core Identity, Bootstrap 5, Open-Meteo Forecast API.
+## 4. Technical Architecture & Database Design (4 minutes)
+- **Stack**: C#, ASP.NET Core MVC (.NET 10), Entity Framework Core (SQLite), ASP.NET Core Identity, Bootstrap 5, Open-Meteo Forecast API.
 - **Database Schema (`database-erd.md`)**:
   - `Teams` (1-to-many `ClubEvents`)
   - `Pitches` (1-to-many `ClubEvents`)
@@ -37,7 +42,8 @@ Run locally (`dotnet run --project HIKToday.Web --urls "http://0.0.0.0:5050"`) o
   - `AspNetUsers` (1-to-many `Attendances`, optional FK with `OnDelete(DeleteBehavior.SetNull)`)
 - **Service Layer**:
   - `HellerupWeatherService` (`HttpClient` + 30-minute `IMemoryCache` at `55.7311, 12.5676`).
-  - `XpsScheduleSyncService` (parses `.ics` feeds and pasted lines while preserving manual coach pitch changes).
+  - `XpsScheduleSyncService` + `XpsDailyAutoSyncHostedService` (daily background sync + `.ics` / pasted line parsing while preserving manual coach pitch changes).
+  - `AppText` + ASP.NET `RequestLocalization` (`en` / `da` cookie).
   - `ScheduleDateFormatter` (shared relative + calendar date formatting across views).
 - **Security & Privacy**:
   - Role-based authorization (`[Authorize(Roles = "Coach,Admin")]` on Events, Pitches, Teams writes; `[Authorize]` + Admin check on `UsersController`).
@@ -45,23 +51,10 @@ Run locally (`dotnet run --project HIKToday.Web --urls "http://0.0.0.0:5050"`) o
 
 ---
 
-## 4. Key Challenges & Solutions (3 minutes)
-1. **Guest RSVPs vs. Database Foreign Key Constraints**:
-   - *Challenge*: Storing anonymous guest cookies (`guest-...`) and seeded sample IDs (`seed-...`) in `Attendance.UserId` prevented adding a strict SQL foreign key to `AspNetUsers`.
-   - *Solution*: Split identifiers into nullable `UserId` (real FK to `AspNetUsers`) and `VisitorId` (guests and starter rosters), with a data-safe migration moving existing non-user rows automatically.
-2. **Preventing Accidental Role Lockout**:
-   - *Challenge*: Admins needed a quick way to revoke roles (`RemoveRole`), without risking accidental clicks or deleting the final Admin.
-   - *Solution*: Added inline confirmation prompts matching Delete confirmations across the app plus a server-side check blocking removal of the last Admin.
-3. **Preserving Coach Pitch Overrides During XPS Sync**:
-   - *Challenge*: Re-importing XPS schedules could overwrite urgent coach pitch changes.
-   - *Solution*: `XpsScheduleSyncService` detects existing sessions and skips overwriting coach-modified `Changed` entries, flagging them clearly in the preview.
-
----
-
 ## 5. Testing, Git Workflow & Future Improvements (2 to 3 minutes)
-- **Automated Verification**: `31 of 31` unit and integration tests passing in `HIKToday.Tests` (`ScheduleAndEventsTests`, `TeamsAndRosterTests`, `XpsImportTests`, `HellerupWeatherServiceTests`).
-- **Git Discipline**: Production (`main`), integration (`dev`), small feature branches, PR reviews, and GitHub Actions CI.
+- **Automated Verification**: `33 of 33` unit and integration tests passing in `HIKToday.Tests`.
+- **Git Discipline**: Production (`main`), integration (`dev`), small single-purpose branches (#23 through #44), mockup-first visual reviews, and GitHub Actions CI.
 - **Future Improvements**:
+  - Live XPS `.ics` calendar URL in `appsettings.json`.
+  - Team squad size setting so Going counts reflect total roster minus absences.
   - Push notifications or SMS alerts when a pitch changes status.
-  - Automated scheduled background XPS polling instead of manual upload/paste.
-  - Direct club login integration (e.g., KampKlar / DBU).
