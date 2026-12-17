@@ -488,3 +488,5 @@ $RECYCLE.BIN/
 
 # Graphify extraction cache
 graphify-out/cache/
+docs/presentation/highlights/*.mp4
+docs/presentation/highlights/*.mp3

@@ -9,7 +9,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Program.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_program_cs",
-      "community": 29,
+      "community": 31,
       "norm_label": "program.cs"
     },
     {
@@ -18,7 +18,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/obj/Debug/net10.0/HIKToday.Web.GlobalUsings.g.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_obj_debug_net10_0_hiktoday_web_globalusings_g_cs",
-      "community": 30,
+      "community": 32,
       "norm_label": "hiktoday.web.globalusings.g.cs"
     },
     {
@@ -27,7 +27,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/obj/Debug/net10.0/HIKToday.Web.RazorAssemblyInfo.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_obj_debug_net10_0_hiktoday_web_razorassemblyinfo_cs",
-      "community": 31,
+      "community": 33,
       "norm_label": "hiktoday.web.razorassemblyinfo.cs"
     },
     {
@@ -36,7 +36,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/obj/Debug/net10.0/HIKToday.Web.MvcApplicationPartsAssemblyInfo.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_obj_debug_net10_0_hiktoday_web_mvcapplicationpartsassemblyinfo_cs",
-      "community": 32,
+      "community": 34,
       "norm_label": "hiktoday.web.mvcapplicationpartsassemblyinfo.cs"
     },
     {
@@ -45,7 +45,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/obj/Debug/net10.0/HIKToday.Web.AssemblyInfo.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_obj_debug_net10_0_hiktoday_web_assemblyinfo_cs",
-      "community": 33,
+      "community": 35,
       "norm_label": "hiktoday.web.assemblyinfo.cs"
     },
     {
@@ -54,8 +54,107 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/wwwroot/js/site.js",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_wwwroot_js_site_js",
-      "community": 34,
+      "community": 36,
       "norm_label": "site.js"
+    },
+    {
+      "label": "Login.cshtml.cs",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Login.cshtml.cs",
+      "source_location": "L1",
+      "id": "users_eqeu_desktop_hiktoday_hiktoday_web_areas_identity_pages_account_login_cshtml_cs",
+      "community": 8,
+      "norm_label": "login.cshtml.cs"
+    },
+    {
+      "label": "LoginModel",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Login.cshtml.cs",
+      "source_location": "L10",
+      "id": "login_cshtml_loginmodel",
+      "community": 8,
+      "norm_label": "loginmodel"
+    },
+    {
+      "label": "PageModel",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "id": "pagemodel",
+      "community": 8,
+      "norm_label": "pagemodel"
+    },
+    {
+      "label": "InputModel",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Login.cshtml.cs",
+      "source_location": "L28",
+      "id": "login_cshtml_inputmodel",
+      "community": 8,
+      "norm_label": "inputmodel"
+    },
+    {
+      "label": ".OnGetAsync()",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Login.cshtml.cs",
+      "source_location": "L42",
+      "id": "login_cshtml_loginmodel_ongetasync",
+      "community": 8,
+      "norm_label": ".ongetasync()"
+    },
+    {
+      "label": ".OnPostAsync()",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Login.cshtml.cs",
+      "source_location": "L54",
+      "id": "login_cshtml_loginmodel_onpostasync",
+      "community": 8,
+      "norm_label": ".onpostasync()"
+    },
+    {
+      "label": "Register.cshtml.cs",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Register.cshtml.cs",
+      "source_location": "L1",
+      "id": "users_eqeu_desktop_hiktoday_hiktoday_web_areas_identity_pages_account_register_cshtml_cs",
+      "community": 8,
+      "norm_label": "register.cshtml.cs"
+    },
+    {
+      "label": "RegisterModel",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Register.cshtml.cs",
+      "source_location": "L9",
+      "id": "register_cshtml_registermodel",
+      "community": 8,
+      "norm_label": "registermodel"
+    },
+    {
+      "label": "InputModel",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Register.cshtml.cs",
+      "source_location": "L26",
+      "id": "register_cshtml_inputmodel",
+      "community": 8,
+      "norm_label": "inputmodel"
+    },
+    {
+      "label": ".OnGet()",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Register.cshtml.cs",
+      "source_location": "L45",
+      "id": "register_cshtml_registermodel_onget",
+      "community": 8,
+      "norm_label": ".onget()"
+    },
+    {
+      "label": ".OnPostAsync()",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Register.cshtml.cs",
+      "source_location": "L50",
+      "id": "register_cshtml_registermodel_onpostasync",
+      "community": 8,
+      "norm_label": ".onpostasync()"
     },
     {
       "label": "Attendance.cs",
@@ -63,7 +162,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/Attendance.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_models_attendance_cs",
-      "community": 22,
+      "community": 24,
       "norm_label": "attendance.cs"
     },
     {
@@ -72,7 +171,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/Attendance.cs",
       "source_location": "L9",
       "id": "attendance_attendance",
-      "community": 22,
+      "community": 24,
       "norm_label": "attendance"
     },
     {
@@ -81,7 +180,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/Team.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_models_team_cs",
-      "community": 23,
+      "community": 25,
       "norm_label": "team.cs"
     },
     {
@@ -90,7 +189,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/Team.cs",
       "source_location": "L8",
       "id": "team_team",
-      "community": 23,
+      "community": 25,
       "norm_label": "team"
     },
     {
@@ -99,7 +198,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ErrorViewModel.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_models_errorviewmodel_cs",
-      "community": 24,
+      "community": 26,
       "norm_label": "errorviewmodel.cs"
     },
     {
@@ -108,7 +207,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ErrorViewModel.cs",
       "source_location": "L3",
       "id": "errorviewmodel_errorviewmodel",
-      "community": 24,
+      "community": 26,
       "norm_label": "errorviewmodel"
     },
     {
@@ -117,7 +216,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ClubEvent.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_models_clubevent_cs",
-      "community": 25,
+      "community": 27,
       "norm_label": "clubevent.cs"
     },
     {
@@ -126,7 +225,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ClubEvent.cs",
       "source_location": "L8",
       "id": "clubevent_clubevent",
-      "community": 25,
+      "community": 27,
       "norm_label": "clubevent"
     },
     {
@@ -135,7 +234,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/Pitch.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_models_pitch_cs",
-      "community": 26,
+      "community": 28,
       "norm_label": "pitch.cs"
     },
     {
@@ -144,7 +243,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/Pitch.cs",
       "source_location": "L8",
       "id": "pitch_pitch",
-      "community": 26,
+      "community": 28,
       "norm_label": "pitch"
     },
     {
@@ -153,7 +252,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/TodayScreenViewModel.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_models_viewmodels_todayscreenviewmodel_cs",
-      "community": 16,
+      "community": 18,
       "norm_label": "todayscreenviewmodel.cs"
     },
     {
@@ -162,7 +261,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/TodayScreenViewModel.cs",
       "source_location": "L8",
       "id": "todayscreenviewmodel_todayscreenviewmodel",
-      "community": 16,
+      "community": 18,
       "norm_label": "todayscreenviewmodel"
     },
     {
@@ -171,7 +270,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/TodayScreenViewModel.cs",
       "source_location": "L30",
       "id": "todayscreenviewmodel_eventcardviewmodel",
-      "community": 16,
+      "community": 18,
       "norm_label": "eventcardviewmodel"
     },
     {
@@ -180,7 +279,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/EventDetailsViewModel.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_models_viewmodels_eventdetailsviewmodel_cs",
-      "community": 17,
+      "community": 19,
       "norm_label": "eventdetailsviewmodel.cs"
     },
     {
@@ -189,7 +288,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/EventDetailsViewModel.cs",
       "source_location": "L6",
       "id": "eventdetailsviewmodel_eventdetailsviewmodel",
-      "community": 17,
+      "community": 19,
       "norm_label": "eventdetailsviewmodel"
     },
     {
@@ -198,7 +297,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/EventDetailsViewModel.cs",
       "source_location": "L28",
       "id": "eventdetailsviewmodel_rosterrowviewmodel",
-      "community": 17,
+      "community": 19,
       "norm_label": "rosterrowviewmodel"
     },
     {
@@ -207,7 +306,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/WeatherPillViewModel.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_models_viewmodels_weatherpillviewmodel_cs",
-      "community": 27,
+      "community": 29,
       "norm_label": "weatherpillviewmodel.cs"
     },
     {
@@ -216,7 +315,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/WeatherPillViewModel.cs",
       "source_location": "L6",
       "id": "weatherpillviewmodel_weatherpillviewmodel",
-      "community": 27,
+      "community": 29,
       "norm_label": "weatherpillviewmodel"
     },
     {
@@ -225,7 +324,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/ImportScheduleViewModel.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_models_viewmodels_importscheduleviewmodel_cs",
-      "community": 18,
+      "community": 20,
       "norm_label": "importscheduleviewmodel.cs"
     },
     {
@@ -234,7 +333,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/ImportScheduleViewModel.cs",
       "source_location": "L10",
       "id": "importscheduleviewmodel_importscheduleviewmodel",
-      "community": 18,
+      "community": 20,
       "norm_label": "importscheduleviewmodel"
     },
     {
@@ -243,7 +342,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/ImportScheduleViewModel.cs",
       "source_location": "L36",
       "id": "importscheduleviewmodel_importpreviewrow",
-      "community": 18,
+      "community": 20,
       "norm_label": "importpreviewrow"
     },
     {
@@ -252,7 +351,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/UpdateEventViewModel.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_models_viewmodels_updateeventviewmodel_cs",
-      "community": 28,
+      "community": 30,
       "norm_label": "updateeventviewmodel.cs"
     },
     {
@@ -261,7 +360,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/UpdateEventViewModel.cs",
       "source_location": "L9",
       "id": "updateeventviewmodel_updateeventviewmodel",
-      "community": 28,
+      "community": 30,
       "norm_label": "updateeventviewmodel"
     },
     {
@@ -270,7 +369,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/TeamsIndexViewModel.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_models_viewmodels_teamsindexviewmodel_cs",
-      "community": 19,
+      "community": 21,
       "norm_label": "teamsindexviewmodel.cs"
     },
     {
@@ -279,7 +378,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/TeamsIndexViewModel.cs",
       "source_location": "L6",
       "id": "teamsindexviewmodel_teamsindexviewmodel",
-      "community": 19,
+      "community": 21,
       "norm_label": "teamsindexviewmodel"
     },
     {
@@ -288,7 +387,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/ViewModels/TeamsIndexViewModel.cs",
       "source_location": "L15",
       "id": "teamsindexviewmodel_teamcardviewmodel",
-      "community": 19,
+      "community": 21,
       "norm_label": "teamcardviewmodel"
     },
     {
@@ -297,7 +396,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/Dtos/ScheduleEventDto.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_models_dtos_scheduleeventdto_cs",
-      "community": 20,
+      "community": 22,
       "norm_label": "scheduleeventdto.cs"
     },
     {
@@ -306,7 +405,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/Dtos/ScheduleEventDto.cs",
       "source_location": "L6",
       "id": "scheduleeventdto_scheduleeventdto",
-      "community": 20,
+      "community": 22,
       "norm_label": "scheduleeventdto"
     },
     {
@@ -315,7 +414,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Models/Dtos/ScheduleEventDto.cs",
       "source_location": "L25",
       "id": "scheduleeventdto_weathersummarydto",
-      "community": 20,
+      "community": 22,
       "norm_label": "weathersummarydto"
     },
     {
@@ -324,7 +423,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/ScheduleApiController.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_controllers_scheduleapicontroller_cs",
-      "community": 5,
+      "community": 6,
       "norm_label": "scheduleapicontroller.cs"
     },
     {
@@ -333,7 +432,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/ScheduleApiController.cs",
       "source_location": "L12",
       "id": "scheduleapicontroller_scheduleapicontroller",
-      "community": 5,
+      "community": 6,
       "norm_label": "scheduleapicontroller"
     },
     {
@@ -342,7 +441,7 @@
       "source_file": "",
       "source_location": "",
       "id": "controllerbase",
-      "community": 5,
+      "community": 6,
       "norm_label": "controllerbase"
     },
     {
@@ -351,7 +450,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/ScheduleApiController.cs",
       "source_location": "L25",
       "id": "scheduleapicontroller_scheduleapicontroller_gettoday",
-      "community": 5,
+      "community": 6,
       "norm_label": ".gettoday()"
     },
     {
@@ -457,16 +556,16 @@
       "label": ".Rsvp()",
       "file_type": "code",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/HomeController.cs",
-      "source_location": "L148",
+      "source_location": "L150",
       "id": "homecontroller_homecontroller_rsvp",
-      "community": 7,
+      "community": 0,
       "norm_label": ".rsvp()"
     },
     {
       "label": ".Privacy()",
       "file_type": "code",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/HomeController.cs",
-      "source_location": "L200",
+      "source_location": "L202",
       "id": "homecontroller_homecontroller_privacy",
       "community": 7,
       "norm_label": ".privacy()"
@@ -475,7 +574,7 @@
       "label": ".Error()",
       "file_type": "code",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/HomeController.cs",
-      "source_location": "L205",
+      "source_location": "L207",
       "id": "homecontroller_homecontroller_error",
       "community": 7,
       "norm_label": ".error()"
@@ -484,7 +583,7 @@
       "label": ".GetCurrentResponder()",
       "file_type": "code",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/HomeController.cs",
-      "source_location": "L211",
+      "source_location": "L213",
       "id": "homecontroller_homecontroller_getcurrentresponder",
       "community": 7,
       "norm_label": ".getcurrentresponder()"
@@ -493,7 +592,7 @@
       "label": ".NormalizeStatusFilter()",
       "file_type": "code",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/HomeController.cs",
-      "source_location": "L241",
+      "source_location": "L243",
       "id": "homecontroller_homecontroller_normalizestatusfilter",
       "community": 7,
       "norm_label": ".normalizestatusfilter()"
@@ -502,7 +601,7 @@
       "label": ".FormatStatusBadge()",
       "file_type": "code",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/HomeController.cs",
-      "source_location": "L248",
+      "source_location": "L250",
       "id": "homecontroller_homecontroller_formatstatusbadge",
       "community": 7,
       "norm_label": ".formatstatusbadge()"
@@ -513,7 +612,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_controllers_eventscontroller_cs",
-      "community": 6,
+      "community": 5,
       "norm_label": "eventscontroller.cs"
     },
     {
@@ -522,7 +621,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
       "source_location": "L15",
       "id": "eventscontroller_eventscontroller",
-      "community": 6,
+      "community": 5,
       "norm_label": "eventscontroller"
     },
     {
@@ -531,7 +630,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
       "source_location": "L32",
       "id": "eventscontroller_eventscontroller_details",
-      "community": 6,
+      "community": 5,
       "norm_label": ".details()"
     },
     {
@@ -540,7 +639,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
       "source_location": "L92",
       "id": "eventscontroller_eventscontroller_removeattendance",
-      "community": 6,
+      "community": 5,
       "norm_label": ".removeattendance()"
     },
     {
@@ -549,7 +648,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
       "source_location": "L108",
       "id": "eventscontroller_eventscontroller_create",
-      "community": 6,
+      "community": 5,
       "norm_label": ".create()"
     },
     {
@@ -558,7 +657,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
       "source_location": "L158",
       "id": "eventscontroller_eventscontroller_edit",
-      "community": 6,
+      "community": 5,
       "norm_label": ".edit()"
     },
     {
@@ -567,7 +666,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
       "source_location": "L232",
       "id": "eventscontroller_eventscontroller_delete",
-      "community": 6,
+      "community": 5,
       "norm_label": ".delete()"
     },
     {
@@ -576,34 +675,43 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
       "source_location": "L248",
       "id": "eventscontroller_eventscontroller_import",
-      "community": 0,
+      "community": 1,
       "norm_label": ".import()"
+    },
+    {
+      "label": ".LoadDemoWeek()",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
+      "source_location": "L309",
+      "id": "eventscontroller_eventscontroller_loaddemoweek",
+      "community": 5,
+      "norm_label": ".loaddemoweek()"
     },
     {
       "label": ".GetTeamSelectListAsync()",
       "file_type": "code",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
-      "source_location": "L309",
+      "source_location": "L334",
       "id": "eventscontroller_eventscontroller_getteamselectlistasync",
-      "community": 0,
+      "community": 1,
       "norm_label": ".getteamselectlistasync()"
     },
     {
       "label": ".PopulateDropdownsAsync()",
       "file_type": "code",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
-      "source_location": "L315",
+      "source_location": "L340",
       "id": "eventscontroller_eventscontroller_populatedropdownsasync",
-      "community": 6,
+      "community": 5,
       "norm_label": ".populatedropdownsasync()"
     },
     {
       "label": ".BuildHeaderLabel()",
       "file_type": "code",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
-      "source_location": "L328",
+      "source_location": "L353",
       "id": "eventscontroller_eventscontroller_buildheaderlabel",
-      "community": 6,
+      "community": 5,
       "norm_label": ".buildheaderlabel()"
     },
     {
@@ -666,7 +774,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/UsersController.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_controllers_userscontroller_cs",
-      "community": 1,
+      "community": 0,
       "norm_label": "userscontroller.cs"
     },
     {
@@ -675,7 +783,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/UsersController.cs",
       "source_location": "L12",
       "id": "userscontroller_userscontroller",
-      "community": 1,
+      "community": 0,
       "norm_label": "userscontroller"
     },
     {
@@ -684,7 +792,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/UsersController.cs",
       "source_location": "L29",
       "id": "userscontroller_userscontroller_index",
-      "community": 1,
+      "community": 0,
       "norm_label": ".index()"
     },
     {
@@ -693,7 +801,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/UsersController.cs",
       "source_location": "L45",
       "id": "userscontroller_userscontroller_addnewrole",
-      "community": 1,
+      "community": 0,
       "norm_label": ".addnewrole()"
     },
     {
@@ -702,7 +810,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/UsersController.cs",
       "source_location": "L82",
       "id": "userscontroller_userscontroller_assignrole",
-      "community": 1,
+      "community": 0,
       "norm_label": ".assignrole()"
     },
     {
@@ -711,7 +819,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/UsersController.cs",
       "source_location": "L121",
       "id": "userscontroller_userscontroller_removerole",
-      "community": 1,
+      "community": 0,
       "norm_label": ".removerole()"
     },
     {
@@ -720,7 +828,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/UsersController.cs",
       "source_location": "L158",
       "id": "userscontroller_userscontroller_canmanagerolesasync",
-      "community": 1,
+      "community": 0,
       "norm_label": ".canmanagerolesasync()"
     },
     {
@@ -729,7 +837,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/DbInitializer.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_data_dbinitializer_cs",
-      "community": 10,
+      "community": 12,
       "norm_label": "dbinitializer.cs"
     },
     {
@@ -738,7 +846,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/DbInitializer.cs",
       "source_location": "L10",
       "id": "dbinitializer_dbinitializer",
-      "community": 10,
+      "community": 12,
       "norm_label": "dbinitializer"
     },
     {
@@ -747,7 +855,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/DbInitializer.cs",
       "source_location": "L12",
       "id": "dbinitializer_dbinitializer_seedasync",
-      "community": 10,
+      "community": 12,
       "norm_label": ".seedasync()"
     },
     {
@@ -756,7 +864,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/DbInitializer.cs",
       "source_location": "L31",
       "id": "dbinitializer_dbinitializer_ensurerolesasync",
-      "community": 10,
+      "community": 12,
       "norm_label": ".ensurerolesasync()"
     },
     {
@@ -765,7 +873,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/DbInitializer.cs",
       "source_location": "L43",
       "id": "dbinitializer_dbinitializer_ensurescheduledataasync",
-      "community": 10,
+      "community": 12,
       "norm_label": ".ensurescheduledataasync()"
     },
     {
@@ -774,7 +882,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/ApplicationDbContext.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_data_applicationdbcontext_cs",
-      "community": 12,
+      "community": 14,
       "norm_label": "applicationdbcontext.cs"
     },
     {
@@ -783,7 +891,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/ApplicationDbContext.cs",
       "source_location": "L7",
       "id": "applicationdbcontext_applicationdbcontext",
-      "community": 12,
+      "community": 14,
       "norm_label": "applicationdbcontext"
     },
     {
@@ -792,7 +900,7 @@
       "source_file": "",
       "source_location": "",
       "id": "identitydbcontext",
-      "community": 12,
+      "community": 14,
       "norm_label": "identitydbcontext"
     },
     {
@@ -801,7 +909,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/ApplicationDbContext.cs",
       "source_location": "L14",
       "id": "applicationdbcontext_applicationdbcontext_onmodelcreating",
-      "community": 12,
+      "community": 14,
       "norm_label": ".onmodelcreating()"
     },
     {
@@ -810,7 +918,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/20261130102507_AddAttendanceUserForeignKey.Designer.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_data_migrations_20261130102507_addattendanceuserforeignkey_designer_cs",
-      "community": 13,
+      "community": 15,
       "norm_label": "20261130102507_addattendanceuserforeignkey.designer.cs"
     },
     {
@@ -819,7 +927,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/20261130102507_AddAttendanceUserForeignKey.Designer.cs",
       "source_location": "L11",
       "id": "20261130102507_addattendanceuserforeignkey_designer_hiktoday_web_data_migrations",
-      "community": 13,
+      "community": 15,
       "norm_label": "hiktoday.web.data.migrations"
     },
     {
@@ -828,7 +936,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/20261130102507_AddAttendanceUserForeignKey.Designer.cs",
       "source_location": "L13",
       "id": "20261130102507_addattendanceuserforeignkey_designer_addattendanceuserforeignkey",
-      "community": 13,
+      "community": 15,
       "norm_label": "addattendanceuserforeignkey"
     },
     {
@@ -837,7 +945,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/20261130102507_AddAttendanceUserForeignKey.Designer.cs",
       "source_location": "L18",
       "id": "20261130102507_addattendanceuserforeignkey_designer_addattendanceuserforeignkey_buildtargetmodel",
-      "community": 13,
+      "community": 15,
       "norm_label": ".buildtargetmodel()"
     },
     {
@@ -846,7 +954,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/00000000000000_CreateIdentitySchema.Designer.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_data_migrations_00000000000000_createidentityschema_designer_cs",
-      "community": 14,
+      "community": 16,
       "norm_label": "00000000000000_createidentityschema.designer.cs"
     },
     {
@@ -855,7 +963,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/00000000000000_CreateIdentitySchema.Designer.cs",
       "source_location": "L9",
       "id": "00000000000000_createidentityschema_designer_hiktoday_web_data_migrations",
-      "community": 14,
+      "community": 16,
       "norm_label": "hiktoday.web.data.migrations"
     },
     {
@@ -864,7 +972,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/00000000000000_CreateIdentitySchema.Designer.cs",
       "source_location": "L11",
       "id": "00000000000000_createidentityschema_designer_createidentityschema",
-      "community": 14,
+      "community": 16,
       "norm_label": "createidentityschema"
     },
     {
@@ -873,7 +981,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/00000000000000_CreateIdentitySchema.Designer.cs",
       "source_location": "L15",
       "id": "00000000000000_createidentityschema_designer_createidentityschema_buildtargetmodel",
-      "community": 14,
+      "community": 16,
       "norm_label": ".buildtargetmodel()"
     },
     {
@@ -882,7 +990,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/20261126164000_AddHikScheduleSchema.Designer.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_data_migrations_20261126164000_addhikscheduleschema_designer_cs",
-      "community": 15,
+      "community": 17,
       "norm_label": "20261126164000_addhikscheduleschema.designer.cs"
     },
     {
@@ -891,7 +999,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/20261126164000_AddHikScheduleSchema.Designer.cs",
       "source_location": "L11",
       "id": "20261126164000_addhikscheduleschema_designer_hiktoday_web_data_migrations",
-      "community": 15,
+      "community": 17,
       "norm_label": "hiktoday.web.data.migrations"
     },
     {
@@ -900,7 +1008,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/20261126164000_AddHikScheduleSchema.Designer.cs",
       "source_location": "L13",
       "id": "20261126164000_addhikscheduleschema_designer_addhikscheduleschema",
-      "community": 15,
+      "community": 17,
       "norm_label": "addhikscheduleschema"
     },
     {
@@ -909,7 +1017,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/20261126164000_AddHikScheduleSchema.Designer.cs",
       "source_location": "L18",
       "id": "20261126164000_addhikscheduleschema_designer_addhikscheduleschema_buildtargetmodel",
-      "community": 15,
+      "community": 17,
       "norm_label": ".buildtargetmodel()"
     },
     {
@@ -918,7 +1026,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/ApplicationDbContextModelSnapshot.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_data_migrations_applicationdbcontextmodelsnapshot_cs",
-      "community": 11,
+      "community": 13,
       "norm_label": "applicationdbcontextmodelsnapshot.cs"
     },
     {
@@ -927,7 +1035,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/ApplicationDbContextModelSnapshot.cs",
       "source_location": "L10",
       "id": "applicationdbcontextmodelsnapshot_hiktoday_web_data_migrations",
-      "community": 11,
+      "community": 13,
       "norm_label": "hiktoday.web.data.migrations"
     },
     {
@@ -936,7 +1044,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/ApplicationDbContextModelSnapshot.cs",
       "source_location": "L12",
       "id": "applicationdbcontextmodelsnapshot_applicationdbcontextmodelsnapshot",
-      "community": 11,
+      "community": 13,
       "norm_label": "applicationdbcontextmodelsnapshot"
     },
     {
@@ -945,7 +1053,7 @@
       "source_file": "",
       "source_location": "",
       "id": "modelsnapshot",
-      "community": 11,
+      "community": 13,
       "norm_label": "modelsnapshot"
     },
     {
@@ -954,7 +1062,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Data/Migrations/ApplicationDbContextModelSnapshot.cs",
       "source_location": "L15",
       "id": "applicationdbcontextmodelsnapshot_applicationdbcontextmodelsnapshot_buildmodel",
-      "community": 11,
+      "community": 13,
       "norm_label": ".buildmodel()"
     },
     {
@@ -1107,7 +1215,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/HellerupWeatherService.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_services_hellerupweatherservice_cs",
-      "community": 8,
+      "community": 9,
       "norm_label": "hellerupweatherservice.cs"
     },
     {
@@ -1116,7 +1224,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/HellerupWeatherService.cs",
       "source_location": "L12",
       "id": "hellerupweatherservice_hellerupweatherservice",
-      "community": 8,
+      "community": 9,
       "norm_label": "hellerupweatherservice"
     },
     {
@@ -1134,7 +1242,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/HellerupWeatherService.cs",
       "source_location": "L32",
       "id": "hellerupweatherservice_hellerupweatherservice_gethellerupforecastasync",
-      "community": 8,
+      "community": 9,
       "norm_label": ".gethellerupforecastasync()"
     },
     {
@@ -1143,7 +1251,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/HellerupWeatherService.cs",
       "source_location": "L46",
       "id": "hellerupweatherservice_hellerupweatherservice_getorfetchforecastmapasync",
-      "community": 8,
+      "community": 9,
       "norm_label": ".getorfetchforecastmapasync()"
     },
     {
@@ -1152,7 +1260,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/HellerupWeatherService.cs",
       "source_location": "L81",
       "id": "hellerupweatherservice_hellerupweatherservice_buildhourlymap",
-      "community": 8,
+      "community": 9,
       "norm_label": ".buildhourlymap()"
     },
     {
@@ -1161,7 +1269,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/HellerupWeatherService.cs",
       "source_location": "L123",
       "id": "hellerupweatherservice_hellerupweatherservice_getwindlabel",
-      "community": 8,
+      "community": 9,
       "norm_label": ".getwindlabel()"
     },
     {
@@ -1170,7 +1278,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/HellerupWeatherService.cs",
       "source_location": "L131",
       "id": "hellerupweatherservice_hellerupweatherservice_getrainlabel",
-      "community": 8,
+      "community": 9,
       "norm_label": ".getrainlabel()"
     },
     {
@@ -1179,7 +1287,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/HellerupWeatherService.cs",
       "source_location": "L138",
       "id": "hellerupweatherservice_openmeteoresponse",
-      "community": 8,
+      "community": 9,
       "norm_label": "openmeteoresponse"
     },
     {
@@ -1188,7 +1296,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/HellerupWeatherService.cs",
       "source_location": "L144",
       "id": "hellerupweatherservice_openmeteohourly",
-      "community": 8,
+      "community": 9,
       "norm_label": "openmeteohourly"
     },
     {
@@ -1197,7 +1305,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/IWeatherService.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_services_iweatherservice_cs",
-      "community": 21,
+      "community": 23,
       "norm_label": "iweatherservice.cs"
     },
     {
@@ -1206,7 +1314,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/IWeatherService.cs",
       "source_location": "L8",
       "id": "iweatherservice_iweatherservice",
-      "community": 21,
+      "community": 23,
       "norm_label": "iweatherservice"
     },
     {
@@ -1215,7 +1323,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/IWeatherService.cs",
       "source_location": "L10",
       "id": "iweatherservice_iweatherservice_gethellerupforecastasync",
-      "community": 21,
+      "community": 23,
       "norm_label": ".gethellerupforecastasync()"
     },
     {
@@ -1224,7 +1332,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/IXpsScheduleSyncService.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_services_ixpsschedulesyncservice_cs",
-      "community": 9,
+      "community": 11,
       "norm_label": "ixpsschedulesyncservice.cs"
     },
     {
@@ -1233,7 +1341,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/IXpsScheduleSyncService.cs",
       "source_location": "L20",
       "id": "ixpsschedulesyncservice_ixpsschedulesyncservice",
-      "community": 9,
+      "community": 11,
       "norm_label": "ixpsschedulesyncservice"
     },
     {
@@ -1242,7 +1350,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/IXpsScheduleSyncService.cs",
       "source_location": "L22",
       "id": "ixpsschedulesyncservice_ixpsschedulesyncservice_parseics",
-      "community": 9,
+      "community": 11,
       "norm_label": ".parseics()"
     },
     {
@@ -1251,7 +1359,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/IXpsScheduleSyncService.cs",
       "source_location": "L23",
       "id": "ixpsschedulesyncservice_ixpsschedulesyncservice_parseplaintext",
-      "community": 9,
+      "community": 11,
       "norm_label": ".parseplaintext()"
     },
     {
@@ -1260,7 +1368,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/IXpsScheduleSyncService.cs",
       "source_location": "L24",
       "id": "ixpsschedulesyncservice_ixpsschedulesyncservice_buildpreviewasync",
-      "community": 9,
+      "community": 11,
       "norm_label": ".buildpreviewasync()"
     },
     {
@@ -1269,7 +1377,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/IXpsScheduleSyncService.cs",
       "source_location": "L25",
       "id": "ixpsschedulesyncservice_ixpsschedulesyncservice_applysyncasync",
-      "community": 9,
+      "community": 11,
       "norm_label": ".applysyncasync()"
     },
     {
@@ -1305,7 +1413,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsScheduleSyncService.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_web_services_xpsschedulesyncservice_cs",
-      "community": 0,
+      "community": 1,
       "norm_label": "xpsschedulesyncservice.cs"
     },
     {
@@ -1314,7 +1422,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsScheduleSyncService.cs",
       "source_location": "L13",
       "id": "xpsschedulesyncservice_xpsschedulesyncservice",
-      "community": 0,
+      "community": 1,
       "norm_label": "xpsschedulesyncservice"
     },
     {
@@ -1323,7 +1431,7 @@
       "source_file": "",
       "source_location": "",
       "id": "ixpsschedulesyncservice",
-      "community": 0,
+      "community": 1,
       "norm_label": "ixpsschedulesyncservice"
     },
     {
@@ -1332,7 +1440,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsScheduleSyncService.cs",
       "source_location": "L22",
       "id": "xpsschedulesyncservice_xpsschedulesyncservice_parseics",
-      "community": 0,
+      "community": 1,
       "norm_label": ".parseics()"
     },
     {
@@ -1341,7 +1449,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsScheduleSyncService.cs",
       "source_location": "L111",
       "id": "xpsschedulesyncservice_xpsschedulesyncservice_parseplaintext",
-      "community": 0,
+      "community": 1,
       "norm_label": ".parseplaintext()"
     },
     {
@@ -1350,7 +1458,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsScheduleSyncService.cs",
       "source_location": "L154",
       "id": "xpsschedulesyncservice_xpsschedulesyncservice_buildpreviewasync",
-      "community": 0,
+      "community": 1,
       "norm_label": ".buildpreviewasync()"
     },
     {
@@ -1359,7 +1467,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsScheduleSyncService.cs",
       "source_location": "L206",
       "id": "xpsschedulesyncservice_xpsschedulesyncservice_applysyncasync",
-      "community": 0,
+      "community": 1,
       "norm_label": ".applysyncasync()"
     },
     {
@@ -1368,7 +1476,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsScheduleSyncService.cs",
       "source_location": "L268",
       "id": "xpsschedulesyncservice_xpsschedulesyncservice_resolveorcreatepitch",
-      "community": 0,
+      "community": 1,
       "norm_label": ".resolveorcreatepitch()"
     },
     {
@@ -1377,7 +1485,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsScheduleSyncService.cs",
       "source_location": "L297",
       "id": "xpsschedulesyncservice_xpsschedulesyncservice_findmatchingevent",
-      "community": 0,
+      "community": 1,
       "norm_label": ".findmatchingevent()"
     },
     {
@@ -1386,7 +1494,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsScheduleSyncService.cs",
       "source_location": "L307",
       "id": "xpsschedulesyncservice_xpsschedulesyncservice_infereventtype",
-      "community": 0,
+      "community": 1,
       "norm_label": ".infereventtype()"
     },
     {
@@ -1395,7 +1503,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsScheduleSyncService.cs",
       "source_location": "L315",
       "id": "xpsschedulesyncservice_xpsschedulesyncservice_parseicsdatetime",
-      "community": 0,
+      "community": 1,
       "norm_label": ".parseicsdatetime()"
     },
     {
@@ -1404,7 +1512,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsScheduleSyncService.cs",
       "source_location": "L336",
       "id": "xpsschedulesyncservice_xpsschedulesyncservice_tryparsedateandtimerange",
-      "community": 0,
+      "community": 1,
       "norm_label": ".tryparsedateandtimerange()"
     },
     {
@@ -1413,7 +1521,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsScheduleSyncService.cs",
       "source_location": "L385",
       "id": "xpsschedulesyncservice_xpsschedulesyncservice_tryresolvedayname",
-      "community": 0,
+      "community": 1,
       "norm_label": ".tryresolvedayname()"
     },
     {
@@ -1422,7 +1530,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsScheduleSyncService.cs",
       "source_location": "L421",
       "id": "xpsschedulesyncservice_xpsschedulesyncservice_unescapeicstext",
-      "community": 0,
+      "community": 1,
       "norm_label": ".unescapeicstext()"
     },
     {
@@ -1431,7 +1539,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsScheduleSyncService.cs",
       "source_location": "L424",
       "id": "xpsschedulesyncservice_xpsschedulesyncservice_formatday",
-      "community": 0,
+      "community": 1,
       "norm_label": ".formatday()"
     },
     {
@@ -1440,8 +1548,71 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsScheduleSyncService.cs",
       "source_location": "L427",
       "id": "xpsschedulesyncservice_xpsschedulesyncservice_plainschedulelineregex",
-      "community": 0,
+      "community": 1,
       "norm_label": ".plainschedulelineregex()"
+    },
+    {
+      "label": "XpsDailyAutoSyncHostedService.cs",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L1",
+      "id": "users_eqeu_desktop_hiktoday_hiktoday_web_services_xpsdailyautosynchostedservice_cs",
+      "community": 10,
+      "norm_label": "xpsdailyautosynchostedservice.cs"
+    },
+    {
+      "label": "XpsDailyAutoSyncHostedService",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L10",
+      "id": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice",
+      "community": 10,
+      "norm_label": "xpsdailyautosynchostedservice"
+    },
+    {
+      "label": "BackgroundService",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "id": "backgroundservice",
+      "community": 10,
+      "norm_label": "backgroundservice"
+    },
+    {
+      "label": ".ExecuteAsync()",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L29",
+      "id": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_executeasync",
+      "community": 10,
+      "norm_label": ".executeasync()"
+    },
+    {
+      "label": ".RunDailySyncOnceAsync()",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L52",
+      "id": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_rundailysynconceasync",
+      "community": 10,
+      "norm_label": ".rundailysynconceasync()"
+    },
+    {
+      "label": ".BuildBaselineWeeklyXpsEvents()",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L104",
+      "id": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_buildbaselineweeklyxpsevents",
+      "community": 10,
+      "norm_label": ".buildbaselineweeklyxpsevents()"
+    },
+    {
+      "label": ".CreateSlot()",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L116",
+      "id": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_createslot",
+      "community": 10,
+      "norm_label": ".createslot()"
     },
     {
       "label": "HellerupWeatherServiceTests.cs",
@@ -1449,7 +1620,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/HellerupWeatherServiceTests.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_tests_hellerupweatherservicetests_cs",
-      "community": 5,
+      "community": 6,
       "norm_label": "hellerupweatherservicetests.cs"
     },
     {
@@ -1458,7 +1629,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/HellerupWeatherServiceTests.cs",
       "source_location": "L9",
       "id": "hellerupweatherservicetests_hellerupweatherservicetests",
-      "community": 5,
+      "community": 6,
       "norm_label": "hellerupweatherservicetests"
     },
     {
@@ -1467,7 +1638,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/HellerupWeatherServiceTests.cs",
       "source_location": "L25",
       "id": "hellerupweatherservicetests_hellerupweatherservicetests_gethellerupforecastasync_parsesdrywindyslot",
-      "community": 5,
+      "community": 6,
       "norm_label": ".gethellerupforecastasync_parsesdrywindyslot()"
     },
     {
@@ -1476,7 +1647,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/HellerupWeatherServiceTests.cs",
       "source_location": "L48",
       "id": "hellerupweatherservicetests_hellerupweatherservicetests_gethellerupforecastasync_parseslightrainslot",
-      "community": 5,
+      "community": 6,
       "norm_label": ".gethellerupforecastasync_parseslightrainslot()"
     },
     {
@@ -1485,7 +1656,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/HellerupWeatherServiceTests.cs",
       "source_location": "L70",
       "id": "hellerupweatherservicetests_hellerupweatherservicetests_gethellerupforecastasync_cachesforecastacrosscalls",
-      "community": 5,
+      "community": 6,
       "norm_label": ".gethellerupforecastasync_cachesforecastacrosscalls()"
     },
     {
@@ -1494,7 +1665,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/HellerupWeatherServiceTests.cs",
       "source_location": "L91",
       "id": "hellerupweatherservicetests_hellerupweatherservicetests_gethellerupforecastasync_returnsnullonservererrororexception",
-      "community": 5,
+      "community": 6,
       "norm_label": ".gethellerupforecastasync_returnsnullonservererrororexception()"
     },
     {
@@ -1503,7 +1674,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/HellerupWeatherServiceTests.cs",
       "source_location": "L111",
       "id": "hellerupweatherservicetests_stubhttpmessagehandler",
-      "community": 5,
+      "community": 6,
       "norm_label": "stubhttpmessagehandler"
     },
     {
@@ -1512,7 +1683,7 @@
       "source_file": "",
       "source_location": "",
       "id": "httpmessagehandler",
-      "community": 5,
+      "community": 6,
       "norm_label": "httpmessagehandler"
     },
     {
@@ -1521,7 +1692,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/HellerupWeatherServiceTests.cs",
       "source_location": "L122",
       "id": "hellerupweatherservicetests_stubhttpmessagehandler_sendasync",
-      "community": 5,
+      "community": 6,
       "norm_label": ".sendasync()"
     },
     {
@@ -1539,7 +1710,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L21",
       "id": "scheduleandeventstests_scheduleandeventstests",
-      "community": 1,
+      "community": 0,
       "norm_label": "scheduleandeventstests"
     },
     {
@@ -1548,7 +1719,7 @@
       "source_file": "",
       "source_location": "",
       "id": "idisposable",
-      "community": 0,
+      "community": 1,
       "norm_label": "idisposable"
     },
     {
@@ -1557,7 +1728,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L40",
       "id": "scheduleandeventstests_scheduleandeventstests_dispose",
-      "community": 1,
+      "community": 0,
       "norm_label": ".dispose()"
     },
     {
@@ -1566,7 +1737,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L46",
       "id": "scheduleandeventstests_scheduleandeventstests_seedtestdata",
-      "community": 1,
+      "community": 0,
       "norm_label": ".seedtestdata()"
     },
     {
@@ -1575,7 +1746,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L71",
       "id": "scheduleandeventstests_scheduleandeventstests_homecontroller_index_loadsorderedeventswithchangedbadgeandweather",
-      "community": 1,
+      "community": 0,
       "norm_label": ".homecontroller_index_loadsorderedeventswithchangedbadgeandweather()"
     },
     {
@@ -1584,7 +1755,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L88",
       "id": "scheduleandeventstests_scheduleandeventstests_homecontroller_index_filtersbystatuswhilekeepingsummarycounts",
-      "community": 1,
+      "community": 0,
       "norm_label": ".homecontroller_index_filtersbystatuswhilekeepingsummarycounts()"
     },
     {
@@ -1593,7 +1764,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L121",
       "id": "scheduleandeventstests_scheduleandeventstests_homecontroller_index_filtersbysearchqueryandteam",
-      "community": 1,
+      "community": 0,
       "norm_label": ".homecontroller_index_filtersbysearchqueryandteam()"
     },
     {
@@ -1602,7 +1773,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L156",
       "id": "scheduleandeventstests_scheduleandeventstests_homecontroller_rsvp_updatesexistingresponsewithoutduplicates",
-      "community": 1,
+      "community": 0,
       "norm_label": ".homecontroller_rsvp_updatesexistingresponsewithoutduplicates()"
     },
     {
@@ -1611,7 +1782,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L172",
       "id": "scheduleandeventstests_scheduleandeventstests_homecontroller_rsvp_rejectsinvalidresponse",
-      "community": 1,
+      "community": 0,
       "norm_label": ".homecontroller_rsvp_rejectsinvalidresponse()"
     },
     {
@@ -1647,7 +1818,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L260",
       "id": "scheduleandeventstests_scheduleandeventstests_scheduleapicontroller_gettoday_returnsjsonitemswithweather",
-      "community": 5,
+      "community": 6,
       "norm_label": ".scheduleapicontroller_gettoday_returnsjsonitemswithweather()"
     },
     {
@@ -1665,7 +1836,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L305",
       "id": "scheduleandeventstests_scheduleandeventstests_userscontroller_assignrole_allowsfirstadminbootstrapwhennoadminsexist",
-      "community": 1,
+      "community": 0,
       "norm_label": ".userscontroller_assignrole_allowsfirstadminbootstrapwhennoadminsexist()"
     },
     {
@@ -1674,7 +1845,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L322",
       "id": "scheduleandeventstests_scheduleandeventstests_userscontroller_rolemanagement_returnsforbidwhenadminexistsandcallerisnotadmin",
-      "community": 1,
+      "community": 0,
       "norm_label": ".userscontroller_rolemanagement_returnsforbidwhenadminexistsandcallerisnotadmin()"
     },
     {
@@ -1683,7 +1854,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L344",
       "id": "scheduleandeventstests_scheduleandeventstests_userscontroller_removerole_removesassignedroleforadmin",
-      "community": 1,
+      "community": 0,
       "norm_label": ".userscontroller_removerole_removesassignedroleforadmin()"
     },
     {
@@ -1692,7 +1863,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L367",
       "id": "scheduleandeventstests_scheduleandeventstests_userscontroller_removerole_preventsremovinglastadmin",
-      "community": 1,
+      "community": 0,
       "norm_label": ".userscontroller_removerole_preventsremovinglastadmin()"
     },
     {
@@ -1701,7 +1872,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L387",
       "id": "scheduleandeventstests_scheduleandeventstests_roleauthorizationattributes_areconfiguredonprotectedcontrollers",
-      "community": 1,
+      "community": 0,
       "norm_label": ".roleauthorizationattributes_areconfiguredonprotectedcontrollers()"
     },
     {
@@ -1710,7 +1881,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L407",
       "id": "scheduleandeventstests_scheduleandeventstests_builduserscontroller",
-      "community": 1,
+      "community": 0,
       "norm_label": ".builduserscontroller()"
     },
     {
@@ -1719,7 +1890,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L431",
       "id": "scheduleandeventstests_scheduleandeventstests_buildidentitymanagers",
-      "community": 1,
+      "community": 0,
       "norm_label": ".buildidentitymanagers()"
     },
     {
@@ -1728,7 +1899,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L457",
       "id": "scheduleandeventstests_scheduleandeventstests_homecontroller_rsvp_guestvisitorstoresvisitoridwithoutauth",
-      "community": 7,
+      "community": 0,
       "norm_label": ".homecontroller_rsvp_guestvisitorstoresvisitoridwithoutauth()"
     },
     {
@@ -1737,7 +1908,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L477",
       "id": "scheduleandeventstests_scheduleandeventstests_attendance_deletingidentityusersetsattendanceuseridtonull",
-      "community": 1,
+      "community": 0,
       "norm_label": ".attendance_deletingidentityusersetsattendanceuseridtonull()"
     },
     {
@@ -1750,19 +1921,37 @@
       "norm_label": ".scheduledateformatter_includescalendardateforallupcomingdays()"
     },
     {
-      "label": ".BuildHomeController()",
+      "label": ".XpsDailyAutoSync_BuildsBaselineWeeklyXpsEventsWithoutOverwritingLocalChanges()",
       "file_type": "code",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
       "source_location": "L511",
+      "id": "scheduleandeventstests_scheduleandeventstests_xpsdailyautosync_buildsbaselineweeklyxpseventswithoutoverwritinglocalchanges",
+      "community": 10,
+      "norm_label": ".xpsdailyautosync_buildsbaselineweeklyxpseventswithoutoverwritinglocalchanges()"
+    },
+    {
+      "label": ".EventsController_LoadDemoWeek_AddsBaselineEventsOnce()",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
+      "source_location": "L523",
+      "id": "scheduleandeventstests_scheduleandeventstests_eventscontroller_loaddemoweek_addsbaselineeventsonce",
+      "community": 5,
+      "norm_label": ".eventscontroller_loaddemoweek_addsbaselineeventsonce()"
+    },
+    {
+      "label": ".BuildHomeController()",
+      "file_type": "code",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
+      "source_location": "L545",
       "id": "scheduleandeventstests_scheduleandeventstests_buildhomecontroller",
-      "community": 1,
+      "community": 0,
       "norm_label": ".buildhomecontroller()"
     },
     {
       "label": "FakeWeatherService",
       "file_type": "code",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
-      "source_location": "L535",
+      "source_location": "L569",
       "id": "scheduleandeventstests_fakeweatherservice",
       "community": 3,
       "norm_label": "fakeweatherservice"
@@ -1771,7 +1960,7 @@
       "label": ".GetHellerupForecastAsync()",
       "file_type": "code",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
-      "source_location": "L537",
+      "source_location": "L571",
       "id": "scheduleandeventstests_fakeweatherservice_gethellerupforecastasync",
       "community": 3,
       "norm_label": ".gethellerupforecastasync()"
@@ -1780,7 +1969,7 @@
       "label": "StubTempDataProvider",
       "file_type": "code",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
-      "source_location": "L550",
+      "source_location": "L584",
       "id": "scheduleandeventstests_stubtempdataprovider",
       "community": 3,
       "norm_label": "stubtempdataprovider"
@@ -1798,7 +1987,7 @@
       "label": ".LoadTempData()",
       "file_type": "code",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
-      "source_location": "L552",
+      "source_location": "L586",
       "id": "scheduleandeventstests_stubtempdataprovider_loadtempdata",
       "community": 3,
       "norm_label": ".loadtempdata()"
@@ -1807,7 +1996,7 @@
       "label": ".SaveTempData()",
       "file_type": "code",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
-      "source_location": "L553",
+      "source_location": "L587",
       "id": "scheduleandeventstests_stubtempdataprovider_savetempdata",
       "community": 3,
       "norm_label": ".savetempdata()"
@@ -1827,7 +2016,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/XpsImportTests.cs",
       "source_location": "L14",
       "id": "xpsimporttests_xpsimporttests",
-      "community": 0,
+      "community": 1,
       "norm_label": "xpsimporttests"
     },
     {
@@ -1836,7 +2025,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/XpsImportTests.cs",
       "source_location": "L56",
       "id": "xpsimporttests_xpsimporttests_dispose",
-      "community": 0,
+      "community": 1,
       "norm_label": ".dispose()"
     },
     {
@@ -1845,7 +2034,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/XpsImportTests.cs",
       "source_location": "L62",
       "id": "xpsimporttests_xpsimporttests_parseics_extractseventsandinfersmatchtype",
-      "community": 0,
+      "community": 1,
       "norm_label": ".parseics_extractseventsandinfersmatchtype()"
     },
     {
@@ -1854,7 +2043,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/XpsImportTests.cs",
       "source_location": "L96",
       "id": "xpsimporttests_xpsimporttests_parseplaintext_parsesisodateandweekdaylines",
-      "community": 0,
+      "community": 1,
       "norm_label": ".parseplaintext_parsesisodateandweekdaylines()"
     },
     {
@@ -1863,7 +2052,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/XpsImportTests.cs",
       "source_location": "L115",
       "id": "xpsimporttests_xpsimporttests_applysyncasync_addsnewsessionscreatesmissingpitchandkeepscoachchanges",
-      "community": 0,
+      "community": 1,
       "norm_label": ".applysyncasync_addsnewsessionscreatesmissingpitchandkeepscoachchanges()"
     },
     {
@@ -1872,7 +2061,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/XpsImportTests.cs",
       "source_location": "L147",
       "id": "xpsimporttests_xpsimporttests_eventscontroller_import_previewandsyncworkendtoend",
-      "community": 0,
+      "community": 1,
       "norm_label": ".eventscontroller_import_previewandsyncworkendtoend()"
     },
     {
@@ -1917,7 +2106,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/TeamsAndRosterTests.cs",
       "source_location": "L16",
       "id": "teamsandrostertests_teamsandrostertests",
-      "community": 6,
+      "community": 5,
       "norm_label": "teamsandrostertests"
     },
     {
@@ -1926,7 +2115,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/TeamsAndRosterTests.cs",
       "source_location": "L61",
       "id": "teamsandrostertests_teamsandrostertests_dispose",
-      "community": 6,
+      "community": 5,
       "norm_label": ".dispose()"
     },
     {
@@ -1935,7 +2124,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/TeamsAndRosterTests.cs",
       "source_location": "L67",
       "id": "teamsandrostertests_teamsandrostertests_teamscontroller_index_highlightsmyteamfromcookie",
-      "community": 6,
+      "community": 0,
       "norm_label": ".teamscontroller_index_highlightsmyteamfromcookie()"
     },
     {
@@ -1953,7 +2142,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/TeamsAndRosterTests.cs",
       "source_location": "L125",
       "id": "teamsandrostertests_teamsandrostertests_eventscontroller_details_returnsrostercountsandweather",
-      "community": 6,
+      "community": 5,
       "norm_label": ".eventscontroller_details_returnsrostercountsandweather()"
     },
     {
@@ -1962,7 +2151,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/TeamsAndRosterTests.cs",
       "source_location": "L142",
       "id": "teamsandrostertests_teamsandrostertests_eventscontroller_removeattendance_deletesrosterentry",
-      "community": 6,
+      "community": 5,
       "norm_label": ".eventscontroller_removeattendance_deletesrosterentry()"
     },
     {
@@ -1971,7 +2160,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/TeamsAndRosterTests.cs",
       "source_location": "L159",
       "id": "teamsandrostertests_teamsandrostertests_teamsanddetailsauthorization_matchesrolerules",
-      "community": 6,
+      "community": 5,
       "norm_label": ".teamsanddetailsauthorization_matchesrolerules()"
     },
     {
@@ -1989,7 +2178,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/TeamsAndRosterTests.cs",
       "source_location": "L180",
       "id": "teamsandrostertests_fakeweatherservice_gethellerupforecastasync",
-      "community": 5,
+      "community": 6,
       "norm_label": ".gethellerupforecastasync()"
     },
     {
@@ -2025,7 +2214,7 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/obj/Debug/net10.0/HIKToday.Tests.AssemblyInfo.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_tests_obj_debug_net10_0_hiktoday_tests_assemblyinfo_cs",
-      "community": 35,
+      "community": 37,
       "norm_label": "hiktoday.tests.assemblyinfo.cs"
     },
     {
@@ -2034,11 +2223,131 @@
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/obj/Debug/net10.0/HIKToday.Tests.GlobalUsings.g.cs",
       "source_location": "L1",
       "id": "users_eqeu_desktop_hiktoday_hiktoday_tests_obj_debug_net10_0_hiktoday_tests_globalusings_g_cs",
-      "community": 36,
+      "community": 38,
       "norm_label": "hiktoday.tests.globalusings.g.cs"
     }
   ],
   "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Login.cshtml.cs",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_src": "users_eqeu_desktop_hiktoday_hiktoday_web_areas_identity_pages_account_login_cshtml_cs",
+      "_tgt": "login_cshtml_loginmodel",
+      "source": "users_eqeu_desktop_hiktoday_hiktoday_web_areas_identity_pages_account_login_cshtml_cs",
+      "target": "login_cshtml_loginmodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Login.cshtml.cs",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_src": "users_eqeu_desktop_hiktoday_hiktoday_web_areas_identity_pages_account_login_cshtml_cs",
+      "_tgt": "login_cshtml_inputmodel",
+      "source": "users_eqeu_desktop_hiktoday_hiktoday_web_areas_identity_pages_account_login_cshtml_cs",
+      "target": "login_cshtml_inputmodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Login.cshtml.cs",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_src": "login_cshtml_loginmodel",
+      "_tgt": "pagemodel",
+      "source": "login_cshtml_loginmodel",
+      "target": "pagemodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Login.cshtml.cs",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_src": "login_cshtml_loginmodel",
+      "_tgt": "login_cshtml_loginmodel_ongetasync",
+      "source": "login_cshtml_loginmodel",
+      "target": "login_cshtml_loginmodel_ongetasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Login.cshtml.cs",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_src": "login_cshtml_loginmodel",
+      "_tgt": "login_cshtml_loginmodel_onpostasync",
+      "source": "login_cshtml_loginmodel",
+      "target": "login_cshtml_loginmodel_onpostasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Register.cshtml.cs",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_src": "register_cshtml_registermodel",
+      "_tgt": "pagemodel",
+      "source": "pagemodel",
+      "target": "register_cshtml_registermodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Register.cshtml.cs",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_src": "users_eqeu_desktop_hiktoday_hiktoday_web_areas_identity_pages_account_register_cshtml_cs",
+      "_tgt": "register_cshtml_registermodel",
+      "source": "users_eqeu_desktop_hiktoday_hiktoday_web_areas_identity_pages_account_register_cshtml_cs",
+      "target": "register_cshtml_registermodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Register.cshtml.cs",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_src": "users_eqeu_desktop_hiktoday_hiktoday_web_areas_identity_pages_account_register_cshtml_cs",
+      "_tgt": "register_cshtml_inputmodel",
+      "source": "users_eqeu_desktop_hiktoday_hiktoday_web_areas_identity_pages_account_register_cshtml_cs",
+      "target": "register_cshtml_inputmodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Register.cshtml.cs",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_src": "register_cshtml_registermodel",
+      "_tgt": "register_cshtml_registermodel_onget",
+      "source": "register_cshtml_registermodel",
+      "target": "register_cshtml_registermodel_onget",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Areas/Identity/Pages/Account/Register.cshtml.cs",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_src": "register_cshtml_registermodel",
+      "_tgt": "register_cshtml_registermodel_onpostasync",
+      "source": "register_cshtml_registermodel",
+      "target": "register_cshtml_registermodel_onpostasync",
+      "confidence_score": 1.0
+    },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -2463,7 +2772,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/HomeController.cs",
-      "source_location": "L148",
+      "source_location": "L150",
       "weight": 1.0,
       "_src": "homecontroller_homecontroller",
       "_tgt": "homecontroller_homecontroller_rsvp",
@@ -2475,7 +2784,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/HomeController.cs",
-      "source_location": "L200",
+      "source_location": "L202",
       "weight": 1.0,
       "_src": "homecontroller_homecontroller",
       "_tgt": "homecontroller_homecontroller_privacy",
@@ -2487,7 +2796,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/HomeController.cs",
-      "source_location": "L205",
+      "source_location": "L207",
       "weight": 1.0,
       "_src": "homecontroller_homecontroller",
       "_tgt": "homecontroller_homecontroller_error",
@@ -2499,7 +2808,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/HomeController.cs",
-      "source_location": "L211",
+      "source_location": "L213",
       "weight": 1.0,
       "_src": "homecontroller_homecontroller",
       "_tgt": "homecontroller_homecontroller_getcurrentresponder",
@@ -2511,7 +2820,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/HomeController.cs",
-      "source_location": "L241",
+      "source_location": "L243",
       "weight": 1.0,
       "_src": "homecontroller_homecontroller",
       "_tgt": "homecontroller_homecontroller_normalizestatusfilter",
@@ -2523,7 +2832,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/HomeController.cs",
-      "source_location": "L248",
+      "source_location": "L250",
       "weight": 1.0,
       "_src": "homecontroller_homecontroller",
       "_tgt": "homecontroller_homecontroller_formatstatusbadge",
@@ -2559,7 +2868,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/HomeController.cs",
-      "source_location": "L114",
+      "source_location": "L116",
       "weight": 1.0,
       "_src": "homecontroller_homecontroller_index",
       "_tgt": "homecontroller_homecontroller_formatstatusbadge",
@@ -2595,7 +2904,7 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/HomeController.cs",
-      "source_location": "L163",
+      "source_location": "L165",
       "weight": 1.0,
       "_src": "homecontroller_homecontroller_rsvp",
       "_tgt": "homecontroller_homecontroller_getcurrentresponder",
@@ -2730,6 +3039,18 @@
       "source_location": "L309",
       "weight": 1.0,
       "_src": "eventscontroller_eventscontroller",
+      "_tgt": "eventscontroller_eventscontroller_loaddemoweek",
+      "source": "eventscontroller_eventscontroller",
+      "target": "eventscontroller_eventscontroller_loaddemoweek",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
+      "source_location": "L334",
+      "weight": 1.0,
+      "_src": "eventscontroller_eventscontroller",
       "_tgt": "eventscontroller_eventscontroller_getteamselectlistasync",
       "source": "eventscontroller_eventscontroller",
       "target": "eventscontroller_eventscontroller_getteamselectlistasync",
@@ -2739,7 +3060,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
-      "source_location": "L315",
+      "source_location": "L340",
       "weight": 1.0,
       "_src": "eventscontroller_eventscontroller",
       "_tgt": "eventscontroller_eventscontroller_populatedropdownsasync",
@@ -2751,7 +3072,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
-      "source_location": "L328",
+      "source_location": "L353",
       "weight": 1.0,
       "_src": "eventscontroller_eventscontroller",
       "_tgt": "eventscontroller_eventscontroller_buildheaderlabel",
@@ -2914,6 +3235,42 @@
       "_tgt": "xpsimporttests_xpsimporttests_eventscontroller_import_previewandsyncworkendtoend",
       "source": "eventscontroller_eventscontroller_import",
       "target": "xpsimporttests_xpsimporttests_eventscontroller_import_previewandsyncworkendtoend"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
+      "source_location": "L324",
+      "weight": 1.0,
+      "_src": "eventscontroller_eventscontroller_loaddemoweek",
+      "_tgt": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_buildbaselineweeklyxpsevents",
+      "source": "eventscontroller_eventscontroller_loaddemoweek",
+      "target": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_buildbaselineweeklyxpsevents"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Controllers/EventsController.cs",
+      "source_location": "L325",
+      "weight": 1.0,
+      "_src": "eventscontroller_eventscontroller_loaddemoweek",
+      "_tgt": "xpsschedulesyncservice_xpsschedulesyncservice_applysyncasync",
+      "source": "eventscontroller_eventscontroller_loaddemoweek",
+      "target": "xpsschedulesyncservice_xpsschedulesyncservice_applysyncasync"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
+      "source_location": "L533",
+      "weight": 1.0,
+      "_src": "scheduleandeventstests_scheduleandeventstests_eventscontroller_loaddemoweek_addsbaselineeventsonce",
+      "_tgt": "eventscontroller_eventscontroller_loaddemoweek",
+      "source": "eventscontroller_eventscontroller_loaddemoweek",
+      "target": "scheduleandeventstests_scheduleandeventstests_eventscontroller_loaddemoweek_addsbaselineeventsonce"
     },
     {
       "relation": "contains",
@@ -3867,7 +4224,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
-      "source_location": "L535",
+      "source_location": "L569",
       "weight": 1.0,
       "_src": "scheduleandeventstests_fakeweatherservice",
       "_tgt": "iweatherservice",
@@ -4275,6 +4632,18 @@
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_src": "xpsschedulesyncservice_xpsschedulesyncservice_parseics",
+      "_tgt": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_rundailysynconceasync",
+      "source": "xpsschedulesyncservice_xpsschedulesyncservice_parseics",
+      "target": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_rundailysynconceasync"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/XpsImportTests.cs",
       "source_location": "L82",
       "weight": 1.0,
@@ -4383,6 +4752,18 @@
       "relation": "calls",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_src": "xpsschedulesyncservice_xpsschedulesyncservice_applysyncasync",
+      "_tgt": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_rundailysynconceasync",
+      "source": "xpsschedulesyncservice_xpsschedulesyncservice_applysyncasync",
+      "target": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_rundailysynconceasync"
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/XpsImportTests.cs",
       "source_location": "L133",
       "weight": 1.0,
@@ -4414,6 +4795,126 @@
       "source": "xpsschedulesyncservice_xpsschedulesyncservice_tryparsedateandtimerange",
       "target": "xpsschedulesyncservice_xpsschedulesyncservice_tryresolvedayname",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_src": "users_eqeu_desktop_hiktoday_hiktoday_web_services_xpsdailyautosynchostedservice_cs",
+      "_tgt": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice",
+      "source": "users_eqeu_desktop_hiktoday_hiktoday_web_services_xpsdailyautosynchostedservice_cs",
+      "target": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_src": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice",
+      "_tgt": "backgroundservice",
+      "source": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice",
+      "target": "backgroundservice",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_src": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice",
+      "_tgt": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_executeasync",
+      "source": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice",
+      "target": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_executeasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_src": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice",
+      "_tgt": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_rundailysynconceasync",
+      "source": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice",
+      "target": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_rundailysynconceasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_src": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice",
+      "_tgt": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_buildbaselineweeklyxpsevents",
+      "source": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice",
+      "target": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_buildbaselineweeklyxpsevents",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L116",
+      "weight": 1.0,
+      "_src": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice",
+      "_tgt": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_createslot",
+      "source": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice",
+      "target": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_createslot",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_src": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_executeasync",
+      "_tgt": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_rundailysynconceasync",
+      "source": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_executeasync",
+      "target": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_rundailysynconceasync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_src": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_rundailysynconceasync",
+      "_tgt": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_buildbaselineweeklyxpsevents",
+      "source": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_rundailysynconceasync",
+      "target": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_buildbaselineweeklyxpsevents",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Web/Services/XpsDailyAutoSyncHostedService.cs",
+      "source_location": "L109",
+      "weight": 1.0,
+      "_src": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_buildbaselineweeklyxpsevents",
+      "_tgt": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_createslot",
+      "source": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_buildbaselineweeklyxpsevents",
+      "target": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_createslot",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
+      "source_location": "L516",
+      "weight": 1.0,
+      "_src": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_buildbaselineweeklyxpsevents",
+      "_tgt": "scheduleandeventstests_scheduleandeventstests_xpsdailyautosync_buildsbaselineweeklyxpseventswithoutoverwritinglocalchanges",
+      "source": "xpsdailyautosynchostedservice_xpsdailyautosynchostedservice_buildbaselineweeklyxpsevents",
+      "target": "scheduleandeventstests_scheduleandeventstests_xpsdailyautosync_buildsbaselineweeklyxpseventswithoutoverwritinglocalchanges"
     },
     {
       "relation": "contains",
@@ -4575,7 +5076,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
-      "source_location": "L535",
+      "source_location": "L569",
       "weight": 1.0,
       "_src": "users_eqeu_desktop_hiktoday_hiktoday_tests_scheduleandeventstests_cs",
       "_tgt": "scheduleandeventstests_fakeweatherservice",
@@ -4587,7 +5088,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
-      "source_location": "L550",
+      "source_location": "L584",
       "weight": 1.0,
       "_src": "users_eqeu_desktop_hiktoday_hiktoday_tests_scheduleandeventstests_cs",
       "_tgt": "scheduleandeventstests_stubtempdataprovider",
@@ -4878,6 +5379,30 @@
       "source_location": "L511",
       "weight": 1.0,
       "_src": "scheduleandeventstests_scheduleandeventstests",
+      "_tgt": "scheduleandeventstests_scheduleandeventstests_xpsdailyautosync_buildsbaselineweeklyxpseventswithoutoverwritinglocalchanges",
+      "source": "scheduleandeventstests_scheduleandeventstests",
+      "target": "scheduleandeventstests_scheduleandeventstests_xpsdailyautosync_buildsbaselineweeklyxpseventswithoutoverwritinglocalchanges",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
+      "source_location": "L523",
+      "weight": 1.0,
+      "_src": "scheduleandeventstests_scheduleandeventstests",
+      "_tgt": "scheduleandeventstests_scheduleandeventstests_eventscontroller_loaddemoweek_addsbaselineeventsonce",
+      "source": "scheduleandeventstests_scheduleandeventstests",
+      "target": "scheduleandeventstests_scheduleandeventstests_eventscontroller_loaddemoweek_addsbaselineeventsonce",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
+      "source_location": "L545",
+      "weight": 1.0,
+      "_src": "scheduleandeventstests_scheduleandeventstests",
       "_tgt": "scheduleandeventstests_scheduleandeventstests_buildhomecontroller",
       "source": "scheduleandeventstests_scheduleandeventstests",
       "target": "scheduleandeventstests_scheduleandeventstests_buildhomecontroller",
@@ -5067,7 +5592,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
-      "source_location": "L537",
+      "source_location": "L571",
       "weight": 1.0,
       "_src": "scheduleandeventstests_fakeweatherservice",
       "_tgt": "scheduleandeventstests_fakeweatherservice_gethellerupforecastasync",
@@ -5079,7 +5604,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
-      "source_location": "L550",
+      "source_location": "L584",
       "weight": 1.0,
       "_src": "scheduleandeventstests_stubtempdataprovider",
       "_tgt": "itempdataprovider",
@@ -5091,7 +5616,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
-      "source_location": "L552",
+      "source_location": "L586",
       "weight": 1.0,
       "_src": "scheduleandeventstests_stubtempdataprovider",
       "_tgt": "scheduleandeventstests_stubtempdataprovider_loadtempdata",
@@ -5103,7 +5628,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "/Users/eqeu/Desktop/HIKToday/HIKToday.Tests/ScheduleAndEventsTests.cs",
-      "source_location": "L553",
+      "source_location": "L587",
       "weight": 1.0,
       "_src": "scheduleandeventstests_stubtempdataprovider",
       "_tgt": "scheduleandeventstests_stubtempdataprovider_savetempdata",

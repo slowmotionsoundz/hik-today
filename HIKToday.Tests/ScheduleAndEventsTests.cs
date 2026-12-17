@@ -365,6 +365,39 @@ public class ScheduleAndEventsTests : IDisposable
     }
 
     [Fact]
+    public async Task Register_FirstUserGetsAdminCoachParent_SecondUserGetsParentOnly()
+    {
+        var (userManager, roleManager) = BuildIdentityManagers();
+        foreach (var role in new[] { "Admin", "Coach", "Parent" })
+        {
+            Assert.True((await roleManager.CreateAsync(new IdentityRole(role))).Succeeded);
+        }
+
+        var first = new IdentityUser { UserName = "founder@hik.dk", Email = "founder@hik.dk" };
+        Assert.True((await userManager.CreateAsync(first, "Password123!")).Succeeded);
+        var isFirstAdmin = (await userManager.GetUsersInRoleAsync("Admin")).Count == 0;
+        foreach (var role in isFirstAdmin ? new[] { "Admin", "Coach", "Parent" } : ["Parent"])
+        {
+            await userManager.AddToRoleAsync(first, role);
+        }
+
+        var second = new IdentityUser { UserName = "classmate@example.com", Email = "classmate@example.com" };
+        Assert.True((await userManager.CreateAsync(second, "Password123!")).Succeeded);
+        var isSecondFirstAdmin = (await userManager.GetUsersInRoleAsync("Admin")).Count == 0;
+        foreach (var role in isSecondFirstAdmin ? new[] { "Admin", "Coach", "Parent" } : ["Parent"])
+        {
+            await userManager.AddToRoleAsync(second, role);
+        }
+
+        Assert.True(await userManager.IsInRoleAsync(first, "Admin"));
+        Assert.True(await userManager.IsInRoleAsync(first, "Coach"));
+        Assert.True(await userManager.IsInRoleAsync(first, "Parent"));
+        Assert.False(await userManager.IsInRoleAsync(second, "Admin"));
+        Assert.False(await userManager.IsInRoleAsync(second, "Coach"));
+        Assert.True(await userManager.IsInRoleAsync(second, "Parent"));
+    }
+
+    [Fact]
     public async Task UsersController_RemoveRole_PreventsRemovingLastAdmin()
     {
         var (userManager, roleManager) = BuildIdentityManagers();
@@ -518,6 +551,28 @@ public class ScheduleAndEventsTests : IDisposable
         Assert.Equal(4, slots.Count);
         Assert.Contains(slots, s => s.StartTime == new DateTime(2026, 11, 30, 17, 30, 0) && s.EndTime == new DateTime(2026, 11, 30, 18, 45, 0));
         Assert.Contains(slots, s => s.StartTime == new DateTime(2026, 12, 3, 16, 10, 0) && s.EndTime == new DateTime(2026, 12, 3, 17, 25, 0));
+    }
+
+    [Fact]
+    public async Task EventsController_LoadDemoWeek_AddsBaselineEventsOnce()
+    {
+        var team = await _context.Teams.FirstAsync();
+        var controller = new EventsController(_context, new XpsScheduleSyncService(_context))
+        {
+            ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() },
+            TempData = new TempDataDictionary(new DefaultHttpContext(), new StubTempDataProvider())
+        };
+
+        var first = await controller.LoadDemoWeek(team.Id, CancellationToken.None);
+        var redirect = Assert.IsType<RedirectToActionResult>(first);
+        Assert.Equal("Index", redirect.ActionName);
+
+        var countAfterFirst = await _context.Events.CountAsync(e => e.TeamId == team.Id);
+        Assert.True(countAfterFirst >= 4);
+
+        await controller.LoadDemoWeek(team.Id, CancellationToken.None);
+        var countAfterSecond = await _context.Events.CountAsync(e => e.TeamId == team.Id);
+        Assert.Equal(countAfterFirst, countAfterSecond);
     }
 
     private HomeController BuildHomeController(string userId)

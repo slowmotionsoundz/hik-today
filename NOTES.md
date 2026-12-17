@@ -4,17 +4,18 @@
 - Standalone project in `/Users/eqeu/Desktop/HIKToday` (`slowmotionsoundz/hik-today`, public GitHub repo).
 - Git model: `main` is production, `dev` is integration, small single-purpose branches and PRs.
 - Visual changes are mocked up first, reviewed, then coded.
-- HIK colors are royal blue and white. Green is kept only for "Going" (attendance). Amber is for schedule changes.
-- "Going" shows green by default because players are assumed to attend unless they tap "Can't make it".
-- Added `XpsDailyAutoSyncHostedService` (`BackgroundService`) that checks the HIK U14 weekly XPS schedule once a day without overwriting changes posted from WhatsApp.
-- Created the Dec 1 Pre-Project Planning Document in Markdown (`docs/pre-project-plan-dec1.md`) and styled HIK Royal Blue & White 4-page PDF (`docs/HIK-Today-Project-Plan.pdf` and `/Users/eqeu/Desktop/HIK-Today-Project-Plan.pdf`).
-- Added global rule to `~/.gemini/AGENTS.md` to avoid hyphenated compound words that sound like AI copy.
+- HIK colors are dark navy (`#0f2a4a`) and white. Green (`#0d8f68`) is only for "Going", amber (`#d9820f`) is for schedule changes, and red (`#c62828`) is for "Can't make it".
+- First registered user automatically receives `Admin`, `Coach`, and `Parent` roles (dual parent-run admin account); subsequent sign-ups receive `Parent`.
+- Added `XpsDailyAutoSyncHostedService` (`BackgroundService`) that checks the HIK U14 weekly XPS schedule once a day without overwriting coach changes.
+- Added `AppText` + ASP.NET `RequestLocalization` (`en` / `da` cookie) with a balanced 50/50 English/Dansk switch on the **Me** page.
+- Built a 9-slide animated Teams presentation (`docs/presentation/index.html`) with a synced Speaker Script window (`docs/presentation/notes.html`), opening highlight reel (`parham-hik-highlights.mp4` mixed with *Turn On The Lights*), live QR code, and embedded live iPhone preview served on `/presentation`.
 
 ## Current Status
-- Merged into `dev` and `main`: PRs #23 (Today card), #24 (Register), #25 (Login), #26 (Royal Blue theme), #27 (Notes), #28 (Team scoped Today counts), #29 (Daily XPS auto sync & Dec 1 Project Plan PDF).
-- 32 of 32 automated xUnit tests passing.
-- `main` and `dev` are in sync and public on GitHub.
+- Merged into `dev`: PRs #31 through #49 (all UI modernization branches, dual Admin+Parent signup, Fly.io hosting files, presentation deck, highlight video wiring, QR code, synced speaker script, and real-time Going sync).
+- 34 of 34 automated xUnit tests passing.
+- `app.db` reset cleanly for the live class presentation; `README.md` and `NOTES.md` updated on `docs/update-readme-for-presentation`.
+- `main` is waiting for final merge approval after presentation.
 
 ## Open Questions and Next Steps
-- Submit `HIK-Today-Project-Plan.pdf` for the Dec 1 deadline.
-- Optional future items: live XPS `.ics` calendar URL in `appsettings.json`, bottom tab bar on mobile, and live 15 to 20 minute presentation demo.
+- Deliver the 10-minute live Teams presentation!
+- After the presentation: clear demo accounts, review Danish text in `HIKToday.Web/Services/AppText.cs`, merge `dev` into `main`, and optionally deploy to Fly.io.

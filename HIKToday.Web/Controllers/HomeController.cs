@@ -4,6 +4,7 @@ using HIKToday.Web.Data;
 using HIKToday.Web.Models;
 using HIKToday.Web.Models.ViewModels;
 using HIKToday.Web.Services;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -131,6 +132,24 @@ public class HomeController : Controller
             ? teams.FirstOrDefault(t => t.Id == teamId.Value)?.Name ?? "HIK Youth"
             : (teams.Count == 1 ? teams[0].Name : "All HIK Teams");
 
+        var nextEvent = events.FirstOrDefault(e => e.Status != "Cancelled");
+        NextUpViewModel? nextUp = null;
+        if (nextEvent is not null)
+        {
+            var nextCard = cards.First(c => c.Id == nextEvent.Id);
+            nextUp = new NextUpViewModel
+            {
+                EventId = nextEvent.Id,
+                Title = nextEvent.Title,
+                TeamName = nextEvent.Team?.Name ?? headerTeamName,
+                PitchName = nextEvent.Pitch?.Name ?? "Pitch TBD",
+                CountdownLabel = FormatCountdown(nextEvent.StartTime, DateTime.Now),
+                TimeLabel = $"{nextEvent.StartTime:HH:mm}",
+                WeatherSummary = nextCard.Weather?.Summary,
+                GoingCount = nextCard.GoingCount
+            };
+        }
+
         var vm = new TodayScreenViewModel
         {
             TeamName = headerTeamName,
@@ -141,10 +160,54 @@ public class HomeController : Controller
             SelectedTeamId = teamId,
             UpcomingCount = upcomingCount,
             ChangedCount = changedCount,
-            Teams = teamItems
+            Teams = teamItems,
+            NextUp = nextUp
         };
 
         return View(vm);
+    }
+
+    public async Task<IActionResult> Me(CancellationToken cancellationToken)
+    {
+        var teams = await _context.Teams
+            .OrderBy(t => t.Name)
+            .ToListAsync(cancellationToken);
+
+        int? myTeamId = null;
+        if (Request?.Cookies.TryGetValue(TeamsController.MyTeamCookieName, out var rawMyTeam) == true &&
+            int.TryParse(rawMyTeam, out var parsedId))
+        {
+            myTeamId = parsedId;
+        }
+
+        ViewBag.MyTeam = myTeamId.HasValue
+            ? teams.FirstOrDefault(t => t.Id == myTeamId.Value)?.Name
+            : null;
+
+        return View(teams);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult SetLanguage(string culture, string? returnUrl)
+    {
+        var normalized = culture == "da" ? "da" : "en";
+        Response.Cookies.Append(
+            CookieRequestCultureProvider.DefaultCookieName,
+            CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(normalized)),
+            new CookieOptions
+            {
+                Expires = DateTimeOffset.UtcNow.AddYears(1),
+                IsEssential = true,
+                SameSite = SameSiteMode.Lax
+            });
+
+        if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+        {
+            return LocalRedirect(returnUrl);
+        }
+
+        return RedirectToAction(nameof(Me));
     }
 
     [HttpPost]
@@ -192,9 +255,20 @@ public class HomeController : Controller
         }
 
         await _context.SaveChangesAsync(cancellationToken);
-        TempData["Message"] = response == "Going"
+        var message = response == "Going"
             ? $"Marked Going for {ev.Title}."
             : $"Marked Can't make it for {ev.Title}.";
+
+        if (Request.Headers.XRequestedWith == "XMLHttpRequest" ||
+            Request.Headers.Accept.ToString().Contains("application/json", StringComparison.OrdinalIgnoreCase))
+        {
+            var goingCount = await _context.Attendances.CountAsync(
+                a => a.ClubEventId == eventId && a.Response == "Going",
+                cancellationToken);
+            return Json(new { eventId, response, goingCount, message });
+        }
+
+        TempData["Message"] = message;
 
         return RedirectToAction(nameof(Index));
     }
@@ -257,5 +331,27 @@ public class HomeController : Controller
         }
 
         return status;
+    }
+
+    private static string FormatCountdown(DateTime startTime, DateTime now)
+    {
+        var diff = startTime - now;
+        if (diff.TotalMinutes <= 0)
+        {
+            return "Now";
+        }
+        if (diff.TotalMinutes < 60)
+        {
+            return $"in {Math.Max(1, (int)Math.Ceiling(diff.TotalMinutes))} min";
+        }
+        if (diff.TotalHours < 24)
+        {
+            var hours = (int)diff.TotalHours;
+            var mins = diff.Minutes;
+            return mins > 0 ? $"in {hours} h {mins} min" : $"in {hours} h";
+        }
+
+        var days = (int)Math.Ceiling((startTime.Date - now.Date).TotalDays);
+        return days == 1 ? "Tomorrow" : $"in {days} days";
     }
 }
