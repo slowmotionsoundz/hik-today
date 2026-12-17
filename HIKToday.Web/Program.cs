@@ -27,6 +27,10 @@ builder.Services.AddHttpClient<IWeatherService, HellerupWeatherService>(client =
 {
     client.Timeout = TimeSpan.FromSeconds(4);
 });
+builder.Services.AddHttpClient<ISignupNotificationService, NtfySignupNotificationService>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(3);
+});
 builder.Services.AddScoped<IXpsScheduleSyncService, XpsScheduleSyncService>();
 builder.Services.AddHostedService<XpsDailyAutoSyncHostedService>();
 builder.Services.AddControllersWithViews();
