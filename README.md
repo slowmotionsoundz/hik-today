@@ -1,37 +1,34 @@
 # HIK Today
 
-A mobile-friendly ASP.NET Core MVC web app for HIK (Hellerup Idræts Klub) youth football parents, coaches, and club admins. It fixes last-minute pitch mismatches between XPS and actual pitch updates, pulls live Hellerup weather for outdoor sessions, and tracks player attendance.
+A mobile-friendly ASP.NET Core MVC (.NET 10) web app for HIK (Hellerup Idræts Klub) youth football players, parents, coaches, and club admins. It gives families one source of truth for training and match schedules, live Hellerup weather, pitch changes, and instant attendance.
 
 ## Quick Start (Local)
 
 ```bash
-dotnet run --project HIKToday.Web
+dotnet run --project HIKToday.Web --urls "http://0.0.0.0:5123"
 ```
 
 On first launch, `DbInitializer.SeedAsync` automatically runs Entity Framework Core migrations, creates the `Admin`, `Coach`, and `Parent` roles, and seeds sample HIK U14 T1/T2 squads, Hellerup pitches, upcoming sessions, and starter attendance rosters into `app.db`.
 
-To open from a phone on the same Wi-Fi network:
+- **Local app:** `http://localhost:5123`
+- **Interactive presentation deck:** `http://localhost:5123/presentation/index.html`
+- **Synced speaker script:** `http://localhost:5123/presentation/notes.html`
 
-```bash
-dotnet run --project HIKToday.Web --urls "http://0.0.0.0:5050"
-```
+## Hosting & Live Preview
 
-## Cloud Preview with GitHub Codespaces
-
-1. Open `slowmotionsoundz/hik-today` on GitHub.
-2. Click **Code**, switch to the **Codespaces** tab, and click **Create codespace** on `dev` or `main`.
-3. Run `dotnet run --project HIKToday.Web` in the terminal.
-4. Open the forwarded port `5000` / `5001` URL on your phone or browser.
+- **Free temporary class/demo link:** `cloudflared tunnel --url http://localhost:5123`
+- **Live production app (Fly.io):** https://hik-today.fly.dev (Frankfurt `fra` region with a persistent 1 GB `/data` volume for SQLite, configured via [Dockerfile](Dockerfile) and [fly.toml](fly.toml)).
 
 ## Core Features
 
-- **Today Schedule (`/`)**: Shows upcoming sessions with clear calendar dates (`Today, 30 Nov`, `Sat 5 Dec`), live Open-Meteo weather pills, coach pitch alerts, and a compact summary pill (`Upcoming` and `Changed`).
-- **Search & Filters**: Filter sessions by keyword, team dropdown, or status (`All`, `Changed`, `Confirmed`).
-- **One-Tap RSVP**: Neutral gray `Going` and `Can't make it` buttons that light up green or red when selected. Works for both logged-in parents (`UserId` foreign key) and phone guests (`VisitorId` cookie).
-- **Teams & "My Team" (`/Teams`)**: Manage HIK U14 T1 and T2 squads and mark a favorite team with a green highlight so `/` opens filtered to that squad.
-- **Session Details & Roster (`/Events/Details/{id}`)**: View pitch surface details, live weather, and the categorized `Going` / `Can't make it` player list.
-- **Sync from XPS (`/Events/Import`)**: Upload `.ics` calendars or paste schedule lines with a preview that preserves coach pitch overrides.
-- **Users and Roles (`/Users`)**: Manage `Admin`, `Coach`, and `Parent` roles (`AddNewRole`, `AssignRole`, `RemoveRole` with confirmation prompts and last-Admin protection).
+- **Next Up Hero & Today Schedule (`/`)**: Countdown to the next session (`in 2 h 15 min`, `Tomorrow`, `in 2 days`), day headings, left-aligned calendar times, colored status stripes (navy, amber, red), and live Open-Meteo Hellerup weather pills.
+- **Single-Row Filter Chips & Search**: Filter by status (`All`, `Changed` with amber badge, `Confirmed`), team dropdown, and collapsible search bar.
+- **Sliding Going Switch & Live Sync**: Smooth one-tap **Going / Can't make it** switch that saves in the background with a toast message, updates both the card and **Next up** hero immediately, and polls `/api/schedule/today` every 3 seconds for real-time updates. Works for both logged-in members (`UserId`) and phone guests (`VisitorId`).
+- **Mobile Bottom Tab Bar & Me Page (`/Home/Me`)**: Frosted-glass bottom navigation (`Today`, `Teams`, `Add` for coaches, `Me`) plus a desktop **Me** link, account summary, default team, coach tools, and a 50/50 **English / Dansk** language picker.
+- **Dual Admin + Parent Sign-Up**: The first account to register automatically receives `Admin`, `Coach`, and `Parent` roles; subsequent sign-ups automatically receive `Parent`.
+- **Teams & "My Team" (`/Teams`)**: Manage HIK U14 T1 and T2 squads and mark a default team so `/` opens filtered to that squad.
+- **Sync from XPS (`/Events/Import`) & Daily Auto-Sync**: Upload `.ics` calendars, paste schedule text, or click **Load Demo Week**, plus `XpsDailyAutoSyncHostedService` daily background sync that never overwrites coach pitch changes.
+- **Users and Roles (`/Users`)**: Manage `Admin`, `Coach`, and `Parent` roles with confirmation prompts and last-Admin protection.
 - **HIK Family Privacy Notice (`/Home/Privacy`)**: Plain-language GDPR and data handling summary.
 
 ## Live API Endpoint
@@ -46,10 +43,11 @@ Run all automated tests across the solution:
 dotnet test
 ```
 
-Current test suite: **31 of 31 passing** (`ScheduleAndEventsTests`, `TeamsAndRosterTests`, `XpsImportTests`, `HellerupWeatherServiceTests`).
+Current test suite: **34 of 34 passing** (`ScheduleAndEventsTests`, `TeamsAndRosterTests`, `XpsImportTests`, `HellerupWeatherServiceTests`).
 
 ## Presentation & Architecture Docs
 
-- [Final Presentation Deck & Live Demo Script](docs/presentation/presentation-deck.md)
+- [Interactive Presentation Deck](docs/presentation/index.html) & [Synced Speaker Script](docs/presentation/notes.html)
+- [Final Presentation Outline & Live Demo Script](docs/presentation/presentation-deck.md)
 - [Database ERD & Schema Diagrams](docs/presentation/database-erd.md)
 - [Database ERD Illustration (SVG)](docs/presentation/database-erd.svg)
