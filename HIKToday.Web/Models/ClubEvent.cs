@@ -37,5 +37,8 @@ public class ClubEvent
     [StringLength(300)]
     public string? CoachNote { get; set; }
 
+    [StringLength(160)]
+    public string? CustomLocation { get; set; }
+
     public List<Attendance> Attendances { get; set; } = [];
 }

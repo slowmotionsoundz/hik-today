@@ -15,8 +15,12 @@ public class UpdateEventViewModel
     public int TeamId { get; set; }
 
     [Required]
-    [Display(Name = "Pitch")]
+    [Display(Name = "Pitch or location")]
     public int PitchId { get; set; }
+
+    [StringLength(160)]
+    [Display(Name = "Location / address")]
+    public string? CustomLocation { get; set; }
 
     [Required]
     [StringLength(100)]
@@ -46,7 +50,7 @@ public class UpdateEventViewModel
     public string? XpsOriginalNote { get; set; }
 
     [StringLength(300)]
-    [Display(Name = "Note for parents (what changed from XPS?)")]
+    [Display(Name = "Note for parents (optional)")]
     public string? CoachNote { get; set; }
 
     public string HeaderLabel { get; set; } = string.Empty;
