@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using HIKToday.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -12,15 +13,18 @@ public class RegisterModel : PageModel
     private readonly UserManager<IdentityUser> _userManager;
     private readonly SignInManager<IdentityUser> _signInManager;
     private readonly RoleManager<IdentityRole> _roleManager;
+    private readonly ISignupNotificationService _signupNotifier;
 
     public RegisterModel(
         UserManager<IdentityUser> userManager,
         SignInManager<IdentityUser> signInManager,
-        RoleManager<IdentityRole> roleManager)
+        RoleManager<IdentityRole> roleManager,
+        ISignupNotificationService signupNotifier)
     {
         _userManager = userManager;
         _signInManager = signInManager;
         _roleManager = roleManager;
+        _signupNotifier = signupNotifier;
     }
 
     [BindProperty]
@@ -77,6 +81,7 @@ public class RegisterModel : PageModel
                 }
             }
 
+            await _signupNotifier.NotifyNewSignupAsync(user.Email ?? user.UserName ?? "New member", rolesToAssign);
             await _signInManager.SignInAsync(user, isPersistent: false);
             return LocalRedirect(returnUrl);
         }
