@@ -400,14 +400,13 @@ public class ScheduleAndEventsTests : IDisposable
     [Fact]
     public async Task TodayScreen_ShowsCustomLocation_ForOffsiteTeamEvent()
     {
-        using var context = CreateContext();
         var team = new Team { Name = "HIK U14 T1", AgeGroup = "U14" };
         var offsite = new Pitch { Name = "Offsite / Non-football", Address = "See event location", SurfaceType = "Offsite", IsOutdoor = false };
-        context.Teams.Add(team);
-        context.Pitches.Add(offsite);
-        await context.SaveChangesAsync();
+        _context.Teams.Add(team);
+        _context.Pitches.Add(offsite);
+        await _context.SaveChangesAsync();
 
-        context.Events.Add(new ClubEvent
+        _context.Events.Add(new ClubEvent
         {
             TeamId = team.Id,
             PitchId = offsite.Id,
@@ -418,14 +417,14 @@ public class ScheduleAndEventsTests : IDisposable
             Status = "Confirmed",
             CustomLocation = "Lyngby Bowling, Klampenborgvej 215"
         });
-        await context.SaveChangesAsync();
+        await _context.SaveChangesAsync();
 
-        var controller = BuildHomeController(context);
+        var controller = BuildHomeController("parent-1");
         var result = await controller.Index(null, null, null, CancellationToken.None);
         var view = Assert.IsType<ViewResult>(result);
         var model = Assert.IsType<TodayScreenViewModel>(view.Model);
 
-        var card = Assert.Single(model.Events);
+        var card = Assert.Single(model.Events, e => e.Title == "Team Bowling Night");
         Assert.Equal("Lyngby Bowling, Klampenborgvej 215", card.PitchName);
         Assert.Null(card.Weather);
     }
