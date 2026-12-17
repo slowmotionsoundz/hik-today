@@ -119,4 +119,19 @@
       }
     }, 3000);
   }
+
+  // Show Location / address input when "Offsite / Non-football" is selected
+  const pitchSelect = document.getElementById('hik-pitch-select');
+  const customLocationWrap = document.getElementById('hik-custom-location-wrap');
+  if (pitchSelect && customLocationWrap) {
+    const syncCustomLocation = () => {
+      const selectedText = pitchSelect.options[pitchSelect.selectedIndex]?.text || '';
+      const input = customLocationWrap.querySelector('input');
+      const isOffsite = selectedText.toLowerCase().includes('offsite');
+      const hasValue = input && input.value.trim().length > 0;
+      customLocationWrap.style.display = (isOffsite || hasValue) ? '' : 'none';
+    };
+    pitchSelect.addEventListener('change', syncCustomLocation);
+    syncCustomLocation();
+  }
 })();

@@ -87,6 +87,18 @@ public static class DbInitializer
             await context.SaveChangesAsync();
         }
 
+        if (!await context.Pitches.AnyAsync(p => p.Name == "Offsite / Non-football"))
+        {
+            context.Pitches.Add(new Pitch
+            {
+                Name = "Offsite / Non-football",
+                Address = "See event location",
+                SurfaceType = "Offsite",
+                IsOutdoor = false
+            });
+            await context.SaveChangesAsync();
+        }
+
         if (!await context.Events.AnyAsync())
         {
             var t1 = await context.Teams.FirstAsync(t => t.Name.Contains("T1")) ?? await context.Teams.FirstAsync();

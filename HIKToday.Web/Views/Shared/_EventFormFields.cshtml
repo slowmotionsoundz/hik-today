@@ -34,6 +34,7 @@
         <select asp-for="EventType" class="hik-input hik-select">
             <option value="Training">Training</option>
             <option value="Match">Match</option>
+            <option value="Team event">Team event</option>
         </select>
     </div>
 </div>
@@ -45,8 +46,14 @@
 
 <div class="mb-3">
     <label asp-for="PitchId" class="hik-field-label"></label>
-    <select asp-for="PitchId" asp-items="Model.Pitches" class="hik-input hik-select"></select>
+    <select asp-for="PitchId" asp-items="Model.Pitches" class="hik-input hik-select" id="hik-pitch-select"></select>
     <span asp-validation-for="PitchId" class="text-danger small"></span>
+</div>
+
+<div class="mb-3" id="hik-custom-location-wrap" style="@(string.IsNullOrWhiteSpace(Model.CustomLocation) ? "display:none" : "")">
+    <label asp-for="CustomLocation" class="hik-field-label"></label>
+    <input asp-for="CustomLocation" class="hik-input" placeholder="Example: Lyngby Bowling, Klampenborgvej 215" />
+    <span asp-validation-for="CustomLocation" class="text-danger small"></span>
 </div>
 
 <div class="row g-2 mb-3">
