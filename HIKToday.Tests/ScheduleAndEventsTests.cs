@@ -13,6 +13,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
@@ -427,6 +428,50 @@ public class ScheduleAndEventsTests : IDisposable
         var card = Assert.Single(model.Events, e => e.Title == "Team Bowling Night");
         Assert.Equal("Lyngby Bowling, Klampenborgvej 215", card.PitchName);
         Assert.Null(card.Weather);
+    }
+
+    [Fact]
+    public async Task NtfySignupNotificationService_PostsWhenTopicConfigured_AndSkipsWhenEmpty()
+    {
+        HttpRequestMessage? captured = null;
+        string? capturedBody = null;
+        var handler = new StubHttpHandler(async req =>
+        {
+            captured = req;
+            capturedBody = req.Content is null ? null : await req.Content.ReadAsStringAsync();
+            return new HttpResponseMessage(System.Net.HttpStatusCode.OK);
+        });
+
+        var emptyConfig = new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build();
+        var silentSvc = new NtfySignupNotificationService(
+            new HttpClient(handler),
+            emptyConfig,
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<NtfySignupNotificationService>.Instance);
+        await silentSvc.NotifyNewSignupAsync("parent@hik.dk", ["Parent"]);
+        Assert.Null(captured);
+
+        var activeConfig = new Microsoft.Extensions.Configuration.ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Notifications:NtfyTopic"] = "hik-test-topic"
+            })
+            .Build();
+        var activeSvc = new NtfySignupNotificationService(
+            new HttpClient(handler),
+            activeConfig,
+            Microsoft.Extensions.Logging.Abstractions.NullLogger<NtfySignupNotificationService>.Instance);
+        await activeSvc.NotifyNewSignupAsync("parent@hik.dk", ["Parent"]);
+
+        Assert.NotNull(captured);
+        Assert.Equal("https://ntfy.sh/hik-test-topic", captured!.RequestUri?.ToString());
+        Assert.Contains("parent@hik.dk", capturedBody);
+        Assert.Contains("Parent", capturedBody);
+    }
+
+    private sealed class StubHttpHandler(Func<HttpRequestMessage, Task<HttpResponseMessage>> onSend) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => onSend(request);
     }
 
     [Fact]
