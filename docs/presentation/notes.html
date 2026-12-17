@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HIK Today — Speaker Script</title>
+<style>
+  :root {
+    --navy: #0f2a4a;
+    --tint: #9ec0e6;
+    --green: #0d8f68;
+    --amber: #d9820f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px; min-height: 100vh;
+    background: #0b192c; color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .slide-pill {
+    background: rgba(158, 192, 230, 0.16); color: var(--tint);
+    padding: 5px 12px; border-radius: 999px; font-weight: 800; font-size: 13px;
+  }
+  .timer {
+    display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums;
+    font-weight: 800; font-size: 16px;
+  }
+  .btn {
+    border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 700;
+    font-size: 13px; cursor: pointer; background: rgba(255,255,255,0.12); color: #fff;
+  }
+  .btn:hover { background: rgba(255,255,255,0.22); }
+  .btn-primary { background: var(--green); }
+  h1 { margin: 0; font-size: 22px; font-weight: 800; }
+  .cue {
+    background: rgba(217, 130, 15, 0.16); border-left: 4px solid var(--amber);
+    padding: 12px 14px; border-radius: 10px; font-size: 14px; color: #ffe3b0;
+  }
+  .script {
+    flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 18px; font-size: 17px; line-height: 1.65;
+    white-space: pre-line;
+  }
+  .next-up {
+    font-size: 13px; color: var(--tint); opacity: 0.85;
+  }
+  .nav {
+    display: flex; gap: 10px; justify-content: space-between;
+  }
+  .nav button { flex: 1; padding: 12px; font-size: 15px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <span class="slide-pill" id="slide-num">Slide 1 / 9</span>
+    <div class="timer">
+      <span id="clock">00:00</span>
+      <button class="btn" id="timer-toggle">Start</button>
+      <button class="btn" id="timer-reset">Reset</button>
+    </div>
+  </div>
+
+  <h1 id="slide-title">Opening Highlight Reel</h1>
+  <div class="cue" id="slide-cue"></div>
+  <div class="script" id="slide-script"></div>
+  <div class="next-up" id="next-up"></div>
+
+  <div class="nav">
+    <button class="btn" id="prev-btn">&#8592; Previous</button>
+    <button class="btn btn-primary" id="next-btn">Next slide &#8594;</button>
+  </div>
+
+<script>
+  const SCRIPT = [
+    {
+      title: "0. Opening Highlight Reel (0:00)",
+      cue: "Share ONLY the Presentation window in Teams with computer sound ON. Hit Play on the video.",
+      text: "Good morning everybody! Hope everyone is doing well.\n\nMy app is a web app I'm actually going to put into practice. I know Ernst is a big football fan, so let's start with some football.\n\nMy son is 13, from Sweden, and just got invited to play in Denmark for HIK Hellerup. Here's why."
+    },
+    {
+      title: "1. Title — HIK Today (0:45)",
+      cue: "Let the white pitch lines finish drawing, then keep your intro punchy.",
+      text: "As you can see, he's got real promise. HIK Hellerup is a feeder club to FC Copenhagen and Nordsjælland, and they just brought in a new management team — everything is growing and changing.\n\nThis is HIK Today: one tap, right pitch, ready to play."
+    },
+    {
+      title: "2. The Problem (1:15)",
+      cue: "Hit the ~1,000 kr bridge trip — this is the hook everyone remembers.",
+      text: "HIK manages over 1,000 athletes across tennis and football. They just rolled out XPS for schedules, plus Google Calendar, plus WhatsApp — and my son plays across both U14 T1 and T2.\n\nI also run a van carpool from Sweden to Denmark for Swedish kids. Every trip across the bridge is almost 1,000 kr. Four or five times we drove all the way over for a cancelled practice because the update was in XPS instead of WhatsApp, or WhatsApp instead of XPS.\n\nSo I built one source of truth: HIK Today."
+    },
+    {
+      title: "3. The App in 20 Seconds (2:15)",
+      cue: "Click the Going switch and Dansk button right inside the mini phone on the slide.",
+      text: "Here's the feel of it right on the slide:\n- Next up countdown at the top.\n- Amber stripe on anything that changed.\n- Live Hellerup weather.\n- Tap Going or Can't make it — it slides and saves instantly.\n- And parents can flip English to Dansk in one tap."
+    },
+    {
+      title: "4. Live With Class — QR Code (3:00)",
+      cue: "Pause here for 60 seconds and let everyone scan with their phones!",
+      text: "Hold your phone up and scan the QR code here — I need your help testing it live!\n\nOpen the link, create a quick demo account (any made-up email works, no real data needed), and tap Going or Can't make it. You're my test users today."
+    },
+    {
+      title: "5. Live Demo on the Real App (4:30)",
+      cue: "Switch to your live app tab (localhost:5123) or click the link. Check off the 4 steps.",
+      text: "Let's look at the live app together:\n1. Refresh Today — we can see your live Going taps saving straight to the database.\n2. Open Me and flip English to Dansk.\n3. Because this is parent-run, my account is a dual Admin + Parent account. One parent can post training, bowling, birthday parties, sleepovers, or mental training.\n4. Mark a pitch Changed, then show Sync XPS — coach changes are never overwritten by the daily sync."
+    },
+    {
+      title: "6. Under the Hood (7:30)",
+      cue: "Keep it plain English — no code walkthrough needed.",
+      text: "Under the hood it's intentionally simple:\n- Database: SQLite with 4 simple tables — Teams, Pitches, Events, and Attendance. Works whether you log in or tap as a guest.\n- XPS & Weather: No paid XPS API needed — it reads the .ics calendar link once a day (or pasted text) and never overwrites coach edits. For weather, Hellerup Weather Service checks Open-Meteo (free public API) and caches for 30 minutes.\n- Roles & Privacy: First account gets Admin + Coach + Parent; new signups get Parent. No sensitive data or payments stored yet."
+    },
+    {
+      title: "7. By the Numbers (8:45)",
+      cue: "Let the numbers finish counting up.",
+      text: "We built this cleanly in small pull requests, testing every step:\n- 34 of 34 automated tests passing.\n- 14 small pull requests for the modern redesign.\n- 0 extra libraries added for the redesign."
+    },
+    {
+      title: "8. Thank You & Questions (9:30)",
+      cue: "Ask the class how it felt on their phones!",
+      text: "After today, we'll clear out the demo accounts, hook up the live club calendar, and ship it for HIK U14.\n\nHow did it feel on your phones? Any questions?"
+    }
+  ];
+
+  const ch = ('BroadcastChannel' in window) ? new BroadcastChannel('hik-deck') : null;
+  let idx = 0;
+
+  function render(n, notify = false) {
+    idx = (n + SCRIPT.length) % SCRIPT.length;
+    const s = SCRIPT[idx];
+    document.getElementById('slide-num').textContent = `Slide ${idx + 1} / ${SCRIPT.length}`;
+    document.getElementById('slide-title').textContent = s.title;
+    document.getElementById('slide-cue').textContent = s.cue;
+    document.getElementById('slide-script').textContent = s.text;
+    const next = SCRIPT[idx + 1];
+    document.getElementById('next-up').textContent = next ? `Next: ${next.title}` : 'End of presentation';
+    if (notify) {
+      if (ch) ch.postMessage({ type: 'slide', idx });
+      try { localStorage.setItem('hik-deck-slide', String(idx)); } catch {}
+    }
+  }
+
+  if (ch) {
+    ch.onmessage = (e) => { if (e.data && e.data.type === 'slide') render(e.data.idx, false); };
+    ch.postMessage({ type: 'hello' });
+  }
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'hik-deck-slide' && e.newValue !== null) render(parseInt(e.newValue, 10), false);
+  });
+
+  document.getElementById('prev-btn').onclick = () => render(idx - 1, true);
+  document.getElementById('next-btn').onclick = () => render(idx + 1, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') render(idx + 1, true);
+    if (e.key === 'ArrowLeft') render(idx - 1, true);
+  });
+
+  // Simple 10-minute timer
+  let secs = 0, timerId = null;
+  const clockEl = document.getElementById('clock');
+  const toggleBtn = document.getElementById('timer-toggle');
+  function paintClock() {
+    const m = String(Math.floor(secs / 60)).padStart(2, '0');
+    const s = String(secs % 60).padStart(2, '0');
+    clockEl.textContent = `${m}:${s}`;
+  }
+  toggleBtn.onclick = () => {
+    if (timerId) { clearInterval(timerId); timerId = null; toggleBtn.textContent = 'Start'; }
+    else { timerId = setInterval(() => { secs++; paintClock(); }, 1000); toggleBtn.textContent = 'Pause'; }
+  };
+  document.getElementById('timer-reset').onclick = () => {
+    clearInterval(timerId); timerId = null; secs = 0; paintClock(); toggleBtn.textContent = 'Start';
+  };
+
+  render(parseInt(localStorage.getItem('hik-deck-slide') || '0', 10) || 0, false);
+</script>
+</body>
+</html>

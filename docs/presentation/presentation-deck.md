@@ -15,6 +15,9 @@
 ## 3. Live Mobile Demo Walkthrough (6 minutes)
 Run locally (`dotnet run --project HIKToday.Web --urls "http://0.0.0.0:5123"`) and share screen in Teams:
 
+0. **Invite the Class (Slide 4 — QR Code)**:
+   - Script cue: *"Hold your phone up and scan the QR code here — I need your help testing it! Open the link, create a quick demo account with any made-up email, and tap Going."*
+
 1. **Next Up & Parent Today View (`/`)**:
    - Point out the **Next up** hero card with live countdown (`in 23 min`, `Tomorrow`, `in 2 days`), pitch, weather, and going count.
    - Show the single-row filter chips (`All`, `Changed` with amber badge, `Confirmed`, team picker, and collapsible search).

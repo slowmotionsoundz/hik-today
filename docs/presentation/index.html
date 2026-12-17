@@ -94,7 +94,7 @@
     background: linear-gradient(90deg, transparent, rgba(158,192,230,0.14), transparent);
     animation: beamSweep 6s ease-in-out infinite; pointer-events: none;
   }
-  .reel-stage video { width: 100%; height: 100%; object-fit: cover; display: none; }
+  .reel-stage video { width: 100%; height: 100%; object-fit: contain; background: #050d1a; display: none; }
   .reel-stage.has-video video { display: block; }
   .reel-stage.has-video .reel-empty { display: none; }
   .reel-empty {
@@ -256,9 +256,9 @@
 
   <!-- SLIDE 0: OPENING HIGHLIGHT REEL -->
   <section class="slide navy active" data-note="Play the highlight reel with Teams computer sound on, then hit Next when the last clip finishes.">
-    <div class="reel-stage" id="reel-stage">
+    <div class="reel-stage has-video" id="reel-stage">
       <div class="reel-beam"></div>
-      <video id="reel-player" controls playsinline></video>
+      <video id="reel-player" src="highlights/parham-hik-highlights.mp4" controls playsinline preload="metadata"></video>
       <div class="reel-empty">
         <div class="kicker" style="justify-content:center">Matchday Opener · 0:00</div>
         <h2 style="margin-bottom:10px">Opening Highlight Reel</h2>
@@ -294,20 +294,20 @@
   </section>
 
   <!-- SLIDE 2: THE PROBLEM -->
-  <section class="slide" data-note="Keep this short: frozen artificial turf in winter, 40 WhatsApp messages, and no clear headcount.">
+  <section class="slide" data-note="Tell the Sweden-to-Denmark bridge story (~1,000 kr per trip), two teams (T1 and T2), and checking XPS + Google Calendar + WhatsApp.">
     <div class="kicker stagger d1">The Problem</div>
-    <h2 class="stagger d2">Winter training changes fast.</h2>
-    <p class="lead stagger d2" style="color:var(--muted)">When Kunst 1 freezes in Hellerup, parents should not have to dig through 40 chat messages.</p>
+    <h2 class="stagger d2">Three apps. Two teams. One 1,000 kr bridge trip.</h2>
+    <p class="lead stagger d2" style="color:var(--muted)">Driving kids from Sweden to Hellerup for a cancelled practice hurts when the update was buried between XPS, Google Calendar, and WhatsApp.</p>
     <div class="grid-2 stagger d3">
       <div class="card">
         <span class="badge badge-amber">Before</span>
-        <h3>Guesswork in chat</h3>
-        <p>XPS lags behind last-minute pitch moves, has no local weather, and gives coaches no quick headcount.</p>
+        <h3>Scattered across 3 places</h3>
+        <p>XPS covers 1,000+ club athletes, Google Calendar splits two teams, and last-minute changes hide in WhatsApp chat.</p>
       </div>
       <div class="card" style="border-color:var(--green)">
         <span class="badge badge-green">HIK Today</span>
-        <h3>Clear in one glance</h3>
-        <p>Next up countdown, amber stripe on anything that moved, live weather, and a 1-tap Going switch.</p>
+        <h3>One source of truth</h3>
+        <p>Next up countdown, amber stripe on anything that moved, live Hellerup weather, and a 1-tap Going switch.</p>
       </div>
     </div>
   </section>
@@ -353,42 +353,44 @@
   </section>
 
   <!-- SLIDE 4: TRY IT WITH ME (CLASS LINK) -->
-  <section class="slide navy" data-note="Have the class open the public link, sign up as Parent (any made-up email), and tap Going live.">
+  <section class="slide navy" data-note="Say: &quot;Hold your phone up and scan the QR code here — I need your help testing it live! Open the link, create a demo account with any made-up email, and tap Going.&quot;">
     <div class="kicker stagger d1">Live With Class</div>
-    <h2 class="stagger d2">Try it on your phone right now.</h2>
+    <h2 class="stagger d2">Hold your phone up &amp; scan here.</h2>
     <div class="grid-2 stagger d3" style="align-items:center">
       <div>
-        <p class="lead">Open the link, create a quick demo account (any made-up email works), and tap <strong>Going</strong>. We will watch the count climb live.</p>
+        <p class="lead">I need your help testing it live. Scan the QR code or open the link, create a quick demo account (any made-up email works), and tap <strong>Going</strong>.</p>
         <div class="pill-row">
-          <span class="pill" id="live-url-pill">Link ready once tunnel / Fly.io is live</span>
+          <a href="https://charleston-latest-terrorists-julia.trycloudflare.com" target="_blank" class="pill" id="live-url-pill" style="text-decoration:none">https://charleston-latest-terrorists-julia.trycloudflare.com</a>
         </div>
       </div>
       <div style="display:flex;justify-content:center">
-        <div class="qr-box">QR code goes here once public link is up</div>
+        <div class="qr-box" style="width:240px;height:240px;padding:12px">
+          <img src="live-qr.svg" alt="QR code for HIK Today live demo" style="width:100%;height:100%;border-radius:12px" />
+        </div>
       </div>
     </div>
   </section>
 
   <!-- SLIDE 5: LIVE DEMO CHECKLIST -->
-  <section class="slide" data-note="Switch to the real app window in Teams and walk through these four steps.">
+  <section class="slide" data-note="Switch to the real app window in Teams and walk through these four steps. Mention parent-run events like bowling, birthdays, sleepovers, and mental training.">
     <div class="kicker stagger d1">Live Demo</div>
-    <h2 class="stagger d2">Four taps on the real app</h2>
+    <h2 class="stagger d2">Parent-run, live in four taps</h2>
     <div class="grid-2 stagger d3">
       <div class="check-item" onclick="this.classList.toggle('done')"><div class="check-box">&#10003;</div><div><strong>1. Watch class Going count climb</strong><div style="font-size:13px;color:var(--muted)">Refresh Today to show live SQLite saves.</div></div></div>
-      <div class="check-item" onclick="this.classList.toggle('done')"><div class="check-box">&#10003;</div><div><strong>2. Flip English to Dansk in Me</strong><div style="font-size:13px;color:var(--muted)">Show the 50/50 switch and cookie persistence.</div></div></div>
-      <div class="check-item" onclick="this.classList.toggle('done')"><div class="check-box">&#10003;</div><div><strong>3. Dual Admin + Parent account</strong><div style="font-size:13px;color:var(--muted)">Same login has Coach tools and Parent RSVP.</div></div></div>
-      <div class="check-item" onclick="this.classList.toggle('done')"><div class="check-box">&#10003;</div><div><strong>4. Change a pitch &amp; Sync XPS</strong><div style="font-size:13px;color:var(--muted)">Show how coach edits survive XPS sync.</div></div></div>
+      <div class="check-item" onclick="this.classList.toggle('done')"><div class="check-box">&#10003;</div><div><strong>2. Flip English to Dansk in Me</strong><div style="font-size:13px;color:var(--muted)">Show the 50/50 switch and saved preference.</div></div></div>
+      <div class="check-item" onclick="this.classList.toggle('done')"><div class="check-box">&#10003;</div><div><strong>3. Dual Admin + Parent control</strong><div style="font-size:13px;color:var(--muted)">Post training, bowling, birthdays, sleepovers, or mental training.</div></div></div>
+      <div class="check-item" onclick="this.classList.toggle('done')"><div class="check-box">&#10003;</div><div><strong>4. Change a pitch &amp; Sync XPS</strong><div style="font-size:13px;color:var(--muted)">Show how coach edits survive the daily XPS sync.</div></div></div>
     </div>
   </section>
 
   <!-- SLIDE 6: ARCHITECTURE -->
-  <section class="slide" data-note="Keep this crisp: 4 SQLite tables, 30-min Open-Meteo cache, daily XPS BackgroundService, and role guards.">
+  <section class="slide" data-note="Keep it plain English: 4 simple tables in SQLite, daily .ics calendar sync (no paid XPS API), free Open-Meteo weather, and simple role security.">
     <div class="kicker stagger d1">Under the Hood</div>
-    <h2 class="stagger d2">Simple stack, real safeguards</h2>
+    <h2 class="stagger d2">Simple stack, no bloat</h2>
     <div class="grid-3 stagger d3">
-      <div class="card"><span class="badge badge-navy">Data</span><h3>SQLite + EF Core</h3><p>Teams, Pitches, ClubEvents, and Attendances with nullable UserId FK plus VisitorId for guest RSVPs.</p></div>
-      <div class="card"><span class="badge badge-navy">Automation</span><h3>Daily XPS &amp; Weather</h3><p>BackgroundService checks XPS daily without overwriting coach edits. Open-Meteo caches 30 min.</p></div>
-      <div class="card"><span class="badge badge-navy">Security</span><h3>Roles &amp; Privacy</h3><p>First user claims Admin + Coach + Parent; new signups get Parent. Zero personal data sent to weather APIs.</p></div>
+      <div class="card"><span class="badge badge-navy">Data</span><h3>SQLite (4 simple tables)</h3><p>Teams, Pitches, Events, and Attendance stored in one small database file. Remembers both signed-in members and guest taps.</p></div>
+      <div class="card"><span class="badge badge-navy">Sync &amp; Weather</span><h3>No paid XPS API needed</h3><p>Reads the calendar link (.ics) once a day without overwriting coach changes. Free Open-Meteo API caches Hellerup weather for 30 min.</p></div>
+      <div class="card"><span class="badge badge-navy">Roles &amp; Privacy</span><h3>Parent-run &amp; lightweight</h3><p>First account gets Admin + Coach + Parent; new signups get Parent. No sensitive data or payments stored yet.</p></div>
     </div>
   </section>
 
@@ -457,24 +459,45 @@
     });
   }
 
-  function go(n) {
+  const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('hik-deck') : null;
+
+  function go(n, fromRemote = false) {
     idx = (n + slides.length) % slides.length;
+    if (idx !== 0 && typeof player !== 'undefined' && player && !player.paused) {
+      player.pause();
+    }
     slides.forEach((s, i) => s.classList.toggle('active', i === idx));
     Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === idx));
     progressEl.style.width = (((idx + 1) / slides.length) * 100) + '%';
     counterEl.textContent = (idx + 1) + ' / ' + slides.length;
     notesEl.textContent = slides[idx].dataset.note || '';
     animateCounters(slides[idx]);
+    if (!fromRemote) {
+      if (syncChannel) syncChannel.postMessage({ type: 'slide', idx });
+      try { localStorage.setItem('hik-deck-slide', String(idx)); } catch {}
+    }
   }
   go(0);
+
+  if (syncChannel) {
+    syncChannel.onmessage = (e) => {
+      if (e.data && e.data.type === 'slide') go(e.data.idx, true);
+      if (e.data && e.data.type === 'hello') syncChannel.postMessage({ type: 'slide', idx });
+    };
+  }
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'hik-deck-slide' && e.newValue !== null) go(parseInt(e.newValue, 10), true);
+  });
 
   document.getElementById('prev').onclick = () => go(idx - 1);
   document.getElementById('next').onclick = () => go(idx + 1);
   document.addEventListener('keydown', (e) => {
+    if (e.key === ' ' && document.activeElement === player) return;
     if (e.key === 'ArrowRight' || e.key === ' ') go(idx + 1);
     if (e.key === 'ArrowLeft') go(idx - 1);
     if (e.key.toLowerCase() === 'r') go(0);
     if (e.key.toLowerCase() === 'n') notesEl.classList.toggle('open');
+    if (e.key.toLowerCase() === 's') window.open('notes.html', 'hik-speaker-notes', 'width=520,height=760');
   });
 
   // Mini phone demo
@@ -531,6 +554,8 @@
   document.getElementById('video-picker').addEventListener('change', (e) => loadFiles(e.target.files));
   stage.addEventListener('dragover', (e) => e.preventDefault());
   stage.addEventListener('drop', (e) => { e.preventDefault(); loadFiles(e.dataTransfer.files); });
+  player.addEventListener('ended', () => { if (idx === 0) go(1); });
+  player.addEventListener('error', () => { stage.classList.remove('has-video'); });
 </script>
 </body>
 </html>
