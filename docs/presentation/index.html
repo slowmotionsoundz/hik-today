@@ -94,7 +94,7 @@
     background: linear-gradient(90deg, transparent, rgba(158,192,230,0.14), transparent);
     animation: beamSweep 6s ease-in-out infinite; pointer-events: none;
   }
-  .reel-stage video { width: 100%; height: 100%; object-fit: cover; display: none; }
+  .reel-stage video { width: 100%; height: 100%; object-fit: contain; background: #050d1a; display: none; }
   .reel-stage.has-video video { display: block; }
   .reel-stage.has-video .reel-empty { display: none; }
   .reel-empty {
@@ -256,9 +256,9 @@
 
   <!-- SLIDE 0: OPENING HIGHLIGHT REEL -->
   <section class="slide navy active" data-note="Play the highlight reel with Teams computer sound on, then hit Next when the last clip finishes.">
-    <div class="reel-stage" id="reel-stage">
+    <div class="reel-stage has-video" id="reel-stage">
       <div class="reel-beam"></div>
-      <video id="reel-player" controls playsinline></video>
+      <video id="reel-player" src="highlights/parham-hik-highlights.mp4" controls playsinline preload="metadata"></video>
       <div class="reel-empty">
         <div class="kicker" style="justify-content:center">Matchday Opener · 0:00</div>
         <h2 style="margin-bottom:10px">Opening Highlight Reel</h2>
@@ -459,6 +459,9 @@
 
   function go(n) {
     idx = (n + slides.length) % slides.length;
+    if (idx !== 0 && typeof player !== 'undefined' && player && !player.paused) {
+      player.pause();
+    }
     slides.forEach((s, i) => s.classList.toggle('active', i === idx));
     Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === idx));
     progressEl.style.width = (((idx + 1) / slides.length) * 100) + '%';
@@ -471,6 +474,7 @@
   document.getElementById('prev').onclick = () => go(idx - 1);
   document.getElementById('next').onclick = () => go(idx + 1);
   document.addEventListener('keydown', (e) => {
+    if (e.key === ' ' && document.activeElement === player) return;
     if (e.key === 'ArrowRight' || e.key === ' ') go(idx + 1);
     if (e.key === 'ArrowLeft') go(idx - 1);
     if (e.key.toLowerCase() === 'r') go(0);
@@ -531,6 +535,8 @@
   document.getElementById('video-picker').addEventListener('change', (e) => loadFiles(e.target.files));
   stage.addEventListener('dragover', (e) => e.preventDefault());
   stage.addEventListener('drop', (e) => { e.preventDefault(); loadFiles(e.dataTransfer.files); });
+  player.addEventListener('ended', () => { if (idx === 0) go(1); });
+  player.addEventListener('error', () => { stage.classList.remove('has-video'); });
 </script>
 </body>
 </html>
