@@ -5,6 +5,8 @@
     var isSignedIn = User.Identity?.IsAuthenticated == true;
     var isCoachOrAdmin = User.IsInRole("Coach") || User.IsInRole("Admin");
     var myTeam = ViewBag.MyTeam as string;
+    var playerName = ViewBag.PlayerName as string;
+    var jerseyNumber = ViewBag.JerseyNumber as string;
     var isDa = AppText.IsDanish;
 }
 
@@ -15,6 +17,27 @@
         @(string.IsNullOrWhiteSpace(myTeam) ? AppText.T("No default team selected") : myTeam)
     </div>
 </div>
+
+@if (isSignedIn)
+{
+    <div class="hik-card">
+        <div class="fw-bold mb-2">@AppText.T("My Player")</div>
+        <p class="text-muted small mb-3">@AppText.T("Shown on session rosters when you tap Going.")</p>
+        <form asp-controller="Home" asp-action="UpdatePlayerProfile" method="post">
+            <div class="row g-2 mb-3">
+                <div class="col-8">
+                    <label class="hik-field-label" for="hik-player-name">@AppText.T("Player name")</label>
+                    <input id="hik-player-name" name="playerName" value="@playerName" class="hik-input" maxlength="40" placeholder="First name (e.g. Emil)" />
+                </div>
+                <div class="col-4">
+                    <label class="hik-field-label" for="hik-jersey-num">@AppText.T("Jersey #")</label>
+                    <input id="hik-jersey-num" name="jerseyNumber" value="@jerseyNumber" class="hik-input" maxlength="6" placeholder="10" />
+                </div>
+            </div>
+            <button type="submit" class="btn hik-btn-navy w-100">@AppText.T("Save player")</button>
+        </form>
+    </div>
+}
 
 <div class="hik-card">
     <div class="fw-bold mb-2">@AppText.T("Language")</div>

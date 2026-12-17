@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
 using HIKToday.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -49,6 +50,14 @@ public class RegisterModel : PageModel
         [Display(Name = "Confirm password")]
         [Compare("Password", ErrorMessage = "The two passwords do not match.")]
         public string ConfirmPassword { get; set; } = "";
+
+        [StringLength(40)]
+        [Display(Name = "Player name (optional)")]
+        public string? PlayerName { get; set; }
+
+        [StringLength(6)]
+        [Display(Name = "Jersey # (optional)")]
+        public string? JerseyNumber { get; set; }
     }
 
     public void OnGet(string? returnUrl = null)
@@ -81,7 +90,21 @@ public class RegisterModel : PageModel
                 }
             }
 
-            await _signupNotifier.NotifyNewSignupAsync(user.Email ?? user.UserName ?? "New member", rolesToAssign);
+            var playerName = Input.PlayerName?.Trim();
+            var jerseyNumber = Input.JerseyNumber?.Trim().TrimStart('#');
+            if (!string.IsNullOrWhiteSpace(playerName))
+            {
+                await _userManager.AddClaimAsync(user, new Claim(PlayerProfileHelper.PlayerNameClaim, playerName));
+            }
+            if (!string.IsNullOrWhiteSpace(jerseyNumber))
+            {
+                await _userManager.AddClaimAsync(user, new Claim(PlayerProfileHelper.JerseyNumberClaim, jerseyNumber));
+            }
+
+            var displayEmail = user.Email ?? user.UserName ?? "New member";
+            var playerTag = PlayerProfileHelper.FormatDisplayName(playerName, jerseyNumber, "");
+            var notifyLabel = string.IsNullOrWhiteSpace(playerTag) ? displayEmail : $"{displayEmail} ({playerTag})";
+            await _signupNotifier.NotifyNewSignupAsync(notifyLabel, rolesToAssign);
             await _signInManager.SignInAsync(user, isPersistent: false);
             return LocalRedirect(returnUrl);
         }

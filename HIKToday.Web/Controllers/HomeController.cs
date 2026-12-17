@@ -184,7 +184,71 @@ public class HomeController : Controller
             ? teams.FirstOrDefault(t => t.Id == myTeamId.Value)?.Name
             : null;
 
+        var (authUserId, _) = GetCurrentResponder(createCookieIfMissing: false);
+        if (authUserId is not null)
+        {
+            var claims = await _context.UserClaims
+                .Where(c => c.UserId == authUserId &&
+                    (c.ClaimType == PlayerProfileHelper.PlayerNameClaim || c.ClaimType == PlayerProfileHelper.JerseyNumberClaim))
+                .ToListAsync(cancellationToken);
+            ViewBag.PlayerName = claims.FirstOrDefault(c => c.ClaimType == PlayerProfileHelper.PlayerNameClaim)?.ClaimValue;
+            ViewBag.JerseyNumber = claims.FirstOrDefault(c => c.ClaimType == PlayerProfileHelper.JerseyNumberClaim)?.ClaimValue;
+        }
+
         return View(teams);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> UpdatePlayerProfile(string? playerName, string? jerseyNumber, CancellationToken cancellationToken)
+    {
+        var (authUserId, _) = GetCurrentResponder(createCookieIfMissing: false);
+        if (authUserId is null)
+        {
+            return Challenge();
+        }
+
+        var trimmedName = playerName?.Trim();
+        var trimmedJersey = jerseyNumber?.Trim().TrimStart('#');
+
+        var existingClaims = await _context.UserClaims
+            .Where(c => c.UserId == authUserId &&
+                (c.ClaimType == PlayerProfileHelper.PlayerNameClaim || c.ClaimType == PlayerProfileHelper.JerseyNumberClaim))
+            .ToListAsync(cancellationToken);
+        _context.UserClaims.RemoveRange(existingClaims);
+
+        if (!string.IsNullOrWhiteSpace(trimmedName))
+        {
+            _context.UserClaims.Add(new Microsoft.AspNetCore.Identity.IdentityUserClaim<string>
+            {
+                UserId = authUserId,
+                ClaimType = PlayerProfileHelper.PlayerNameClaim,
+                ClaimValue = trimmedName.Length > 40 ? trimmedName[..40] : trimmedName
+            });
+        }
+        if (!string.IsNullOrWhiteSpace(trimmedJersey))
+        {
+            _context.UserClaims.Add(new Microsoft.AspNetCore.Identity.IdentityUserClaim<string>
+            {
+                UserId = authUserId,
+                ClaimType = PlayerProfileHelper.JerseyNumberClaim,
+                ClaimValue = trimmedJersey.Length > 6 ? trimmedJersey[..6] : trimmedJersey
+            });
+        }
+
+        var fallback = User.Identity?.Name ?? "Parent";
+        var displayName = PlayerProfileHelper.FormatDisplayName(trimmedName, trimmedJersey, fallback);
+        var userAttendances = await _context.Attendances
+            .Where(a => a.UserId == authUserId)
+            .ToListAsync(cancellationToken);
+        foreach (var att in userAttendances)
+        {
+            att.PlayerName = displayName;
+        }
+
+        await _context.SaveChangesAsync(cancellationToken);
+        TempData["Message"] = $"Saved player: {displayName}";
+        return RedirectToAction(nameof(Me));
     }
 
     [HttpPost]
@@ -226,9 +290,21 @@ public class HomeController : Controller
         }
 
         var (authUserId, visitorId) = GetCurrentResponder(createCookieIfMissing: true);
-        var playerLabel = User.Identity?.IsAuthenticated == true
+        var fallbackLabel = User.Identity?.IsAuthenticated == true
             ? (User.Identity.Name ?? "Parent")
             : "Parent";
+        var playerLabel = fallbackLabel;
+
+        if (authUserId is not null)
+        {
+            var claims = await _context.UserClaims
+                .Where(c => c.UserId == authUserId &&
+                    (c.ClaimType == PlayerProfileHelper.PlayerNameClaim || c.ClaimType == PlayerProfileHelper.JerseyNumberClaim))
+                .ToListAsync(cancellationToken);
+            var pName = claims.FirstOrDefault(c => c.ClaimType == PlayerProfileHelper.PlayerNameClaim)?.ClaimValue;
+            var pJersey = claims.FirstOrDefault(c => c.ClaimType == PlayerProfileHelper.JerseyNumberClaim)?.ClaimValue;
+            playerLabel = PlayerProfileHelper.FormatDisplayName(pName, pJersey, fallbackLabel);
+        }
 
         var existing = authUserId is not null
             ? await _context.Attendances.FirstOrDefaultAsync(
@@ -250,6 +326,7 @@ public class HomeController : Controller
         }
         else
         {
+            existing.PlayerName = playerLabel;
             existing.Response = response;
             existing.UpdatedAt = DateTime.UtcNow;
         }

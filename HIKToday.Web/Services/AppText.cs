@@ -52,7 +52,12 @@ public static class AppText
         ["Now"] = "Nu",
         ["Tomorrow"] = "I morgen",
         ["All teams"] = "Alle hold",
-        ["All HIK Teams"] = "Alle HIK hold"
+        ["All HIK Teams"] = "Alle HIK hold",
+        ["My Player"] = "Min spiller",
+        ["Shown on session rosters when you tap Going."] = "Vises på deltagerlisten, når du trykker Deltager.",
+        ["Player name"] = "Spillernavn",
+        ["Jersey #"] = "Trøjenr.",
+        ["Save player"] = "Gem spiller"
     };
 
     public static bool IsDanish =>
