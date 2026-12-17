@@ -23,6 +23,11 @@
       return;
     }
 
+    const eventId = wrapper.getAttribute('data-event-id');
+    const heroCountEl = eventId
+      ? document.querySelector(`.hik-hero-count[data-hero-event-id="${eventId}"]`)
+      : null;
+
     const responseInput = form.querySelector('input[name="response"]');
     const nextState = responseInput ? responseInput.value : 'Going';
     const prevState = wrapper.getAttribute('data-state') || 'Going';
@@ -31,7 +36,9 @@
 
     if (prevState !== nextState && countEl) {
       const delta = nextState === 'Going' ? 1 : -1;
-      countEl.textContent = String(Math.max(0, prevCount + delta));
+      const optimistic = Math.max(0, prevCount + delta);
+      countEl.textContent = String(optimistic);
+      if (heroCountEl) heroCountEl.textContent = String(optimistic);
     }
 
     wrapper.setAttribute('data-state', nextState);
@@ -55,8 +62,9 @@
       }
 
       const data = await res.json();
-      if (countEl && typeof data.goingCount === 'number') {
-        countEl.textContent = String(data.goingCount);
+      if (typeof data.goingCount === 'number') {
+        if (countEl) countEl.textContent = String(data.goingCount);
+        if (heroCountEl) heroCountEl.textContent = String(data.goingCount);
       }
       if (navigator.vibrate) {
         navigator.vibrate(10);
@@ -67,6 +75,7 @@
     } catch {
       wrapper.setAttribute('data-state', prevState);
       if (countEl) countEl.textContent = String(prevCount);
+      if (heroCountEl) heroCountEl.textContent = String(prevCount);
       form.submit();
     }
   });
@@ -85,4 +94,29 @@
       if (input) input.focus();
     }
   });
+
+  // Live attendance sync every 3 seconds so class taps appear in real time
+  if (document.querySelector('.hik-rsvp-switch') || document.querySelector('.hik-hero-count')) {
+    setInterval(async () => {
+      if (document.visibilityState !== 'visible') return;
+      try {
+        const res = await fetch('/api/schedule/today', { cache: 'no-store' });
+        if (!res.ok) return;
+        const events = await res.json();
+        if (!Array.isArray(events)) return;
+        events.forEach((ev) => {
+          const cardCount = document.querySelector(`.hik-rsvp-switch[data-event-id="${ev.id}"] .hik-going-count`);
+          if (cardCount && typeof ev.goingCount === 'number') {
+            cardCount.textContent = String(ev.goingCount);
+          }
+          const heroCount = document.querySelector(`.hik-hero-count[data-hero-event-id="${ev.id}"]`);
+          if (heroCount && typeof ev.goingCount === 'number') {
+            heroCount.textContent = String(ev.goingCount);
+          }
+        });
+      } catch {
+        // Ignore transient network errors during live polling
+      }
+    }, 3000);
+  }
 })();

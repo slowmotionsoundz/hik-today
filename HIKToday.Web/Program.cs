@@ -4,6 +4,7 @@ using HIKToday.Web.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -59,6 +60,16 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+var presentationDir = Path.GetFullPath(Path.Combine(app.Environment.ContentRootPath, "..", "docs", "presentation"));
+if (Directory.Exists(presentationDir))
+{
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        FileProvider = new PhysicalFileProvider(presentationDir),
+        RequestPath = "/presentation"
+    });
+}
 
 app.MapControllerRoute(
     name: "default",
