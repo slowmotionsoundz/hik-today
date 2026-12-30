@@ -70,7 +70,7 @@
         navigator.vibrate(10);
       }
       const goingMsg = wrapper.getAttribute('data-toast-going') || "You're going";
-      const notGoingMsg = wrapper.getAttribute('data-toast-notgoing') || "Got it, you can't make it";
+      const notGoingMsg = wrapper.getAttribute('data-toast-notgoing') || "Got it, you're out for this one";
       showToast(nextState === 'Going' ? goingMsg : notGoingMsg);
     } catch {
       wrapper.setAttribute('data-state', prevState);

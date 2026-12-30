@@ -12,6 +12,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - HIK Today</title>
     <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="apple-touch-icon" href="~/favicon.svg" />
+    <meta name="theme-color" content="#0E2442" />
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -22,9 +24,11 @@
         <nav class="navbar navbar-dark hik-navbar">
             <div class="container hik-shell d-flex align-items-center justify-content-between">
                 <a class="navbar-brand hik-brand-mark m-0" asp-area="" asp-controller="Home" asp-action="Index">
-                    <span class="hik-brand-strong">HIK</span>
-                    <span class="hik-brand-light">Today</span>
-                    <span class="hik-brand-dot" aria-hidden="true"></span>
+                    <img src="~/images/hik-mark-light.svg" alt="" class="hik-brand-emblem" width="30" height="30" />
+                    <span class="hik-brand-text">
+                        <span class="hik-brand-strong">HIK</span>
+                        <span class="hik-brand-light">Today</span>
+                    </span>
                 </a>
                 <div class="hik-top-links d-none d-sm-flex align-items-center gap-1">
                     <a class="hik-top-link @(currentController == "Home" && currentAction == "Index" ? "active" : "")"

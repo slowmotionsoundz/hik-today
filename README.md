@@ -1,6 +1,6 @@
 # HIK Today
 
-A mobile-friendly ASP.NET Core MVC (.NET 10) web app for HIK (Hellerup Idræts Klub) youth football players, parents, coaches, and club admins. It gives families one source of truth for training and match schedules, live Hellerup weather, pitch changes, and instant attendance.
+I built this mobile web app for our HIK (Hellerup Idræts Klub) U14 football team so families stop juggling XPS, Google Calendar, and WhatsApp just to know if practice is still on. It runs on ASP.NET Core MVC (.NET 10) and puts schedules, Hellerup weather, pitch changes, and quick RSVPs in one place.
 
 ## Quick Start (Local)
 
@@ -8,46 +8,41 @@ A mobile-friendly ASP.NET Core MVC (.NET 10) web app for HIK (Hellerup Idræts K
 dotnet run --project HIKToday.Web --urls "http://0.0.0.0:5123"
 ```
 
-On first launch, `DbInitializer.SeedAsync` automatically runs Entity Framework Core migrations, creates the `Admin`, `Coach`, and `Parent` roles, and seeds sample HIK U14 T1/T2 squads, Hellerup pitches, upcoming sessions, and starter attendance rosters into `app.db`.
+On first launch, `DbInitializer.SeedAsync` runs the EF Core migrations, sets up the `Admin`, `Coach`, and `Parent` roles, and loads sample HIK U14 T1/T2 squads, Hellerup pitches, and starter sessions into `app.db`.
 
 - **Local app:** `http://localhost:5123`
-- **Interactive presentation deck:** `http://localhost:5123/presentation/index.html`
-- **Synced speaker script:** `http://localhost:5123/presentation/notes.html`
+- **Presentation deck:** `http://localhost:5123/presentation/index.html`
+- **Speaker script:** `http://localhost:5123/presentation/notes.html`
 
 ## Hosting & Live Preview
 
-- **Free temporary class/demo link:** `cloudflared tunnel --url http://localhost:5123`
-- **Live production app (Fly.io):** https://hik-today.fly.dev (Frankfurt `fra` region with a persistent 1 GB `/data` volume for SQLite, configured via [Dockerfile](Dockerfile) and [fly.toml](fly.toml)).
+- **Temporary demo tunnel:** `cloudflared tunnel --url http://localhost:5123`
+- **Live app (Fly.io):** https://hik-today.fly.dev (Frankfurt `fra` with a 1 GB `/data` volume for SQLite, configured in [Dockerfile](Dockerfile) and [fly.toml](fly.toml)).
 
-## Core Features
+## What's Inside
 
-- **Next Up Hero & Today Schedule (`/`)**: Countdown to the next session (`in 2 h 15 min`, `Tomorrow`, `in 2 days`), day headings, left-aligned calendar times, colored status stripes (navy, amber, red), and live Open-Meteo Hellerup weather pills.
-- **Single-Row Filter Chips & Search**: Filter by status (`All`, `Changed` with amber badge, `Confirmed`), team dropdown, and collapsible search bar.
-- **Sliding Going Switch & Live Sync**: Smooth one-tap **Going / Can't make it** switch that saves in the background with a toast message, updates both the card and **Next up** hero immediately, and polls `/api/schedule/today` every 3 seconds for real-time updates. Works for both logged-in members (`UserId`) and phone guests (`VisitorId`).
-- **Mobile Bottom Tab Bar & Me Page (`/Home/Me`)**: Frosted-glass bottom navigation (`Today`, `Teams`, `Add` for coaches, `Me`) plus a desktop **Me** link, account summary, default team, coach tools, and a 50/50 **English / Dansk** language picker.
-- **Dual Admin + Parent Sign-Up**: The first account to register automatically receives `Admin`, `Coach`, and `Parent` roles; subsequent sign-ups automatically receive `Parent`.
-- **Teams & "My Team" (`/Teams`)**: Manage HIK U14 T1 and T2 squads and mark a default team so `/` opens filtered to that squad.
-- **Sync from XPS (`/Events/Import`) & Daily Auto-Sync**: Upload `.ics` calendars, paste schedule text, or click **Load Demo Week**, plus `XpsDailyAutoSyncHostedService` daily background sync that never overwrites coach pitch changes.
-- **Users and Roles (`/Users`)**: Manage `Admin`, `Coach`, and `Parent` roles with confirmation prompts and last-Admin protection.
-- **HIK Family Privacy Notice (`/Home/Privacy`)**: Plain-language GDPR and data handling summary.
+- **Next Up & Today schedule (`/`)**: Countdown to the next session, day headings, status stripes (navy, amber for changes, red for canceled), and Hellerup weather from Open-Meteo.
+- **Filters & search**: Quick chips (`All`, `Changed`, `Confirmed`), team dropdown, and a search bar.
+- **One-tap attendance**: Sliding **Going / Can't make it** switch that saves right away, updates the **Next up** count, and polls `/api/schedule/today` every 3 seconds. Works for logged-in families (`UserId`) and guests (`VisitorId`).
+- **Mobile tab bar & Me page (`/Home/Me`)**: `Today`, `Teams`, `Add` (for coaches), and `Me`, plus player name/jersey profile, default team, coach tools, and an **English / Dansk** toggle.
+- **Roles & sign-up**: The first registered account gets `Admin`, `Coach`, and `Parent`. Everyone after starts as `Parent`. Coaches and admins manage roles at `/Users` with last-Admin protection.
+- **XPS import & daily check (`/Events/Import`)**: Upload an `.ics` file, paste schedule lines, or hit **Load Demo Week**. `XpsDailyAutoSyncHostedService` checks daily without overwriting changes a coach made manually.
+- **Privacy page (`/Home/Privacy`)**: Plain explanation of what we store and what we skip.
 
-## Live API Endpoint
+## API Endpoint
 
-- `GET /api/schedule/today` returns upcoming HIK events in JSON alongside cached Hellerup weather from Open-Meteo (30-minute memory cache at `55.7311, 12.5676`).
+- `GET /api/schedule/today` returns upcoming events as JSON with cached Open-Meteo weather for Hellerup (30-minute cache at `55.7311, 12.5676`).
 
 ## Tests
-
-Run all automated tests across the solution:
 
 ```bash
 dotnet test
 ```
 
-Current test suite: **34 of 34 passing** (`ScheduleAndEventsTests`, `TeamsAndRosterTests`, `XpsImportTests`, `HellerupWeatherServiceTests`).
+Latest run on `main`: **37 of 37 passing**.
 
-## Presentation & Architecture Docs
+## Presentation Docs
 
-- [Interactive Presentation Deck](docs/presentation/index.html) & [Synced Speaker Script](docs/presentation/notes.html)
-- [Final Presentation Outline & Live Demo Script](docs/presentation/presentation-deck.md)
-- [Database ERD & Schema Diagrams](docs/presentation/database-erd.md)
-- [Database ERD Illustration (SVG)](docs/presentation/database-erd.svg)
+- [Interactive Presentation Deck](docs/presentation/index.html) and [Speaker Script](docs/presentation/notes.html)
+- [Presentation Outline](docs/presentation/presentation-deck.md)
+- [Database ERD](docs/presentation/database-erd.md) and [ERD SVG](docs/presentation/database-erd.svg)
