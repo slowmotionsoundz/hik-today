@@ -57,7 +57,13 @@ public static class AppText
         ["Shown on session rosters when you tap Going."] = "Vises på deltagerlisten, når du trykker Deltager.",
         ["Player name"] = "Spillernavn",
         ["Jersey #"] = "Trøjenr.",
-        ["Save player"] = "Gem spiller"
+        ["Save player"] = "Gem spiller",
+        ["Wear: Rain shell, watch for cover"] = "Tag med: Regnjakke, hold øje med torden",
+        ["Wear: Beanie, gloves + base layer"] = "Tag med: Hue, handsker og underlag",
+        ["Wear: Rain jacket + long pants"] = "Tag med: Regnjakke og lange bukser",
+        ["Wear: Short kit + water"] = "Tag med: Kort sæt og vand",
+        ["Wear: Light jacket + joggers"] = "Tag med: Let jakke og træningsbukser",
+        ["Wear: Long sleeve + joggers"] = "Tag med: Langærmet og træningsbukser"
     };
 
     public static bool IsDanish =>
