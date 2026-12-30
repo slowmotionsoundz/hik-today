@@ -65,8 +65,8 @@
         }
         else
         {
-            <p class="fw-semibold mb-1">@AppText.T("No upcoming sessions scheduled")</p>
-            <p class="text-muted small mb-3">@AppText.T("Check back later or ask a coach to add a session.")</p>
+            <p class="fw-semibold mb-1">@AppText.T("Nothing on the schedule yet")</p>
+            <p class="text-muted small mb-3">@AppText.T("Check back soon, or nudge a coach to post the next practice.")</p>
             @if (isCoachOrAdmin)
             {
                 <form asp-controller="Events" asp-action="LoadDemoWeek" method="post" class="d-inline">

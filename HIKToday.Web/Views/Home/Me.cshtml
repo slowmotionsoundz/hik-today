@@ -52,7 +52,7 @@
     <div class="fw-bold mb-2">@AppText.T("My Teams")</div>
     <p class="text-muted small mb-3">
         @(string.IsNullOrWhiteSpace(myTeam)
-            ? AppText.T("Pick your default team so Today opens straight to your sessions.")
+            ? AppText.T("Pick your squad so Today opens straight to your schedule.")
             : myTeam)
     </p>
     <a asp-controller="Teams" asp-action="Index" class="btn hik-btn-navy w-100">

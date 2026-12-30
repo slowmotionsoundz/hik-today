@@ -17,5 +17,6 @@
 - `main` is waiting for final merge approval after presentation.
 
 ## Open Questions and Next Steps
-- Deliver the 10-minute live Teams presentation!
-- After the presentation: clear demo accounts, review Danish text in `HIKToday.Web/Services/AppText.cs`, merge `dev` into `main`, and optionally deploy to Fly.io.
+- **Portfolio follow-up (when `lexicon-classes` is pulled down):** Remove AI-sounding phrasing and repetitive card rhythms across `lexicon-classes` (`project1-cv/index.html`, `project-4-dashboard/src/components/HeroIntro.jsx`, `project-4-dashboard/src/data.json`, `project-3-portfolio/src/components/About.jsx`, and `Experience.jsx`).
+- Finish swapping `XpsAutoSync__CalendarIcsUrl` on Fly.io to a football-only `.ics` calendar link (so personal events stop syncing), then remove **Ingmar Zonterapi** and **Rose Birthday** from the live app.
+- Review Danish text in `HIKToday.Web/Services/AppText.cs`.
