@@ -1,6 +1,6 @@
 :root {
-  --hik-navy: #0f2a4a;
-  --hik-navy-hover: #163b66;
+  --hik-navy: #0e2442;
+  --hik-navy-hover: #163661;
   --hik-navy-tint: #9ec0e6;
   --hik-ink: #10243e;
   --hik-ink-muted: #5b6e84;
@@ -10,8 +10,8 @@
   --hik-surface-pill: #eef2f7;
   --hik-border: #e6ebf2;
   --hik-border-input: #d9e1ec;
-  --hik-green: #0d8f68;
-  --hik-green-hover: #0a7454;
+  --hik-green: #108a44;
+  --hik-green-hover: #0d7238;
   --hik-green-soft: #d8f3e3;
   --hik-green-ink: #12613a;
   --hik-amber: #d9820f;
@@ -58,31 +58,46 @@ body.hik-body {
 .hik-brand-mark {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
   font-size: 1.15rem;
   letter-spacing: -0.02em;
   color: #ffffff;
   text-decoration: none;
 }
 
+.hik-brand-emblem {
+  width: 30px;
+  height: 30px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.hik-brand-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
 .hik-brand-strong {
-  font-weight: 900;
-  letter-spacing: -0.03em;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 .hik-brand-light {
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.9);
 }
 
-.hik-brand-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--hik-green);
-  display: inline-block;
-  margin-left: 1px;
-  margin-bottom: 1px;
+.hik-auth-logo .hik-brand-light {
+  color: var(--hik-navy);
+  opacity: 0.85;
+}
+
+.hik-auth-emblem {
+  width: 46px;
+  height: 46px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .hik-top-link {
@@ -549,16 +564,14 @@ body.hik-body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 46px;
-  padding: 0 20px;
-  margin: 8px auto 16px;
-  border-radius: var(--hik-radius-pill);
-  background-color: var(--hik-navy);
-  color: #ffffff;
-  font-size: 1.2rem;
+  gap: 10px;
+  height: auto;
+  padding: 0;
+  margin: 12px auto 18px;
+  background: transparent;
+  color: var(--hik-navy);
+  font-size: 1.55rem;
   letter-spacing: -0.02em;
-  box-shadow: 0 6px 16px rgba(15, 42, 74, 0.16);
 }
 
 .hik-auth {
