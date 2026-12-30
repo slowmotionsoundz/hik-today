@@ -1078,4 +1078,241 @@ body.hik-body {
   .hik-import-tab:active {
     transform: none;
   }
+
+  .hik-fx-sun,
+  .hik-fx-cloud,
+  .hik-fx-bird,
+  .hik-fx-drop,
+  .hik-fx-flake,
+  .hik-fx-flash,
+  .hik-fx-bolt,
+  .hik-fx-mist,
+  .hik-fx-leaf {
+    animation: none;
+  }
+}
+
+/* Weather & Season Hero Animations */
+.hik-hero-next {
+  position: relative;
+  overflow: hidden;
+}
+
+.hik-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hik-hero-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hik-gear-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(16, 138, 68, 0.28);
+  border: 1px solid rgba(120, 235, 168, 0.34);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e8fff1;
+}
+
+.hik-weather-sunny {
+  background: linear-gradient(145deg, #0e2442 0%, #194575 68%, #2c5e8a 100%);
+}
+
+.hik-fx-sun {
+  position: absolute;
+  top: -40px;
+  right: -30px;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 221, 118, 0.92) 0%, rgba(255, 193, 74, 0.42) 45%, rgba(255, 193, 74, 0) 72%);
+  animation: hikSunRise 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes hikSunRise {
+  from { transform: translate(6px, 8px) scale(0.95); opacity: 0.85; }
+  to { transform: translate(-4px, -2px) scale(1.06); opacity: 1; }
+}
+
+.hik-fx-cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  filter: blur(1px);
+}
+
+.hik-fx-cloud-a {
+  width: 92px;
+  height: 22px;
+  top: 32px;
+  left: -100px;
+  animation: hikDrift 16s linear infinite;
+}
+
+.hik-fx-cloud-b {
+  width: 68px;
+  height: 16px;
+  top: 66px;
+  left: -80px;
+  opacity: 0.7;
+  animation: hikDrift 22s linear 5s infinite;
+}
+
+@keyframes hikDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(720px); }
+}
+
+.hik-fx-bird {
+  position: absolute;
+  width: 18px;
+  height: 10px;
+  top: 46px;
+  left: -30px;
+  opacity: 0.65;
+  animation: hikFly 13s linear infinite;
+}
+
+.hik-fx-bird-b {
+  top: 58px;
+  opacity: 0.5;
+  animation-delay: 2.2s;
+}
+
+@keyframes hikFly {
+  from { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(320px) translateY(-12px); }
+  to { transform: translateX(680px) translateY(4px); }
+}
+
+.hik-weather-rain {
+  background: linear-gradient(145deg, #0b1b30 0%, #142b47 100%);
+}
+
+.hik-fx-drop {
+  position: absolute;
+  top: -30px;
+  width: 1.5px;
+  height: 22px;
+  background: linear-gradient(to bottom, rgba(168, 210, 255, 0), rgba(168, 210, 255, 0.58));
+  animation: hikRainFall 0.9s linear infinite;
+}
+
+@keyframes hikRainFall {
+  from { transform: translate(0, -24px) rotate(16deg); opacity: 0; }
+  20% { opacity: 0.75; }
+  to { transform: translate(-48px, 240px) rotate(16deg); opacity: 0.16; }
+}
+
+.hik-weather-snow {
+  background: linear-gradient(145deg, #0e2442 0%, #1d3b5c 100%);
+}
+
+.hik-fx-flake {
+  position: absolute;
+  top: -12px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+  animation: hikSnowFall 5.5s linear infinite;
+}
+
+@keyframes hikSnowFall {
+  0% { transform: translate(0, -10px); opacity: 0; }
+  15% { opacity: 0.9; }
+  50% { transform: translate(16px, 95px); }
+  100% { transform: translate(-10px, 210px); opacity: 0.25; }
+}
+
+.hik-fx-snowbank {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 20px;
+  background: radial-gradient(ellipse at 25% 100%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 70%),
+              radial-gradient(ellipse at 75% 100%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.hik-weather-storm {
+  background: linear-gradient(145deg, #091526 0%, #13253e 100%);
+}
+
+.hik-fx-flash {
+  position: absolute;
+  inset: 0;
+  background: rgba(215, 235, 255, 0.28);
+  opacity: 0;
+  animation: hikLightning 6.5s ease-in-out infinite;
+}
+
+.hik-fx-bolt {
+  position: absolute;
+  top: 8px;
+  right: 78px;
+  opacity: 0;
+  animation: hikLightning 6.5s ease-in-out infinite;
+}
+
+@keyframes hikLightning {
+  0%, 84%, 100% { opacity: 0; }
+  86% { opacity: 0.85; }
+  87% { opacity: 0.1; }
+  88% { opacity: 0.65; }
+  90% { opacity: 0; }
+}
+
+.hik-weather-cloudy {
+  background: linear-gradient(145deg, #0e2442 0%, #223a57 100%);
+}
+
+.hik-fx-mist {
+  position: absolute;
+  top: 20px;
+  left: -120px;
+  width: 160px;
+  height: 42px;
+  border-radius: 999px;
+  background: rgba(220, 232, 248, 0.12);
+  filter: blur(8px);
+  animation: hikDrift 14s linear infinite;
+}
+
+.hik-fx-mist-b {
+  top: 88px;
+  width: 190px;
+  animation-duration: 19s;
+  animation-delay: 4s;
+}
+
+.hik-weather-autumn {
+  background: linear-gradient(145deg, #0e2442 0%, #243049 68%, #473236 100%);
+}
+
+.hik-fx-leaf {
+  position: absolute;
+  top: -18px;
+  width: 11px;
+  height: 7px;
+  border-radius: 100% 0 100% 0;
+  opacity: 0.85;
+  animation: hikLeafFall 7s ease-in-out infinite;
+}
+
+@keyframes hikLeafFall {
+  0% { transform: translate(0, -14px) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.85; }
+  50% { transform: translate(28px, 95px) rotate(140deg); }
+  100% { transform: translate(-18px, 215px) rotate(290deg); opacity: 0.1; }
 }
