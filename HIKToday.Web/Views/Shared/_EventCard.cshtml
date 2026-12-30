@@ -99,7 +99,7 @@
                  data-event-id="@Model.Id"
                  data-state="@(Model.CurrentUserResponse == "NotGoing" ? "NotGoing" : "Going")"
                  data-toast-going="@AppText.T("You're going")"
-                 data-toast-notgoing="@AppText.T("Got it, you can't make it")">
+                 data-toast-notgoing="@AppText.T("Got it, you're out for this one")">
                 <div class="hik-rsvp-thumb" aria-hidden="true"></div>
                 <form asp-controller="Home" asp-action="Rsvp" method="post" class="hik-rsvp-form">
                     <input type="hidden" name="eventId" value="@Model.Id" />
