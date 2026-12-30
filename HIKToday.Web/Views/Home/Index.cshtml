@@ -62,7 +62,12 @@
         }
     </div>
 
-    <div class="hik-hero-content">
+    @if (!string.IsNullOrWhiteSpace(weatherMood.PlayerImage))
+    {
+        <img src="@weatherMood.PlayerImage" asp-append-version="true" alt="" class="hik-hero-player" aria-hidden="true" />
+    }
+
+    <div class="hik-hero-content @(weatherMood.PlayerImage is not null ? "has-player" : "")">
         <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
             <span class="hik-hero-kicker">
                 @(Model.NextUp is not null ? $"{AppText.T("Next up")} · {Model.NextUp.TeamName}" : AppText.T(Model.TeamName))

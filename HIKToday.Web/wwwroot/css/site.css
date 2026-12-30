@@ -1087,7 +1087,8 @@ body.hik-body {
   .hik-fx-flash,
   .hik-fx-bolt,
   .hik-fx-mist,
-  .hik-fx-leaf {
+  .hik-fx-leaf,
+  .hik-hero-player {
     animation: none;
   }
 }
@@ -1100,7 +1101,41 @@ body.hik-body {
 
 .hik-hero-content {
   position: relative;
+  z-index: 3;
+}
+
+.hik-hero-content.has-player {
+  padding-right: 92px;
+}
+
+.hik-hero-player {
+  position: absolute;
+  right: 4px;
+  bottom: -6px;
+  height: 170px;
+  width: auto;
   z-index: 2;
+  pointer-events: none;
+  transform-origin: bottom center;
+  animation: hikPlayerBreath 4.2s ease-in-out infinite;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 22%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 22%, black 88%, transparent 100%);
+}
+
+@media (max-width: 440px) {
+  .hik-hero-content.has-player {
+    padding-right: 78px;
+  }
+
+  .hik-hero-player {
+    height: 150px;
+    right: -6px;
+  }
+}
+
+@keyframes hikPlayerBreath {
+  0%, 100% { transform: scaleY(1) rotate(0deg); }
+  50% { transform: scaleY(1.018) rotate(-0.5deg); }
 }
 
 .hik-hero-fx {
