@@ -116,7 +116,7 @@ public static class DbInitializer
             }
         }
 
-        if (!await context.Events.AnyAsync() || runCoachDemo && !await context.Events.AnyAsync(e => e.EventType == "Match"))
+        if (!await context.Events.AnyAsync() || (runCoachDemo && !await context.Events.AnyAsync(e => e.EventType == "Match" && e.StartTime >= DateTime.Today)))
         {
             var t1 = await context.Teams.FirstAsync(t => t.Name.Contains("T1")) ?? await context.Teams.FirstAsync();
             var t2 = await context.Teams.FirstOrDefaultAsync(t => t.Name.Contains("T2")) ?? t1;
