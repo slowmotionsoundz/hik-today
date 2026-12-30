@@ -99,7 +99,24 @@ public static class DbInitializer
             await context.SaveChangesAsync();
         }
 
-        if (!await context.Events.AnyAsync())
+        var runCoachDemo = string.Equals(
+            Environment.GetEnvironmentVariable("HIK_SEED_COACH_DEMO"),
+            "1",
+            StringComparison.Ordinal);
+
+        if (runCoachDemo)
+        {
+            var personalEvents = await context.Events
+                .Where(e => e.Title.Contains("Birthday") || e.Title.Contains("Zonterapi"))
+                .ToListAsync();
+            if (personalEvents.Count > 0)
+            {
+                context.Events.RemoveRange(personalEvents);
+                await context.SaveChangesAsync();
+            }
+        }
+
+        if (!await context.Events.AnyAsync() || runCoachDemo && !await context.Events.AnyAsync(e => e.EventType == "Match"))
         {
             var t1 = await context.Teams.FirstAsync(t => t.Name.Contains("T1")) ?? await context.Teams.FirstAsync();
             var t2 = await context.Teams.FirstOrDefaultAsync(t => t.Name.Contains("T2")) ?? t1;
