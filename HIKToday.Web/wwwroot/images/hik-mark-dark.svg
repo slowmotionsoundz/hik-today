@@ -1,0 +1,8 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HIK Today emblem">
+  <path d="M58 14 A38 38 0 1 0 87 60" stroke="#0E2442" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M52 24 A28 28 0 0 0 25 49" stroke="#108A44" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="71" cy="36" r="8.5" fill="#0E2442"/>
+  <path d="M16 58 C34 49, 49 62, 74 56 C80 54, 85 51, 88 47 C86 64, 73 78, 56 83 C40 87, 25 80, 18 67 Z" fill="#0E2442"/>
+  <path d="M24 68 C40 60, 56 71, 77 65" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M31 78 C46 72, 58 79, 71 76" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+</svg>
